@@ -1,47 +1,6 @@
 {
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "if": "Bash(git commit *)",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "staged=$(git diff --cached --name-only --diff-filter=d -- '*.rs'); if [ -n \"$staged\" ]; then echo \"$staged\" | xargs rustfmt && echo \"$staged\" | xargs git add; fi"
-          }
-        ]
-      }
-    ]
-  },
   "env": {
     "ENABLE_LSP_TOOL": "1"
-  },
-  "sandbox": {
-    "enabled": true,
-    "autoAllowBashIfSandboxed": true,
-    "excludedCommands": ["gh", "trunk"],
-    "allowUnsandboxedCommands": false,
-    "filesystem": {
-      "denyRead": [
-        "~/.ssh",
-        "~/.aws",
-        "~/.gnupg"
-      ]
-    },
-    "network": {
-      "allowedDomains": [
-        "github.com",
-        "*.github.com",
-        "crates.io",
-        "docs.rs",
-        "lib.rs",
-        "book.leptos.dev",
-        "trunkrs.dev",
-        "rustwasm.github.io",
-        "developer.chrome.com",
-        "raw.githubusercontent.com"
-      ]
-    }
   },
   "permissions": {
     "allow": [
@@ -56,5 +15,51 @@
       "WebFetch(domain:rustwasm.github.io)",
       "WebFetch(domain:developer.chrome.com)"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "staged=$(git diff --cached --name-only --diff-filter=d -- '*.rs'); if [ -n \"$staged\" ]; then echo \"$staged\" | xargs rustfmt && echo \"$staged\" | xargs git add; fi"
+          }
+        ]
+      }
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "allowedDomains": [
+        "github.com",
+        "*.github.com",
+        "crates.io",
+        "docs.rs",
+        "lib.rs",
+        "book.leptos.dev",
+        "trunkrs.dev",
+        "rustwasm.github.io",
+        "developer.chrome.com",
+        "raw.githubusercontent.com"
+      ]
+    },
+    "filesystem": {
+      "denyRead": [
+        "~/.ssh",
+        "~/.aws",
+        "~/.gnupg"
+      ]
+    },
+    "excludedCommands": [
+      "gh",
+      "trunk"
+    ]
+  },
+  "enabledPlugins": {
+    "rust-analyzer-lsp@claude-plugins-official": true
   }
 }
