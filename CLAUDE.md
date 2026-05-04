@@ -67,7 +67,6 @@ All BMAD functionality is accessible via slash commands (skills) in `.claude/com
 
 Use these skills at the appropriate moments during development:
 
-- `/simplify` — Run after completing code changes to review for reuse, quality, and efficiency issues
 - `/bmad-code-review` — Run after implementing stories or significant changes for multi-layer adversarial review
 - `/bmad-wds-bugfixing` — Use for bugs that resist quick diagnosis; enforces reproduce-first, root-cause-before-fix discipline to prevent circular debugging
 
