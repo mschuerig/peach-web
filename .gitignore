@@ -18,8 +18,13 @@ Thumbs.db
 # Claude Code local settings (per-user permissions, not shared)
 .claude/settings.local.json
 
-# Claude Code skills installed by BMad — regenerated on reinstall
-.claude/skills/
+# Claude Code skills installed by BMad — regenerated on reinstall.
+# Covers both canonical BMad skills (bmad-*) and custom agents
+# installed via --custom-content (agent-*).
+# (Non-BMad skills under .claude/skills/ are tracked symlinks into
+# .agents/skills/ and stay tracked.)
+.claude/skills/bmad-*
+.claude/skills/agent-*
 
 # BMad user-personal config files
 **/*.user.toml
