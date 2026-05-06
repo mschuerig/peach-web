@@ -1,26 +1,26 @@
 installation:
   version: 6.6.0
   installDate: 2026-03-16T22:54:47.096Z
-  lastUpdated: 2026-05-04T23:00:38.447Z
+  lastUpdated: 2026-05-05T10:24:08.076Z
 modules:
   - name: core
     version: 6.6.0
     installDate: 2026-03-16T22:54:45.787Z
-    lastUpdated: 2026-05-04T23:00:38.327Z
+    lastUpdated: 2026-05-05T10:24:07.964Z
     source: built-in
     npmPackage: null
     repoUrl: null
   - name: bmm
     version: 6.6.0
-    installDate: 2026-05-04T22:50:40.831Z
-    lastUpdated: 2026-05-04T23:00:38.327Z
+    installDate: 2026-05-05T10:24:07.543Z
+    lastUpdated: 2026-05-05T10:24:07.964Z
     source: built-in
     npmPackage: null
     repoUrl: null
   - name: bmb
     version: v1.7.0
-    installDate: 2026-05-04T22:50:40.884Z
-    lastUpdated: 2026-05-04T23:00:38.355Z
+    installDate: 2026-05-05T10:24:07.622Z
+    lastUpdated: 2026-05-05T10:24:07.989Z
     source: external
     npmPackage: bmad-builder
     repoUrl: https://github.com/bmad-code-org/bmad-builder
@@ -28,8 +28,8 @@ modules:
     sha: 86033fc9aeae2ca6d52c7cdb675c1f4bf17fc1c1
   - name: cis
     version: v0.2.0
-    installDate: 2026-05-04T22:50:40.905Z
-    lastUpdated: 2026-05-04T23:00:38.380Z
+    installDate: 2026-05-05T10:24:07.657Z
+    lastUpdated: 2026-05-05T10:24:08.010Z
     source: external
     npmPackage: bmad-creative-intelligence-suite
     repoUrl: https://github.com/bmad-code-org/bmad-module-creative-intelligence-suite
@@ -37,12 +37,20 @@ modules:
     sha: 14a63b893c07173b7a6cfe0fb6a9a72ba51d3cf1
   - name: tea
     version: v1.15.1
-    installDate: 2026-05-04T22:50:41.067Z
-    lastUpdated: 2026-05-04T23:00:38.403Z
+    installDate: 2026-05-05T10:24:07.860Z
+    lastUpdated: 2026-05-05T10:24:08.032Z
     source: external
     npmPackage: bmad-method-test-architecture-enterprise
     repoUrl: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
     channel: pinned
     sha: 7c94bdc6e3d2c8c3cad09eb0a32a42fade0e9079
+  - name: arc42-documentation-architect
+    version: 1.0.0
+    installDate: 2026-05-05T10:20:23.182Z
+    lastUpdated: 2026-05-05T10:24:08.076Z
+    source: custom
+    npmPackage: null
+    repoUrl: null
+    localPath: /Users/michael/Projekte/BMAD/arc42-documentation-architect
 ides:
   - claude-code
