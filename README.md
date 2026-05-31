@@ -1,5 +1,7 @@
 # Peach
 
+**Try it:** https://mschuerig.github.io/peach-web/
+
 Peach is a pitch discrimination ear training web app. It helps musicians improve their ability to detect fine pitch differences through rapid, reflexive two-note comparisons.
 
 **Repository:** https://github.com/mschuerig/peach-web
