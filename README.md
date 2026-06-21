@@ -65,6 +65,23 @@ The output goes to `dist/`.
 cargo test -p domain
 ```
 
+### Browser UI Testing (Playwright MCP)
+
+The repository ships a project-scoped [Playwright MCP](https://github.com/microsoft/playwright-mcp) server in `.mcp.json` so Claude Code can drive a real browser to exercise UI flows that unit tests cannot reach (Web Audio, MIDI, IndexedDB). It uses the installed Google Chrome (`--browser chrome`) with an ephemeral, in-memory profile (`--isolated`), and runs **headed** by default so audio playback and user gestures behave naturally.
+
+To run the browser without a visible window — for example in CI or a headless environment — add `--headless` to the server arguments in `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--browser", "chrome", "--isolated", "--headless"]
+    }
+  }
+}
+```
+
 ## Author's Note
 
 This project has three purposes
