@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**peach-web** is a Rust/Leptos ear-training web app using BMAD v6.6.0 for AI-orchestrated development. The codebase is a Cargo workspace with two crates (`domain/` for pure Rust logic, `web/` for Leptos CSR + browser APIs) built via Trunk to WASM. BMAD agents, workflows, and structured artifact generation drive the planning and implementation process.
+**peach-web** is a Rust/Leptos ear-training web app using BMAD v6.8.0 for AI-orchestrated development. The codebase is a Cargo workspace with two crates (`domain/` for pure Rust logic, `web/` for Leptos CSR + browser APIs) built via Trunk to WASM. BMAD agents, workflows, and structured artifact generation drive the planning and implementation process.
 
 User: Michael | Language: English | Skill level: intermediate
 

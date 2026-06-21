@@ -90,6 +90,47 @@ This project has three purposes
 - The ambitious: For me to gain experience with agentic software development. I'm using [Claude Code](https://code.claude.com/docs/) and the [BMad method](https://docs.bmad-method.org/) for development.
 - The optimistic: Learn about Rust for web development.
 
+## Installing & Updating BMad
+
+This project is developed with the [BMad method](https://docs.bmad-method.org/). BMad lives under `_bmad/` and deploys its agent skills to `.claude/skills/`; both are git-ignored **except** the manifest (`_bmad/_config/manifest.yaml`) and module configs, which are committed so the installed module set is reproducible.
+
+One **custom agent** is maintained in a separate repository — [mschuerig/claude-plugins](https://github.com/mschuerig/claude-plugins) — and installed here as a BMad custom module:
+
+- **Gernot** — arc42 Documentation Architect (`/agent-arc42-documentation-architect`), for creating and maintaining architecture documentation.
+
+All commands below run from the project root.
+
+### Install BMad (first time)
+
+```bash
+npx bmad-method install
+```
+
+Select the modules to install when prompted. This populates `_bmad/` and deploys the agent skills into `.claude/skills/`.
+
+### Update BMad
+
+⚠️ **Use Quick Update, not "Modify".** Run the installer and choose **Quick Update** (the first menu option), or run it non-interactively:
+
+```bash
+npx bmad-method install --action quick-update
+```
+
+Do **not** use the "Modify BMAD Installation" flow (`--action update`) for a routine update: it removes any module you don't re-select, and the external modules (`bmb`, `cis`, `tea`) and the custom agent **cannot** be re-selected from the menu — so they get wiped. Quick Update preserves every installed module and only refreshes them.
+
+### Install or update the custom agent
+
+The custom agent is installed from the `claude-plugins` repo. Use this after a fresh BMad install, or to pull a new version of Gernot:
+
+```bash
+npx bmad-method install --action update --yes \
+  --custom-source "https://github.com/mschuerig/claude-plugins/tree/main/bmad/arc42-documentation-architect"
+```
+
+⚠️ **`--yes` is required.** Without it, `--custom-source` clears the module selection and drops every other module. With `--yes`, the installer keeps all installed modules and adds the custom agent on top. Swap `/tree/main/` for `/tree/v1.0.0/` (or another tag) to pin a specific release instead of tracking the latest commit.
+
+Restart the Claude Code session afterward so the new skills load, then verify with `/bmad-help` or by activating an agent.
+
 ## License
 
 Source code is licensed under the [MIT License](LICENSE).
