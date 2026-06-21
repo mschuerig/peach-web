@@ -23,7 +23,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "staged=$(git diff --cached --name-only --diff-filter=d -- '*.rs'); if [ -n \"$staged\" ]; then echo \"$staged\" | xargs rustfmt && echo \"$staged\" | xargs git add; fi"
+            "command": "staged=$(git diff --cached --name-only --diff-filter=d -- '*.rs'); if [ -n \"$staged\" ]; then echo \"$staged\" | xargs leptosfmt && echo \"$staged\" | xargs rustfmt && echo \"$staged\" | xargs git add; fi"
           }
         ]
       }

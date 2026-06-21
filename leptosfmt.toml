@@ -1,0 +1,4 @@
+# Formatting for the Leptos `view!` macro (rustfmt skips macro bodies).
+# Kept in sync with rustfmt defaults so the two formatters never fight.
+max_width = 100
+tab_spaces = 4

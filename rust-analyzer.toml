@@ -1,0 +1,4 @@
+# Make in-editor "format document" run leptosfmt (which formats `view!` macro
+# bodies) and then rustfmt for everything else. Mirrors the pre-commit hook.
+[rustfmt]
+overrideCommand = ["leptosfmt", "--stdin", "--rustfmt"]

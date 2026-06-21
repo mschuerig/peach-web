@@ -26,6 +26,14 @@ jobs:
       - name: Check formatting
         run: cargo fmt --check
 
+      - name: Install leptosfmt
+        uses: baptiste0928/cargo-install@v3
+        with:
+          crate: leptosfmt
+
+      - name: Check view! macro formatting
+        run: leptosfmt --check .
+
       - name: Clippy lints
         run: cargo clippy --workspace --all-targets -- -D warnings
 
