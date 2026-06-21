@@ -5,6 +5,9 @@ target/
 # Build artifact copied by Trunk pre-build hook
 web/assets/soundfont/synth_worklet.wasm
 
+# Playwright MCP output (browser snapshots, console logs, screenshots)
+.playwright-mcp/
+
 # IDE
 .idea/
 
