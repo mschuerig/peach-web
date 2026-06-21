@@ -305,7 +305,9 @@ pub fn App() -> impl IntoView {
                         <Routes fallback=|| {
                             view! {
                                 <div class="py-12 text-center">
-                                    <h1 class="text-2xl font-bold dark:text-white">{move_tr!("page-not-found")}</h1>
+                                    <h1 class="text-2xl font-bold dark:text-white">
+                                        {move_tr!("page-not-found")}
+                                    </h1>
                                     <A
                                         href=base_href("/")
                                         attr:class="mt-4 inline-block min-h-11 min-w-11 rounded px-3 py-2 text-indigo-600 hover:text-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 dark:text-indigo-400 dark:hover:text-indigo-300"
@@ -316,10 +318,19 @@ pub fn App() -> impl IntoView {
                             }
                         }>
                             <Route path=path!("/") view=StartPage />
-                            <Route path=path!("/training/pitch-discrimination") view=PitchDiscriminationView />
+                            <Route
+                                path=path!("/training/pitch-discrimination")
+                                view=PitchDiscriminationView
+                            />
                             <Route path=path!("/training/pitch-matching") view=PitchMatchingView />
-                            <Route path=path!("/training/rhythm-offset-detection") view=RhythmOffsetDetectionView />
-                            <Route path=path!("/training/continuous-rhythm-matching") view=ContinuousRhythmMatchingView />
+                            <Route
+                                path=path!("/training/rhythm-offset-detection")
+                                view=RhythmOffsetDetectionView
+                            />
+                            <Route
+                                path=path!("/training/continuous-rhythm-matching")
+                                view=ContinuousRhythmMatchingView
+                            />
                             <Route path=path!("/profile") view=ProfileView />
                             <Route path=path!("/settings") view=SettingsView />
                             <Route path=path!("/info") view=InfoView />

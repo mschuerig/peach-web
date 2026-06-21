@@ -69,8 +69,6 @@ pub fn ProgressCard(mode: TrainingDiscipline) -> impl IntoView {
             }
             let ewma = p.current_ewma(mode);
             let trend = p.trend(mode);
-
-            // For rhythm disciplines, extract per-key metrics for spectrogram
             let spectrogram_metrics: Option<Vec<_>> = if mode.is_rhythm() {
                 let mut key_metrics = Vec::new();
                 for &range in &domain::TempoRange::ALL {
@@ -85,34 +83,39 @@ pub fn ProgressCard(mode: TrainingDiscipline) -> impl IntoView {
                 None
             };
             drop(p);
-
             let buckets = ptl.borrow().display_buckets(mode);
-
-            let spectrogram_data = spectrogram_metrics.map(|km| {
-                SpectrogramData::compute(&buckets, &km, SpectrogramThresholds::default())
-            });
-
+            let spectrogram_data = spectrogram_metrics
+                .map(|km| {
+                    SpectrogramData::compute(&buckets, &km, SpectrogramThresholds::default())
+                });
             let ewma_str = ewma.map(format_decimal_1).unwrap_or_default();
             let stddev_str = format_stddev(&buckets);
             let (arrow, arrow_color) = trend_arrow(trend);
             let trend_label = trend_text(trend);
             let display_name = i18n.tr(config.display_name);
             let unit_str = i18n.tr(config.unit_label);
-
             let card_aria = if mode.is_rhythm() {
-                tr!("spectrogram-chart-for", {
+                tr!(
+                    "spectrogram-chart-for", {
                     "name" => display_name.clone()
-                })
+                }
+                )
             } else {
-                tr!("progress-chart-for", {
+                tr!(
+                    "progress-chart-for", {
                     "name" => display_name.clone()
-                })
+                }
+                )
             };
-            let value_aria = tr!("current-trend", {
+            let value_aria = tr!(
+                "current-trend", {
                 "ewma" => ewma_str.clone(),
                 "unit" => unit_str.clone(),
                 "trend" => trend_label
-            });
+            }
+            );
+
+            // For rhythm disciplines, extract per-key metrics for spectrogram
 
             view! {
                 <div
@@ -128,9 +131,15 @@ pub fn ProgressCard(mode: TrainingDiscipline) -> impl IntoView {
                         </span>
                         <span class="flex items-baseline gap-1.5">
                             <span class="text-xl font-bold dark:text-white">{ewma_str}</span>
-                            <span class="text-xs text-gray-500 dark:text-gray-400">{unit_str.clone()}</span>
-                            <span class="text-xs text-gray-500 dark:text-gray-400">{stddev_str}</span>
-                            <span class=format!("text-lg {arrow_color}") aria-hidden="true">{arrow}</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">
+                                {unit_str.clone()}
+                            </span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">
+                                {stddev_str}
+                            </span>
+                            <span class=format!("text-lg {arrow_color}") aria-hidden="true">
+                                {arrow}
+                            </span>
                         </span>
                     </div>
                     // Chart — spectrogram for rhythm, line chart for pitch
@@ -141,7 +150,8 @@ pub fn ProgressCard(mode: TrainingDiscipline) -> impl IntoView {
                                 unit_label=unit_str
                                 chart_label=card_aria.clone()
                             />
-                        }.into_any()
+                        }
+                            .into_any()
                     } else {
                         view! {
                             <super::progress_chart::ProgressChart
@@ -150,11 +160,12 @@ pub fn ProgressCard(mode: TrainingDiscipline) -> impl IntoView {
                                 unit_label=unit_str
                                 chart_label=card_aria.clone()
                             />
-                        }.into_any()
+                        }
+                            .into_any()
                     }}
                 </div>
             }
-            .into_any()
+                .into_any()
         }}
     }
 }

@@ -820,11 +820,31 @@ pub fn PitchMatchingView() -> impl IntoView {
     view! {
         <div class="flex flex-col pt-4 pb-12 h-screen">
             <NavBar title=matching_title show_back=true on_back=on_nav_away_cb pill_group=true>
-                <NavIconButton label="Help".to_string() icon="?".to_string() on_click=on_help_cb circled=true />
-                <NavIconButton label="Settings".to_string() icon="\u{2699}\u{FE0F}".to_string() href=base_href("/settings") before_nav=on_nav_away_cb />
-                <NavIconButton label="Profile".to_string() icon="\u{1F4CA}".to_string() href=base_href("/profile") before_nav=on_nav_away_cb />
+                <NavIconButton
+                    label="Help".to_string()
+                    icon="?".to_string()
+                    on_click=on_help_cb
+                    circled=true
+                />
+                <NavIconButton
+                    label="Settings".to_string()
+                    icon="\u{2699}\u{FE0F}".to_string()
+                    href=base_href("/settings")
+                    before_nav=on_nav_away_cb
+                />
+                <NavIconButton
+                    label="Profile".to_string()
+                    icon="\u{1F4CA}".to_string()
+                    href=base_href("/profile")
+                    before_nav=on_nav_away_cb
+                />
             </NavBar>
-            <HelpModal title=move_tr!("matching-help-title") sections=PITCH_MATCHING_HELP is_open=is_help_open on_close=on_help_close />
+            <HelpModal
+                title=move_tr!("matching-help-title")
+                sections=PITCH_MATCHING_HELP
+                is_open=is_help_open
+                on_close=on_help_close
+            />
 
             <AudioGateOverlay />
 
@@ -839,7 +859,8 @@ pub fn PitchMatchingView() -> impl IntoView {
                         >
                             <span class="inline-block animate-pulse">"Loading sounds\u{2026}"</span>
                         </div>
-                    }.into_any()
+                    }
+                        .into_any()
                 } else {
                     view! { <span></span> }.into_any()
                 }
@@ -866,7 +887,8 @@ pub fn PitchMatchingView() -> impl IntoView {
                                     <span class="text-2xl font-bold">{text}</span>
                                     <span class="text-2xl">{arrow}</span>
                                 </div>
-                            }.into_any()
+                            }
+                                .into_any()
                         } else {
                             view! { <div class="h-8"></div> }.into_any()
                         }
@@ -879,8 +901,11 @@ pub fn PitchMatchingView() -> impl IntoView {
                 let label = interval_label_text.get();
                 if !label.is_empty() {
                     view! {
-                        <p class="text-center text-lg text-indigo-600 dark:text-indigo-400 font-medium mb-2">{label}</p>
-                    }.into_any()
+                        <p class="text-center text-lg text-indigo-600 dark:text-indigo-400 font-medium mb-2">
+                            {label}
+                        </p>
+                    }
+                        .into_any()
                 } else {
                     view! { <span></span> }.into_any()
                 }
@@ -912,7 +937,8 @@ pub fn PitchMatchingView() -> impl IntoView {
                         >
                             {msg}
                         </div>
-                    }.into_any()
+                    }
+                        .into_any()
                 } else {
                     view! { <span></span> }.into_any()
                 }
@@ -928,7 +954,8 @@ pub fn PitchMatchingView() -> impl IntoView {
                         >
                             {msg}
                         </div>
-                    }.into_any()
+                    }
+                        .into_any()
                 } else {
                     view! { <span></span> }.into_any()
                 }

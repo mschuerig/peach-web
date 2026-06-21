@@ -185,9 +185,13 @@ pub fn RhythmSpectrogramChart(
                 };
                 view! {
                     <rect
-                        x=format!("{x1:.1}") y=format!("{MARGIN_TOP:.1}")
-                        width=format!("{width:.1}") height=format!("{inner_h:.1}")
-                        class=fill_class fill="currentColor" opacity="0.06"
+                        x=format!("{x1:.1}")
+                        y=format!("{MARGIN_TOP:.1}")
+                        width=format!("{width:.1}")
+                        height=format!("{inner_h:.1}")
+                        class=fill_class
+                        fill="currentColor"
+                        opacity="0.06"
                     />
                 }
             })
@@ -204,10 +208,15 @@ pub fn RhythmSpectrogramChart(
                 let dx = col_x(i);
                 view! {
                     <line
-                        x1=format!("{dx:.1}") y1=format!("{MARGIN_TOP:.1}")
-                        x2=format!("{dx:.1}") y2=format!("{:.1}", MARGIN_TOP + inner_h)
-                        class="chart-zone-divider" stroke="currentColor"
-                        opacity="0.3" stroke-width="1" vector-effect="non-scaling-stroke"
+                        x1=format!("{dx:.1}")
+                        y1=format!("{MARGIN_TOP:.1}")
+                        x2=format!("{dx:.1}")
+                        y2=format!("{:.1}", MARGIN_TOP + inner_h)
+                        class="chart-zone-divider"
+                        stroke="currentColor"
+                        opacity="0.3"
+                        stroke-width="1"
+                        vector-effect="non-scaling-stroke"
                     />
                 }
             })
@@ -231,9 +240,13 @@ pub fn RhythmSpectrogramChart(
             let rh = (cell_h - cell_gap).max(1.0);
             heatmap_cells.push(view! {
                 <rect
-                    x=format!("{rx:.1}") y=format!("{ry:.1}")
-                    width=format!("{rw:.1}") height=format!("{rh:.1}")
-                    rx="2" fill=fill opacity=opacity
+                    x=format!("{rx:.1}")
+                    y=format!("{ry:.1}")
+                    width=format!("{rw:.1}")
+                    height=format!("{rh:.1}")
+                    rx="2"
+                    fill=fill
+                    opacity=opacity
                 />
             });
         }
@@ -251,8 +264,11 @@ pub fn RhythmSpectrogramChart(
                 <text
                     x="4"
                     y=format!("{ly:.1}")
-                    text-anchor="start" dominant-baseline="central"
-                    font-size="10" fill="currentColor" opacity="0.7"
+                    text-anchor="start"
+                    dominant-baseline="central"
+                    font-size="10"
+                    fill="currentColor"
+                    opacity="0.7"
                 >
                     {label}
                 </text>
@@ -404,23 +420,38 @@ pub fn RhythmSpectrogramChart(
 
             view! {
                 <rect
-                    x=format!("{rx:.1}") y=format!("{ry:.1}")
-                    width=format!("{cw:.1}") height=format!("{cell_h:.1}")
-                    fill="none" stroke="currentColor" stroke-width="2"
-                    vector-effect="non-scaling-stroke" class="chart-selection-line"
+                    x=format!("{rx:.1}")
+                    y=format!("{ry:.1}")
+                    width=format!("{cw:.1}")
+                    height=format!("{cell_h:.1}")
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    vector-effect="non-scaling-stroke"
+                    class="chart-selection-line"
                 />
                 <foreignObject
-                    x=format!("{fo_x:.1}") y=format!("{fo_y:.1}")
-                    width=format!("{popover_w:.0}") height=format!("{popover_h:.0}")
+                    x=format!("{fo_x:.1}")
+                    y=format!("{fo_y:.1}")
+                    width=format!("{popover_w:.0}")
+                    height=format!("{popover_h:.0}")
                 >
                     <div
                         class="backdrop-blur-md bg-white/90 dark:bg-gray-900/90 border border-gray-200 dark:border-gray-700 rounded-[6px] p-[6px] space-y-[2px]"
                         style="font-size: 8px; line-height: 1.3;"
                     >
-                        <div class="text-gray-500 dark:text-gray-400">{range_label}" \u{2014} "{date_str}</div>
+                        <div class="text-gray-500 dark:text-gray-400">
+                            {range_label}" \u{2014} "{date_str}
+                        </div>
                         <div class="font-bold dark:text-white">{mean_str}"%"</div>
-                        {early_text.map(|t| view! { <div class="text-gray-500 dark:text-gray-400">{t}</div> })}
-                        {late_text.map(|t| view! { <div class="text-gray-500 dark:text-gray-400">{t}</div> })}
+                        {early_text
+                            .map(|t| {
+                                view! { <div class="text-gray-500 dark:text-gray-400">{t}</div> }
+                            })}
+                        {late_text
+                            .map(|t| {
+                                view! { <div class="text-gray-500 dark:text-gray-400">{t}</div> }
+                            })}
                     </div>
                 </foreignObject>
             }
@@ -475,65 +506,77 @@ pub fn RhythmSpectrogramChart(
     view! {
         <div class="mt-1 text-xs text-gray-400 dark:text-gray-500">{unit_label}</div>
         <div class="flex h-[180px] md:h-[240px]">
-        <div
-            node_ref=container_ref
-            class=if is_scrollable { "flex-1 min-w-0 overflow-x-auto chart-scroll-container" } else { "flex-1 min-w-0 flex justify-end" }
-        >
-        <svg
-            viewBox=format!("0 0 {viewbox_w} {viewbox_height}")
-            width=svg_width height="100%"
-            role="img" aria-label=chart_label
-            preserveAspectRatio="none"
-            on:click=on_chart_click
-            on:keydown=on_keydown
-            tabindex="0"
-        >
-            {zone_bgs}
-            {dividers}
-            {heatmap_cells}
-            {x_labels
-                .into_iter()
-                .map(|(lx, label)| {
-                    let ly = label_y.clone();
+            <div
+                node_ref=container_ref
+                class=if is_scrollable {
+                    "flex-1 min-w-0 overflow-x-auto chart-scroll-container"
+                } else {
+                    "flex-1 min-w-0 flex justify-end"
+                }
+            >
+                <svg
+                    viewBox=format!("0 0 {viewbox_w} {viewbox_height}")
+                    width=svg_width
+                    height="100%"
+                    role="img"
+                    aria-label=chart_label
+                    preserveAspectRatio="none"
+                    on:click=on_chart_click
+                    on:keydown=on_keydown
+                    tabindex="0"
+                >
+                    {zone_bgs}
+                    {dividers}
+                    {heatmap_cells}
+                    {x_labels
+                        .into_iter()
+                        .map(|(lx, label)| {
+                            let ly = label_y.clone();
+                            view! {
+                                <text
+                                    x=format!("{lx:.1}")
+                                    y=ly
+                                    text-anchor="middle"
+                                    font-size="11"
+                                    fill="currentColor"
+                                    opacity="0.6"
+                                >
+                                    {label}
+                                </text>
+                            }
+                        })
+                        .collect::<Vec<_>>()}
+                    {selection_and_popover}
+                </svg>
+            </div>
+            // Fixed Y-axis (right side, non-scrolling)
+            <svg
+                viewBox=format!("0 0 {Y_AXIS_VB_W} {viewbox_height}")
+                class="flex-none w-10"
+                height="100%"
+                aria-hidden="true"
+                preserveAspectRatio="none"
+            >
+                {y_axis_labels}
+            </svg>
+        </div>
+        <div class="flex flex-wrap gap-x-2 gap-y-0.5 mt-1 text-[10px] text-gray-500 dark:text-gray-400">
+            {LEGEND_LEVELS
+                .iter()
+                .map(|(level, key)| {
+                    let color = cell_fill(Some(*level));
+                    let label = untrack(|| i18n.tr(key));
                     view! {
-                        <text
-                            x=format!("{lx:.1}") y=ly
-                            text-anchor="middle" font-size="11"
-                            fill="currentColor" opacity="0.6"
-                        >
+                        <span class="inline-flex items-center gap-1">
+                            <span
+                                class="inline-block w-2.5 h-2.5 rounded-sm"
+                                style=format!("background-color: {color}; opacity: 0.7;")
+                            />
                             {label}
-                        </text>
+                        </span>
                     }
                 })
                 .collect::<Vec<_>>()}
-            {selection_and_popover}
-        </svg>
-        </div>
-        // Fixed Y-axis (right side, non-scrolling)
-        <svg
-            viewBox=format!("0 0 {Y_AXIS_VB_W} {viewbox_height}")
-            class="flex-none w-10"
-            height="100%"
-            aria-hidden="true"
-            preserveAspectRatio="none"
-        >
-            {y_axis_labels}
-        </svg>
-        </div>
-        <div class="flex flex-wrap gap-x-2 gap-y-0.5 mt-1 text-[10px] text-gray-500 dark:text-gray-400">
-            {LEGEND_LEVELS.iter().map(|(level, key)| {
-                let color = cell_fill(Some(*level));
-                let label = untrack(|| i18n.tr(key));
-                view! {
-                    <span class="inline-flex items-center gap-1">
-                        <span
-                            class="inline-block w-2.5 h-2.5 rounded-sm"
-                            style=format!("background-color: {color}; opacity: 0.7;")
-                        />
-                        {label}
-                    </span>
-                }
-            }).collect::<Vec<_>>()}
         </div>
         <div class="sr-only" role="status" aria-live="polite">
             {live_region_text}

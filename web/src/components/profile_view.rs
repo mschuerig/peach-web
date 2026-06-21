@@ -26,18 +26,26 @@ pub fn ProfileView() -> impl IntoView {
     view! {
         <div class="pt-4 pb-12">
             <NavBar title=move_tr!("profile-title") show_back=true>
-                <NavIconButton label=Signal::derive(move || tr!("nav-help")) icon="?".to_string() on_click=Callback::new(move |_| is_help_open.set(true)) circled=true />
+                <NavIconButton
+                    label=Signal::derive(move || tr!("nav-help"))
+                    icon="?".to_string()
+                    on_click=Callback::new(move |_| is_help_open.set(true))
+                    circled=true
+                />
             </NavBar>
-            <HelpModal title=move_tr!("profile-help-title") sections=PROFILE_HELP is_open=is_help_open />
+            <HelpModal
+                title=move_tr!("profile-help-title")
+                sections=PROFILE_HELP
+                is_open=is_help_open
+            />
 
             {move || {
                 if !is_profile_loaded.get() {
                     return view! {
                         <p class="mt-6 text-gray-500 dark:text-gray-400">{move_tr!("loading")}</p>
                     }
-                    .into_any();
+                        .into_any();
                 }
-
                 let p = profile.borrow();
                 let active_names: Vec<String> = TrainingDiscipline::ALL
                     .iter()
@@ -45,7 +53,6 @@ pub fn ProfileView() -> impl IntoView {
                     .map(|&m| i18n.tr(m.config().display_name))
                     .collect();
                 drop(p);
-
                 if active_names.is_empty() {
                     let empty_aria = tr!("profile-no-data-aria");
                     return view! {
@@ -55,12 +62,13 @@ pub fn ProfileView() -> impl IntoView {
                             </p>
                         </div>
                     }
-                    .into_any();
+                        .into_any();
                 }
-
-                let scroll_aria = tr!("profile-showing-progress", {
+                let scroll_aria = tr!(
+                    "profile-showing-progress", {
                     "modes" => active_names.join(", ")
-                });
+                }
+                );
 
                 view! {
                     <div class="mt-6 space-y-4" aria-label=scroll_aria>
@@ -70,7 +78,7 @@ pub fn ProfileView() -> impl IntoView {
                             .collect::<Vec<_>>()}
                     </div>
                 }
-                .into_any()
+                    .into_any()
             }}
         </div>
     }

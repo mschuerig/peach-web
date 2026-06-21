@@ -35,7 +35,10 @@ pub fn NavIconButton(
 
     if let Some(href) = href {
         view! {
-            <A href=href attr:class=class attr:aria-label=move || label.get()
+            <A
+                href=href
+                attr:class=class
+                attr:aria-label=move || label.get()
                 on:click=move |_| {
                     if let Some(cb) = before_nav {
                         cb.run(());
@@ -43,19 +46,19 @@ pub fn NavIconButton(
                     nav_push();
                 }
             >
-                <span class=icon_class aria-hidden="true">{icon}</span>
+                <span class=icon_class aria-hidden="true">
+                    {icon}
+                </span>
             </A>
         }
         .into_any()
     } else {
         let on_click = on_click.unwrap_or_else(|| Callback::new(|_| {}));
         view! {
-            <button
-                on:click=move |ev| on_click.run(ev)
-                class=class
-                aria-label=move || label.get()
-            >
-                <span class=icon_class aria-hidden="true">{icon}</span>
+            <button on:click=move |ev| on_click.run(ev) class=class aria-label=move || label.get()>
+                <span class=icon_class aria-hidden="true">
+                    {icon}
+                </span>
             </button>
         }
         .into_any()
@@ -117,18 +120,20 @@ pub fn NavBar(
     };
 
     view! {
-        <nav role="navigation" aria-label=move || tr!("page-navigation") class="flex w-full items-center gap-2 mb-4">
+        <nav
+            role="navigation"
+            aria-label=move || tr!("page-navigation")
+            class="flex w-full items-center gap-2 mb-4"
+        >
             // Left: back button, custom content, or spacer — flex-1 for equal side widths
-            <div class="flex-1 flex items-center">
-                {left}
-            </div>
+            <div class="flex-1 flex items-center">{left}</div>
             // Center: title — shrinks and truncates when space is tight
-            <h1 class="shrink min-w-0 text-center text-lg font-bold truncate dark:text-white">{move || title.get()}</h1>
+            <h1 class="shrink min-w-0 text-center text-lg font-bold truncate dark:text-white">
+                {move || title.get()}
+            </h1>
             // Right: action icons — flex-1 mirrors left for centering
             <div class="flex-1 flex justify-end">
-                <div class=right_class>
-                    {children.map(|c| c())}
-                </div>
+                <div class=right_class>{children.map(|c| c())}</div>
             </div>
         </nav>
     }

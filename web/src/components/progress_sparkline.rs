@@ -77,37 +77,27 @@ pub fn ProgressSparkline(mode: TrainingDiscipline) -> impl IntoView {
             let ewma = p.current_ewma(mode);
             let trend = p.trend(mode);
             drop(p);
-
             let buckets = progress_timeline.borrow().display_buckets(mode);
-
             let values: Vec<f64> = buckets.iter().map(|b| b.mean).collect();
             let points = compute_points(&values);
             let stroke_color = trend_stroke_color(trend);
-
-            let ewma_str = ewma.map(|v| {
-                let formatted = format!("{v:.1}");
-                if mode.is_rhythm() {
-                    tr!("value-percent-16th", {"value" => formatted})
-                } else {
-                    tr!("value-cents", {"value" => formatted})
-                }
-            }).unwrap_or_default();
+            let ewma_str = ewma
+                .map(|v| {
+                    let formatted = format!("{v:.1}");
+                    if mode.is_rhythm() {
+                        tr!("value-percent-16th", {"value" => formatted})
+                    } else {
+                        tr!("value-cents", {"value" => formatted})
+                    }
+                })
+                .unwrap_or_default();
             let trend_str = trend_label(trend);
             let mode_name = i18n.tr(mode.config().display_name);
-
             let aria = format!("{mode_name}: {ewma_str}, {trend_str}");
 
             view! {
-                <div
-                    class="inline-flex items-center gap-1.5"
-                    aria-label=aria
-                >
-                    <svg
-                        width="60"
-                        height="24"
-                        viewBox="0 0 60 24"
-                        aria-hidden="true"
-                    >
+                <div class="inline-flex items-center gap-1.5" aria-label=aria>
+                    <svg width="60" height="24" viewBox="0 0 60 24" aria-hidden="true">
                         <polyline
                             points=points
                             fill="none"
@@ -120,7 +110,7 @@ pub fn ProgressSparkline(mode: TrainingDiscipline) -> impl IntoView {
                     </span>
                 </div>
             }
-            .into_any()
+                .into_any()
         }}
     }
 }

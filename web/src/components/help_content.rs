@@ -64,24 +64,37 @@ pub fn HelpContent(
 
     view! {
         <div class="space-y-5">
-            {sections.iter().map(|section| {
-                let title_key = section.title_key;
-                let body_key = section.body_key;
-                let heading = if use_h2 {
-                    view! { <h2 class="text-lg font-semibold dark:text-white">{move || i18n.tr(title_key)}</h2> }.into_any()
-                } else {
-                    view! { <h3 class="text-lg font-semibold dark:text-white">{move || i18n.tr(title_key)}</h3> }.into_any()
-                };
-                view! {
-                    <div>
-                        {heading}
-                        <div
-                            class="mt-2 text-gray-700 dark:text-gray-300"
-                            inner_html=move || process_markdown(&i18n.tr(body_key))
-                        />
-                    </div>
-                }
-            }).collect::<Vec<_>>()}
+            {sections
+                .iter()
+                .map(|section| {
+                    let title_key = section.title_key;
+                    let body_key = section.body_key;
+                    let heading = if use_h2 {
+                        view! {
+                            <h2 class="text-lg font-semibold dark:text-white">
+                                {move || i18n.tr(title_key)}
+                            </h2>
+                        }
+                            .into_any()
+                    } else {
+                        view! {
+                            <h3 class="text-lg font-semibold dark:text-white">
+                                {move || i18n.tr(title_key)}
+                            </h3>
+                        }
+                            .into_any()
+                    };
+                    view! {
+                        <div>
+                            {heading}
+                            <div
+                                class="mt-2 text-gray-700 dark:text-gray-300"
+                                inner_html=move || process_markdown(&i18n.tr(body_key))
+                            />
+                        </div>
+                    }
+                })
+                .collect::<Vec<_>>()}
         </div>
     }
 }
@@ -143,7 +156,9 @@ pub fn HelpModal(
                             {move || tr!("done")}
                         </button>
                     </div>
-                    <h2 class="shrink min-w-0 text-center text-xl font-bold truncate">{move || title.get()}</h2>
+                    <h2 class="shrink min-w-0 text-center text-xl font-bold truncate">
+                        {move || title.get()}
+                    </h2>
                     <div class="flex-1"></div>
                 </div>
                 <div class="overflow-y-auto flex-1 min-h-0">

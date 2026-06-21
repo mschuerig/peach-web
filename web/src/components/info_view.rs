@@ -38,21 +38,26 @@ pub fn InfoView() -> impl IntoView {
 
     view! {
         <div class="pt-4 pb-12">
-            <NavBar title=move_tr!("app-name") left_content=ViewFn::from({
-                move || {
-                    view! {
-                        <button
-                            on:click=move |_| go_back()
-                            class="min-h-11 min-w-11 px-3 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-200 dark:focus:ring-offset-gray-900"
-                            aria-label=move || move_tr!("done").get()
-                        >
-                            {move_tr!("done")}
-                        </button>
-                    }.into_any()
-                }
-            })>
-            </NavBar>
-            <p class="text-sm text-gray-500 dark:text-gray-400 text-center -mt-2 mb-4">{move_tr!("version-label", {"number" => "0.1.0"})}</p>
+            <NavBar
+                title=move_tr!("app-name")
+                left_content=ViewFn::from({
+                    move || {
+                        view! {
+                            <button
+                                on:click=move |_| go_back()
+                                class="min-h-11 min-w-11 px-3 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-200 dark:focus:ring-offset-gray-900"
+                                aria-label=move || move_tr!("done").get()
+                            >
+                                {move_tr!("done")}
+                            </button>
+                        }
+                            .into_any()
+                    }
+                })
+            ></NavBar>
+            <p class="text-sm text-gray-500 dark:text-gray-400 text-center -mt-2 mb-4">
+                {move_tr!("version-label", {"number" => "0.1.0"})}
+            </p>
 
             <div class="mt-8 space-y-8">
                 <HelpContent sections=INFO_HELP use_h2=true />

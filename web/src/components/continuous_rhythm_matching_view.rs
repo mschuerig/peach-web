@@ -666,11 +666,31 @@ pub fn ContinuousRhythmMatchingView() -> impl IntoView {
     view! {
         <div class="flex flex-col pt-4 pb-12 h-screen">
             <NavBar title=fill_the_gap_title show_back=true on_back=on_nav_away_cb pill_group=true>
-                <NavIconButton label="Help".to_string() icon="?".to_string() on_click=on_help_cb circled=true />
-                <NavIconButton label="Settings".to_string() icon="\u{2699}\u{FE0F}".to_string() href=base_href("/settings") before_nav=on_nav_away_cb />
-                <NavIconButton label="Profile".to_string() icon="\u{1F4CA}".to_string() href=base_href("/profile") before_nav=on_nav_away_cb />
+                <NavIconButton
+                    label="Help".to_string()
+                    icon="?".to_string()
+                    on_click=on_help_cb
+                    circled=true
+                />
+                <NavIconButton
+                    label="Settings".to_string()
+                    icon="\u{2699}\u{FE0F}".to_string()
+                    href=base_href("/settings")
+                    before_nav=on_nav_away_cb
+                />
+                <NavIconButton
+                    label="Profile".to_string()
+                    icon="\u{1F4CA}".to_string()
+                    href=base_href("/profile")
+                    before_nav=on_nav_away_cb
+                />
             </NavBar>
-            <HelpModal title=move_tr!("fill-the-gap-help-title") sections=CONTINUOUS_RHYTHM_MATCHING_HELP is_open=is_help_open on_close=on_help_close />
+            <HelpModal
+                title=move_tr!("fill-the-gap-help-title")
+                sections=CONTINUOUS_RHYTHM_MATCHING_HELP
+                is_open=is_help_open
+                on_close=on_help_close
+            />
 
             <AudioGateOverlay />
 
@@ -699,7 +719,8 @@ pub fn ContinuousRhythmMatchingView() -> impl IntoView {
                         if tap_feedback_visible.get() {
                             if let Some(ms) = tap_offset_ms.get() {
                                 let abs_ms = ms.abs();
-                                let pct_of_sixteenth = domain::types::RhythmOffset::new(ms).percentage_of_sixteenth(tempo);
+                                let pct_of_sixteenth = domain::types::RhythmOffset::new(ms)
+                                    .percentage_of_sixteenth(tempo);
                                 let color = if pct_of_sixteenth <= GREEN_THRESHOLD_PCT {
                                     "text-green-600 dark:text-green-400"
                                 } else if pct_of_sixteenth <= YELLOW_THRESHOLD_PCT {
@@ -707,13 +728,22 @@ pub fn ContinuousRhythmMatchingView() -> impl IntoView {
                                 } else {
                                     "text-red-600 dark:text-red-400"
                                 };
-                                let direction = if ms < 0.0 { "\u{2190}" } else if ms > 0.0 { "\u{2192}" } else { "" };
+                                let direction = if ms < 0.0 {
+                                    "\u{2190}"
+                                } else if ms > 0.0 {
+                                    "\u{2192}"
+                                } else {
+                                    ""
+                                };
                                 view! {
-                                    <div class=format!("flex items-center gap-1 text-lg font-semibold {color}")>
+                                    <div class=format!(
+                                        "flex items-center gap-1 text-lg font-semibold {color}",
+                                    )>
                                         <span>{direction}</span>
                                         <span>{format!("{:.0} ms", abs_ms)}</span>
                                     </div>
-                                }.into_any()
+                                }
+                                    .into_any()
                             } else {
                                 view! { <div class="w-8 h-8"></div> }.into_any()
                             }
@@ -731,33 +761,37 @@ pub fn ContinuousRhythmMatchingView() -> impl IntoView {
 
             // 4-dot visual metronome
             <div class="flex justify-center items-center gap-6 my-8" aria-hidden="true">
-                {(0..4usize).map(|i| {
-                    let is_accent = i == 0;
-                    view! {
-                        <div class=move || {
-                            let active = active_dot.get() == Some(i);
-                            let is_gap = gap_dot.get() == Some(i);
-                            let size = if is_accent { "w-10 h-10" } else { "w-7 h-7" };
-                            if is_gap {
-                                // Gap dot: outline circle (empty)
-                                let border_color = if active {
-                                    "border-blue-500 dark:border-blue-400 bg-blue-500/20"
+                {(0..4usize)
+                    .map(|i| {
+                        let is_accent = i == 0;
+                        view! {
+                            <div class=move || {
+                                let active = active_dot.get() == Some(i);
+                                let is_gap = gap_dot.get() == Some(i);
+                                let size = if is_accent { "w-10 h-10" } else { "w-7 h-7" };
+                                if is_gap {
+                                    let border_color = if active {
+                                        "border-blue-500 dark:border-blue-400 bg-blue-500/20"
+                                    } else {
+                                        "border-gray-400 dark:border-gray-500 bg-transparent"
+                                    };
+                                    format!(
+                                        "{size} rounded-full border-3 transition-colors duration-75 {border_color}",
+                                    )
                                 } else {
-                                    "border-gray-400 dark:border-gray-500 bg-transparent"
-                                };
-                                format!("{size} rounded-full border-3 transition-colors duration-75 {border_color}")
-                            } else {
-                                // Normal dot: filled
-                                let color = if active {
-                                    "bg-blue-500 dark:bg-blue-400"
-                                } else {
-                                    "bg-gray-300 dark:bg-gray-600"
-                                };
-                                format!("{size} rounded-full transition-colors duration-75 {color}")
-                            }
-                        } />
-                    }
-                }).collect_view()}
+                                    let color = if active {
+                                        "bg-blue-500 dark:bg-blue-400"
+                                    } else {
+                                        "bg-gray-300 dark:bg-gray-600"
+                                    };
+                                    format!(
+                                        "{size} rounded-full transition-colors duration-75 {color}",
+                                    )
+                                }
+                            } />
+                        }
+                    })
+                    .collect_view()}
             </div>
 
             // Cycle counter (progress within trial)
@@ -778,13 +812,18 @@ pub fn ContinuousRhythmMatchingView() -> impl IntoView {
                     view! {
                         <div class="text-center py-2 px-4 mx-auto rounded-lg bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 max-w-xs">
                             <div class="text-sm font-medium text-blue-700 dark:text-blue-300">
-                                {tr!("hit-rate-label", {"hits" => hits.to_string(), "total" => CYCLES_PER_TRIAL.to_string()})}
+                                {tr!(
+                                    "hit-rate-label", {"hits" => hits.to_string(), "total" => CYCLES_PER_TRIAL.to_string()}
+                                )}
                             </div>
                             <div class="text-xs text-blue-600 dark:text-blue-400">
-                                {tr!("mean-offset-label", {"value" => format!("{:.0}", mean_ms.abs())})}
+                                {tr!(
+                                    "mean-offset-label", {"value" => format!("{:.0}", mean_ms.abs())}
+                                )}
                             </div>
                         </div>
-                    }.into_any()
+                    }
+                        .into_any()
                 } else {
                     view! { <div></div> }.into_any()
                 }
@@ -811,7 +850,8 @@ pub fn ContinuousRhythmMatchingView() -> impl IntoView {
                         >
                             {msg}
                         </div>
-                    }.into_any()
+                    }
+                        .into_any()
                 } else {
                     view! { <span></span> }.into_any()
                 }
@@ -827,7 +867,8 @@ pub fn ContinuousRhythmMatchingView() -> impl IntoView {
                         >
                             {msg}
                         </div>
-                    }.into_any()
+                    }
+                        .into_any()
                 } else {
                     view! { <span></span> }.into_any()
                 }

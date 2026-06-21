@@ -58,15 +58,13 @@ pub fn TrainingStats(
     view! {
         <div class="text-left mb-4">
             // Latest value
-            <div
-                class=move || {
-                    if latest_value.get().is_some() {
-                        "flex items-baseline gap-1.5 text-sm text-gray-600 dark:text-gray-400"
-                    } else {
-                        "flex items-baseline gap-1.5 text-sm text-gray-600 dark:text-gray-400 opacity-0"
-                    }
+            <div class=move || {
+                if latest_value.get().is_some() {
+                    "flex items-baseline gap-1.5 text-sm text-gray-600 dark:text-gray-400"
+                } else {
+                    "flex items-baseline gap-1.5 text-sm text-gray-600 dark:text-gray-400 opacity-0"
                 }
-            >
+            }>
                 <span>{move_tr!("latest")}</span>
                 <span class="font-medium dark:text-gray-300">
                     {move || latest_value.get().map(format_value).unwrap_or_default()}
@@ -76,27 +74,26 @@ pub fn TrainingStats(
                     if let Some(t) = trend.get() {
                         let (arrow, color, label) = trend_arrow(t);
                         view! {
-                            <span class=format!("text-base {color}") aria-label=label>{arrow}</span>
-                        }.into_any()
+                            <span class=format!("text-base {color}") aria-label=label>
+                                {arrow}
+                            </span>
+                        }
+                            .into_any()
                     } else {
                         view! { <span></span> }.into_any()
                     }
                 }}
             </div>
             // Session best
-            <div
-                class=move || {
-                    if session_best.get().is_some() {
-                        "text-xs text-gray-500 dark:text-gray-500 mt-0.5"
-                    } else {
-                        "text-xs text-gray-500 dark:text-gray-500 mt-0.5 opacity-0"
-                    }
+            <div class=move || {
+                if session_best.get().is_some() {
+                    "text-xs text-gray-500 dark:text-gray-500 mt-0.5"
+                } else {
+                    "text-xs text-gray-500 dark:text-gray-500 mt-0.5 opacity-0"
                 }
-            >
+            }>
                 <span>{move_tr!("best")}</span>
-                <span>
-                    {move || session_best.get().map(format_value).unwrap_or_default()}
-                </span>
+                <span>{move || session_best.get().map(format_value).unwrap_or_default()}</span>
             </div>
         </div>
     }

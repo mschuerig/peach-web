@@ -803,118 +803,124 @@ pub fn ProgressChart(
     view! {
         <div class="mt-1 text-xs text-gray-400 dark:text-gray-500">{unit_label}</div>
         <div class="flex h-[180px] md:h-[240px]">
-        // Scrollable chart area
-        <div
-            node_ref=container_ref
-            class=if is_scrollable { "flex-1 min-w-0 overflow-x-auto chart-scroll-container" } else { "flex-1 min-w-0 flex justify-end" }
-        >
-        <svg
-            viewBox=format!("0 0 {viewbox_w} {viewbox_height}")
-            width=svg_width
-            height="100%"
-            role="img"
-            aria-label=chart_label.clone()
-            preserveAspectRatio="none"
-            on:click=on_chart_click
-        >
-            // Grid lines (behind everything)
-            {h_grid_lines}
-            {v_grid_lines}
-            // Layer 1: Zone backgrounds
-            {zone_bgs}
-            // Layer 2: Zone dividers
-            {dividers}
-            // Layer 3: Stddev band
-            {band_path.map(|d| {
-                view! {
-                    <path
-                        d=d
-                        class="chart-stddev-band fill-blue-500 dark:fill-blue-400"
-                        opacity="0.15"
-                    />
+            // Scrollable chart area
+            <div
+                node_ref=container_ref
+                class=if is_scrollable {
+                    "flex-1 min-w-0 overflow-x-auto chart-scroll-container"
+                } else {
+                    "flex-1 min-w-0 flex justify-end"
                 }
-            })}
-            // Layer 4: Mean trend line
-            {mean_points.map(|pts| {
-                view! {
-                    <polyline
-                        points=pts
-                        fill="none"
-                        stroke="rgb(59, 130, 246)"
-                        stroke-width="2"
-                        stroke-linejoin="round"
+            >
+                <svg
+                    viewBox=format!("0 0 {viewbox_w} {viewbox_height}")
+                    width=svg_width
+                    height="100%"
+                    role="img"
+                    aria-label=chart_label.clone()
+                    preserveAspectRatio="none"
+                    on:click=on_chart_click
+                >
+                    // Grid lines (behind everything)
+                    {h_grid_lines}
+                    {v_grid_lines}
+                    // Layer 1: Zone backgrounds
+                    {zone_bgs}
+                    // Layer 2: Zone dividers
+                    {dividers}
+                    // Layer 3: Stddev band
+                    {band_path
+                        .map(|d| {
+                            view! {
+                                <path
+                                    d=d
+                                    class="chart-stddev-band fill-blue-500 dark:fill-blue-400"
+                                    opacity="0.15"
+                                />
+                            }
+                        })}
+                    // Layer 4: Mean trend line
+                    {mean_points
+                        .map(|pts| {
+                            view! {
+                                <polyline
+                                    points=pts
+                                    fill="none"
+                                    stroke="rgb(59, 130, 246)"
+                                    stroke-width="2"
+                                    stroke-linejoin="round"
+                                    vector-effect="non-scaling-stroke"
+                                    class="dark:stroke-blue-400"
+                                />
+                            }
+                        })}
+                    // Layer 5: Session dots
+                    {session_dots}
+                    // Layer 6: Baseline
+                    <line
+                        x1=baseline_x1
+                        y1=baseline_y_str.clone()
+                        x2=baseline_x2
+                        y2=baseline_y_str
+                        class="chart-baseline"
+                        stroke="rgb(34, 197, 94)"
+                        stroke-width="1"
+                        stroke-dasharray="5 3"
+                        opacity="0.60"
                         vector-effect="non-scaling-stroke"
-                        class="dark:stroke-blue-400"
                     />
-                }
-            })}
-            // Layer 5: Session dots
-            {session_dots}
-            // Layer 6: Baseline
-            <line
-                x1=baseline_x1
-                y1=baseline_y_str.clone()
-                x2=baseline_x2
-                y2=baseline_y_str
-                class="chart-baseline"
-                stroke="rgb(34, 197, 94)"
-                stroke-width="1"
-                stroke-dasharray="5 3"
-                opacity="0.60"
-                vector-effect="non-scaling-stroke"
-            />
-            // X-axis labels
-            {x_labels
-                .into_iter()
-                .map(|(lx, label)| {
-                    let ly = label_y.clone();
-                    view! {
-                        <text
-                            x=format!("{lx:.1}")
-                            y=ly
-                            text-anchor="middle"
-                            font-size="13"
-                            fill="currentColor"
-                            opacity="0.6"
-                        >
-                            {label}
-                        </text>
-                    }
-                })
-                .collect::<Vec<_>>()}
-            // Year labels
-            {year_labels
-                .into_iter()
-                .map(|(lx, label)| {
-                    let ly = year_label_y.clone();
-                    view! {
-                        <text
-                            x=format!("{lx:.1}")
-                            y=ly
-                            text-anchor="middle"
-                            font-size="13"
-                            fill="currentColor"
-                            opacity="0.5"
-                        >
-                            {label}
-                        </text>
-                    }
-                })
-                .collect::<Vec<_>>()}
-            // Layer 7: Selection line and annotation popover
-            {selection_line_and_popover}
-        </svg>
-        </div>
-        // Fixed Y-axis (right side, non-scrolling)
-        <svg
-            viewBox=format!("0 0 {Y_AXIS_VB_W} {viewbox_height}")
-            class="flex-none w-8"
-            height="100%"
-            aria-hidden="true"
-            preserveAspectRatio="none"
-        >
-            {y_axis_ticks}
-        </svg>
+                    // X-axis labels
+                    {x_labels
+                        .into_iter()
+                        .map(|(lx, label)| {
+                            let ly = label_y.clone();
+                            view! {
+                                <text
+                                    x=format!("{lx:.1}")
+                                    y=ly
+                                    text-anchor="middle"
+                                    font-size="13"
+                                    fill="currentColor"
+                                    opacity="0.6"
+                                >
+                                    {label}
+                                </text>
+                            }
+                        })
+                        .collect::<Vec<_>>()}
+                    // Year labels
+                    {year_labels
+                        .into_iter()
+                        .map(|(lx, label)| {
+                            let ly = year_label_y.clone();
+                            view! {
+                                <text
+                                    x=format!("{lx:.1}")
+                                    y=ly
+                                    text-anchor="middle"
+                                    font-size="13"
+                                    fill="currentColor"
+                                    opacity="0.5"
+                                >
+                                    {label}
+                                </text>
+                            }
+                        })
+                        .collect::<Vec<_>>()}
+                    // Layer 7: Selection line and annotation popover
+                    {selection_line_and_popover}
+                </svg>
+            </div>
+            // Fixed Y-axis (right side, non-scrolling)
+            <svg
+                viewBox=format!("0 0 {Y_AXIS_VB_W} {viewbox_height}")
+                class="flex-none w-8"
+                height="100%"
+                aria-hidden="true"
+                preserveAspectRatio="none"
+            >
+                {y_axis_ticks}
+            </svg>
         </div>
         // Task 10: Accessibility — screen reader live region
         <div class="sr-only" role="status" aria-live="polite">

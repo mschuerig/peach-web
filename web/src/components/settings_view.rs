@@ -56,9 +56,7 @@ fn SettingsRow(#[prop(into)] label: Signal<String>, children: Children) -> impl 
     view! {
         <div class="flex items-center justify-between px-4 py-3 min-h-[44px]">
             <span class="text-sm text-gray-900 dark:text-gray-100">{move || label.get()}</span>
-            <div class="flex items-center">
-                {children()}
-            </div>
+            <div class="flex items-center">{children()}</div>
         </div>
     }
 }
@@ -69,9 +67,7 @@ fn SettingsRowDynamic(label: Signal<String>, children: Children) -> impl IntoVie
     view! {
         <div class="flex items-center justify-between px-4 py-3 min-h-[44px]">
             <span class="text-sm text-gray-900 dark:text-gray-100">{move || label.get()}</span>
-            <div class="flex items-center">
-                {children()}
-            </div>
+            <div class="flex items-center">{children()}</div>
         </div>
     }
 }
@@ -332,9 +328,18 @@ pub fn SettingsView() -> impl IntoView {
     view! {
         <div class="pt-4 pb-12">
             <NavBar title=move_tr!("settings-title") show_back=true>
-                <NavIconButton label=Signal::derive(move || tr!("nav-help")) icon="?".to_string() on_click=Callback::new(move |_| is_help_open.set(true)) circled=true />
+                <NavIconButton
+                    label=Signal::derive(move || tr!("nav-help"))
+                    icon="?".to_string()
+                    on_click=Callback::new(move |_| is_help_open.set(true))
+                    circled=true
+                />
             </NavBar>
-            <HelpModal title=move_tr!("settings-help-title") sections=SETTINGS_HELP is_open=is_help_open />
+            <HelpModal
+                title=move_tr!("settings-help-title")
+                sections=SETTINGS_HELP
+                is_open=is_help_open
+            />
 
             // Language section
             <SettingsSection title=move_tr!("language-label")>
@@ -347,20 +352,26 @@ pub fn SettingsView() -> impl IntoView {
                                 class="w-full rounded-lg bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-400"
                                 on:change=move |ev| {
                                     let val = target_value(&ev);
-                                    if let Some(lang) = languages.iter().find(|l| val.as_str() == l.id.to_string().as_str()) {
+                                    if let Some(lang) = languages
+                                        .iter()
+                                        .find(|l| val.as_str() == l.id.to_string().as_str())
+                                    {
                                         i18n.language.set(lang);
                                     }
                                 }
                             >
-                                {languages.iter().map(|lang| {
-                                    let id = lang.id.to_string();
-                                    let selected = i18n.language.get() == *lang;
-                                    view! {
-                                        <option value=id.clone() selected=selected>
-                                            {lang.name}
-                                        </option>
-                                    }
-                                }).collect::<Vec<_>>()}
+                                {languages
+                                    .iter()
+                                    .map(|lang| {
+                                        let id = lang.id.to_string();
+                                        let selected = i18n.language.get() == *lang;
+                                        view! {
+                                            <option value=id.clone() selected=selected>
+                                                {lang.name}
+                                            </option>
+                                        }
+                                    })
+                                    .collect::<Vec<_>>()}
                             </select>
                         }
                     }}
@@ -377,7 +388,10 @@ pub fn SettingsView() -> impl IntoView {
                             if val > 21 {
                                 let new_val = val - 1;
                                 note_range_min.set(new_val);
-                                LocalStorageSettings::set("peach.note_range_min", &new_val.to_string());
+                                LocalStorageSettings::set(
+                                    "peach.note_range_min",
+                                    &new_val.to_string(),
+                                );
                             }
                         })
                         on_increment=Callback::new(move |_| {
@@ -386,11 +400,16 @@ pub fn SettingsView() -> impl IntoView {
                             if val < max - 1 {
                                 let new_val = val + 1;
                                 note_range_min.set(new_val);
-                                LocalStorageSettings::set("peach.note_range_min", &new_val.to_string());
+                                LocalStorageSettings::set(
+                                    "peach.note_range_min",
+                                    &new_val.to_string(),
+                                );
                             }
                         })
                         decrement_disabled=Signal::derive(move || note_range_min.get() <= 21)
-                        increment_disabled=Signal::derive(move || note_range_min.get() >= note_range_max.get() - 1)
+                        increment_disabled=Signal::derive(move || {
+                            note_range_min.get() >= note_range_max.get() - 1
+                        })
                     />
                 </SettingsRowDynamic>
                 <SettingsRowDynamic label=max_label>
@@ -402,7 +421,10 @@ pub fn SettingsView() -> impl IntoView {
                             if val > min + 1 {
                                 let new_val = val - 1;
                                 note_range_max.set(new_val);
-                                LocalStorageSettings::set("peach.note_range_max", &new_val.to_string());
+                                LocalStorageSettings::set(
+                                    "peach.note_range_max",
+                                    &new_val.to_string(),
+                                );
                             }
                         })
                         on_increment=Callback::new(move |_| {
@@ -410,10 +432,15 @@ pub fn SettingsView() -> impl IntoView {
                             if val < 108 {
                                 let new_val = val + 1;
                                 note_range_max.set(new_val);
-                                LocalStorageSettings::set("peach.note_range_max", &new_val.to_string());
+                                LocalStorageSettings::set(
+                                    "peach.note_range_max",
+                                    &new_val.to_string(),
+                                );
                             }
                         })
-                        decrement_disabled=Signal::derive(move || note_range_max.get() <= note_range_min.get() + 1)
+                        decrement_disabled=Signal::derive(move || {
+                            note_range_max.get() <= note_range_min.get() + 1
+                        })
                         increment_disabled=Signal::derive(move || note_range_max.get() >= 108)
                     />
                 </SettingsRowDynamic>
@@ -427,91 +454,128 @@ pub fn SettingsView() -> impl IntoView {
                             <thead>
                                 <tr>
                                     <th class="w-8"></th>
-                                    {Interval::all_chromatic().iter().map(|&interval| {
-                                        view! {
-                                            <th class="px-0.5 py-1 font-medium text-gray-500 dark:text-gray-400">
-                                                {interval.short_label()}
-                                            </th>
-                                        }
-                                    }).collect::<Vec<_>>()}
+                                    {Interval::all_chromatic()
+                                        .iter()
+                                        .map(|&interval| {
+                                            view! {
+                                                <th class="px-0.5 py-1 font-medium text-gray-500 dark:text-gray-400">
+                                                    {interval.short_label()}
+                                                </th>
+                                            }
+                                        })
+                                        .collect::<Vec<_>>()}
                                 </tr>
                             </thead>
                             <tbody>
                                 // Ascending row
                                 <tr>
-                                    <td class="text-gray-400 dark:text-gray-500 pr-1">{"\u{2191}"}</td>
-                                    {Interval::all_chromatic().iter().map(|&interval| {
-                                        let di = DirectedInterval::new(interval, Direction::Up);
-                                        view! {
-                                            <td class="px-0.5 py-1">
-                                                <button
-                                                    on:click=move |_| {
-                                                        selected_intervals.update(|set| {
-                                                            if set.contains(&di) {
-                                                                if set.len() > 1 {
-                                                                    set.remove(&di);
-                                                                }
+                                    <td class="text-gray-400 dark:text-gray-500 pr-1">
+                                        {"\u{2191}"}
+                                    </td>
+                                    {Interval::all_chromatic()
+                                        .iter()
+                                        .map(|&interval| {
+                                            let di = DirectedInterval::new(interval, Direction::Up);
+                                            view! {
+                                                <td class="px-0.5 py-1">
+                                                    <button
+                                                        on:click=move |_| {
+                                                            selected_intervals
+                                                                .update(|set| {
+                                                                    if set.contains(&di) {
+                                                                        if set.len() > 1 {
+                                                                            set.remove(&di);
+                                                                        }
+                                                                    } else {
+                                                                        set.insert(di);
+                                                                    }
+                                                                });
+                                                            LocalStorageSettings::set_selected_intervals(
+                                                                &selected_intervals.get(),
+                                                            );
+                                                        }
+                                                        disabled=move || {
+                                                            let set = selected_intervals.get();
+                                                            set.len() == 1 && set.contains(&di)
+                                                        }
+                                                        aria-pressed=move || {
+                                                            selected_intervals.get().contains(&di).to_string()
+                                                        }
+                                                        aria-label=move || {
+                                                            format!("{} {}", interval.short_label(), tr!("ascending"))
+                                                        }
+                                                        class=move || {
+                                                            if selected_intervals.get().contains(&di) {
+                                                                TOGGLE_ACTIVE
                                                             } else {
-                                                                set.insert(di);
+                                                                TOGGLE_INACTIVE
                                                             }
-                                                        });
-                                                        LocalStorageSettings::set_selected_intervals(&selected_intervals.get());
-                                                    }
-                                                    disabled=move || {
-                                                        let set = selected_intervals.get();
-                                                        set.len() == 1 && set.contains(&di)
-                                                    }
-                                                    aria-pressed=move || selected_intervals.get().contains(&di).to_string()
-                                                    aria-label=move || format!("{} {}", interval.short_label(), tr!("ascending"))
-                                                    class=move || {
-                                                        if selected_intervals.get().contains(&di) { TOGGLE_ACTIVE } else { TOGGLE_INACTIVE }
-                                                    }
-                                                >
-                                                    {interval.short_label()}
-                                                </button>
-                                            </td>
-                                        }
-                                    }).collect::<Vec<_>>()}
+                                                        }
+                                                    >
+                                                        {interval.short_label()}
+                                                    </button>
+                                                </td>
+                                            }
+                                        })
+                                        .collect::<Vec<_>>()}
                                 </tr>
                                 // Descending row
                                 <tr>
-                                    <td class="text-gray-400 dark:text-gray-500 pr-1">{"\u{2193}"}</td>
-                                    {Interval::all_chromatic().iter().map(|&interval| {
-                                        if interval == Interval::Prime {
-                                            // P1 descending is hidden (same as ascending)
-                                            return view! { <td class="px-0.5 py-1"></td> }.into_any();
-                                        }
-                                        let di = DirectedInterval::new(interval, Direction::Down);
-                                        view! {
-                                            <td class="px-0.5 py-1">
-                                                <button
-                                                    on:click=move |_| {
-                                                        selected_intervals.update(|set| {
-                                                            if set.contains(&di) {
-                                                                if set.len() > 1 {
-                                                                    set.remove(&di);
-                                                                }
+                                    <td class="text-gray-400 dark:text-gray-500 pr-1">
+                                        {"\u{2193}"}
+                                    </td>
+                                    {Interval::all_chromatic()
+                                        .iter()
+                                        .map(|&interval| {
+                                            if interval == Interval::Prime {
+                                                return // P1 descending is hidden (same as ascending)
+                                                view! { <td class="px-0.5 py-1"></td> }
+                                                    .into_any();
+                                            }
+                                            let di = DirectedInterval::new(interval, Direction::Down);
+                                            view! {
+                                                <td class="px-0.5 py-1">
+                                                    <button
+                                                        on:click=move |_| {
+                                                            selected_intervals
+                                                                .update(|set| {
+                                                                    if set.contains(&di) {
+                                                                        if set.len() > 1 {
+                                                                            set.remove(&di);
+                                                                        }
+                                                                    } else {
+                                                                        set.insert(di);
+                                                                    }
+                                                                });
+                                                            LocalStorageSettings::set_selected_intervals(
+                                                                &selected_intervals.get(),
+                                                            );
+                                                        }
+                                                        disabled=move || {
+                                                            let set = selected_intervals.get();
+                                                            set.len() == 1 && set.contains(&di)
+                                                        }
+                                                        aria-pressed=move || {
+                                                            selected_intervals.get().contains(&di).to_string()
+                                                        }
+                                                        aria-label=move || {
+                                                            format!("{} {}", interval.short_label(), tr!("descending"))
+                                                        }
+                                                        class=move || {
+                                                            if selected_intervals.get().contains(&di) {
+                                                                TOGGLE_ACTIVE
                                                             } else {
-                                                                set.insert(di);
+                                                                TOGGLE_INACTIVE
                                                             }
-                                                        });
-                                                        LocalStorageSettings::set_selected_intervals(&selected_intervals.get());
-                                                    }
-                                                    disabled=move || {
-                                                        let set = selected_intervals.get();
-                                                        set.len() == 1 && set.contains(&di)
-                                                    }
-                                                    aria-pressed=move || selected_intervals.get().contains(&di).to_string()
-                                                    aria-label=move || format!("{} {}", interval.short_label(), tr!("descending"))
-                                                    class=move || {
-                                                        if selected_intervals.get().contains(&di) { TOGGLE_ACTIVE } else { TOGGLE_INACTIVE }
-                                                    }
-                                                >
-                                                    {interval.short_label()}
-                                                </button>
-                                            </td>
-                                        }.into_any()
-                                    }).collect::<Vec<_>>()}
+                                                        }
+                                                    >
+                                                        {interval.short_label()}
+                                                    </button>
+                                                </td>
+                                            }
+                                                .into_any()
+                                        })
+                                        .collect::<Vec<_>>()}
                                 </tr>
                             </tbody>
                         </table>
@@ -524,13 +588,20 @@ pub fn SettingsView() -> impl IntoView {
 
             // Sound section (AC: 1, 5, 6)
             <SettingsSection title=move_tr!("sound-section")>
-                <SettingsRow label=move_tr!("sound-label")>
+                <SettingsRow label=move_tr!(
+                    "sound-label"
+                )>
                     {move || {
                         let status = sf2_load_status.get();
                         match status {
-                            SoundFontLoadStatus::Fetching => view! {
-                                <span class="text-sm text-gray-400 dark:text-gray-500 italic">"Loading sounds\u{2026}"</span>
-                            }.into_any(),
+                            SoundFontLoadStatus::Fetching => {
+                                view! {
+                                    <span class="text-sm text-gray-400 dark:text-gray-500 italic">
+                                        "Loading sounds\u{2026}"
+                                    </span>
+                                }
+                                    .into_any()
+                            }
                             _ => {
                                 let preview_for_click = (*preview).clone();
                                 let preview_playing = preview.playing_signal();
@@ -547,44 +618,56 @@ pub fn SettingsView() -> impl IntoView {
                                         >
                                             {move || {
                                                 let mut options = vec![
-                                                    view! { <option value={"oscillator:sine".to_string()}>{tr!("sine-oscillator")}</option> }
+                                                    view! {
+                                                        <option value="oscillator:sine"
+                                                            .to_string()>{tr!("sine-oscillator")}</option>
+                                                    },
                                                 ];
                                                 let mut presets = sf2_presets.get();
-                                                // Filter out percussion banks (≥120) — not useful as melodic sound sources
                                                 presets.retain(|p| p.bank < 120);
                                                 presets.sort_by_key(|a| a.name.to_lowercase());
-                                                options.extend(presets.into_iter().map(|p| {
-                                                    let value = format!("sf2:{}:{}", p.bank, p.program);
-                                                    let label = p.name.clone();
-                                                    view! { <option value={value}>{label}</option> }
-                                                }));
+                                                options
+                                                    .extend(
+                                                        presets
+                                                            .into_iter()
+                                                            .map(|p| {
+                                                                let value = format!("sf2:{}:{}", p.bank, p.program);
+                                                                let label = p.name.clone();
+                                                                // Filter out percussion banks (≥120) — not useful as melodic sound sources
+                                                                view! { <option value=value>{label}</option> }
+                                                            }),
+                                                    );
                                                 options
                                             }}
                                         </select>
                                         <button
-                                            aria-label=move || if preview_playing.get() { tr!("stop-preview") } else { tr!("preview-sound") }
+                                            aria-label=move || {
+                                                if preview_playing.get() {
+                                                    tr!("stop-preview")
+                                                } else {
+                                                    tr!("preview-sound")
+                                                }
+                                            }
                                             class="min-h-[34px] min-w-[34px] flex items-center justify-center rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-400"
                                             on:click=move |_| {
                                                 let source = sound_source.get_untracked();
                                                 let pitch = reference_pitch.get_untracked();
-                                                let frequency = TuningSystem::EqualTemperament.frequency(
-                                                    DetunedMIDINote::from(MIDINote::new(69)),
-                                                    Frequency::new(pitch),
-                                                );
+                                                let frequency = TuningSystem::EqualTemperament
+                                                    .frequency(
+                                                        DetunedMIDINote::from(MIDINote::new(69)),
+                                                        Frequency::new(pitch),
+                                                    );
                                                 preview_for_click.toggle(&source, frequency);
                                             }
                                         >
-                                            {move || if preview_playing.get() {
-                                                // Stop icon (square)
-                                                "\u{25A0}"
-                                            } else {
-                                                // Speaker icon
-                                                "\u{1F50A}"
+                                            {move || {
+                                                if preview_playing.get() { "\u{25A0}" } else { "\u{1F50A}" }
                                             }}
                                         </button>
                                     </div>
-                                }.into_any()
-                            },
+                                }
+                                    .into_any()
+                            }
                         }
                     }}
                 </SettingsRow>
@@ -595,13 +678,19 @@ pub fn SettingsView() -> impl IntoView {
                             let val = note_duration.get();
                             let new_val = ((val * 10.0 - 1.0).round() / 10.0).max(0.3);
                             note_duration.set(new_val);
-                            LocalStorageSettings::set("peach.note_duration", &format!("{new_val:.1}"));
+                            LocalStorageSettings::set(
+                                "peach.note_duration",
+                                &format!("{new_val:.1}"),
+                            );
                         })
                         on_increment=Callback::new(move |_| {
                             let val = note_duration.get();
                             let new_val = ((val * 10.0 + 1.0).round() / 10.0).min(3.0);
                             note_duration.set(new_val);
-                            LocalStorageSettings::set("peach.note_duration", &format!("{new_val:.1}"));
+                            LocalStorageSettings::set(
+                                "peach.note_duration",
+                                &format!("{new_val:.1}"),
+                            );
                         })
                         decrement_disabled=Signal::derive(move || note_duration.get() <= 0.3)
                         increment_disabled=Signal::derive(move || note_duration.get() >= 3.0)
@@ -615,7 +704,10 @@ pub fn SettingsView() -> impl IntoView {
                             let new_val = val - 1.0;
                             if new_val >= 400.0 {
                                 reference_pitch.set(new_val);
-                                LocalStorageSettings::set("peach.reference_pitch", &new_val.to_string());
+                                LocalStorageSettings::set(
+                                    "peach.reference_pitch",
+                                    &new_val.to_string(),
+                                );
                             }
                         })
                         on_increment=Callback::new(move |_| {
@@ -623,7 +715,10 @@ pub fn SettingsView() -> impl IntoView {
                             let new_val = val + 1.0;
                             if new_val <= 460.0 {
                                 reference_pitch.set(new_val);
-                                LocalStorageSettings::set("peach.reference_pitch", &new_val.to_string());
+                                LocalStorageSettings::set(
+                                    "peach.reference_pitch",
+                                    &new_val.to_string(),
+                                );
                             }
                         })
                         decrement_disabled=Signal::derive(move || reference_pitch.get() <= 400.0)
@@ -654,10 +749,14 @@ pub fn SettingsView() -> impl IntoView {
             <SettingsSection title=move_tr!("difficulty-section")>
                 <div class="px-4 py-3 min-h-[44px]">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-sm text-gray-900 dark:text-gray-100">{move_tr!("loudness-variation")}</span>
+                        <span class="text-sm text-gray-900 dark:text-gray-100">
+                            {move_tr!("loudness-variation")}
+                        </span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="text-xs text-gray-400 dark:text-gray-500">{move_tr!("off")}</span>
+                        <span class="text-xs text-gray-400 dark:text-gray-500">
+                            {move_tr!("off")}
+                        </span>
                         <input
                             type="range"
                             min="0"
@@ -669,12 +768,17 @@ pub fn SettingsView() -> impl IntoView {
                                 if let Ok(val) = target_value(&ev).parse::<i32>() {
                                     vary_loudness_pct.set(val);
                                     let float_val = val as f64 / 100.0;
-                                    LocalStorageSettings::set("peach.vary_loudness", &float_val.to_string());
+                                    LocalStorageSettings::set(
+                                        "peach.vary_loudness",
+                                        &float_val.to_string(),
+                                    );
                                 }
                             }
                             aria-label=move || tr!("loudness-variation-aria")
                         />
-                        <span class="text-xs text-gray-400 dark:text-gray-500">{move_tr!("max")}</span>
+                        <span class="text-xs text-gray-400 dark:text-gray-500">
+                            {move_tr!("max")}
+                        </span>
                     </div>
                 </div>
                 <div class="border-t border-gray-200 dark:border-gray-700"></div>
@@ -726,48 +830,66 @@ pub fn SettingsView() -> impl IntoView {
                 </SettingsRowDynamic>
                 <div class="px-4 py-3">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-sm text-gray-900 dark:text-gray-100">{move_tr!("gap-positions-label")}</span>
+                        <span class="text-sm text-gray-900 dark:text-gray-100">
+                            {move_tr!("gap-positions-label")}
+                        </span>
                     </div>
                     <div class="flex gap-2">
-                        {StepPosition::ALL.iter().map(|&pos| {
-                            let label = match pos {
-                                StepPosition::First => Signal::derive(move || tr!("gap-position-beat")),
-                                StepPosition::Second => Signal::derive(move || tr!("gap-position-e")),
-                                StepPosition::Third => Signal::derive(move || tr!("gap-position-and")),
-                                StepPosition::Fourth => Signal::derive(move || tr!("gap-position-a")),
-                            };
-                            view! {
-                                <button
-                                    on:click=move |_| {
-                                        gap_positions.update(|set| {
-                                            if set.contains(&pos) {
-                                                if set.len() > 1 {
-                                                    set.remove(&pos);
-                                                }
-                                            } else {
-                                                set.insert(pos);
-                                            }
-                                        });
-                                        LocalStorageSettings::set_enabled_gap_positions(&gap_positions.get());
+                        {StepPosition::ALL
+                            .iter()
+                            .map(|&pos| {
+                                let label = match pos {
+                                    StepPosition::First => {
+                                        Signal::derive(move || tr!("gap-position-beat"))
                                     }
-                                    disabled=move || {
-                                        let set = gap_positions.get();
-                                        set.len() == 1 && set.contains(&pos)
+                                    StepPosition::Second => {
+                                        Signal::derive(move || tr!("gap-position-e"))
                                     }
-                                    aria-pressed=move || gap_positions.get().contains(&pos).to_string()
-                                    aria-label=move || label.get()
-                                    class=move || {
-                                        if gap_positions.get().contains(&pos) {
-                                            "flex-1 min-h-[34px] rounded-lg text-sm font-semibold bg-indigo-600 text-white dark:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400"
-                                        } else {
-                                            "flex-1 min-h-[34px] rounded-lg text-sm font-semibold bg-gray-200 text-gray-500 dark:bg-gray-700 dark:text-gray-400 hover:bg-gray-300 dark:hover:bg-gray-600 disabled:opacity-30 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                                    StepPosition::Third => {
+                                        Signal::derive(move || tr!("gap-position-and"))
+                                    }
+                                    StepPosition::Fourth => {
+                                        Signal::derive(move || tr!("gap-position-a"))
+                                    }
+                                };
+                                view! {
+                                    <button
+                                        on:click=move |_| {
+                                            gap_positions
+                                                .update(|set| {
+                                                    if set.contains(&pos) {
+                                                        if set.len() > 1 {
+                                                            set.remove(&pos);
+                                                        }
+                                                    } else {
+                                                        set.insert(pos);
+                                                    }
+                                                });
+                                            LocalStorageSettings::set_enabled_gap_positions(
+                                                &gap_positions.get(),
+                                            );
                                         }
-                                    }
-                                >
-                                    {move || label.get()}
-                                </button>
-                            }
-                        }).collect::<Vec<_>>()}
+                                        disabled=move || {
+                                            let set = gap_positions.get();
+                                            set.len() == 1 && set.contains(&pos)
+                                        }
+                                        aria-pressed=move || {
+                                            gap_positions.get().contains(&pos).to_string()
+                                        }
+                                        aria-label=move || label.get()
+                                        class=move || {
+                                            if gap_positions.get().contains(&pos) {
+                                                "flex-1 min-h-[34px] rounded-lg text-sm font-semibold bg-indigo-600 text-white dark:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                                            } else {
+                                                "flex-1 min-h-[34px] rounded-lg text-sm font-semibold bg-gray-200 text-gray-500 dark:bg-gray-700 dark:text-gray-400 hover:bg-gray-300 dark:hover:bg-gray-600 disabled:opacity-30 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                                            }
+                                        }
+                                    >
+                                        {move || label.get()}
+                                    </button>
+                                }
+                            })
+                            .collect::<Vec<_>>()}
                     </div>
                 </div>
                 <p class="px-4 mt-1 pb-2 text-xs text-gray-500 dark:text-gray-400">
@@ -776,22 +898,19 @@ pub fn SettingsView() -> impl IntoView {
             </SettingsSection>
 
             // Data section (AC: 1, 8)
-            <SettingsSection title=move_tr!("data-section")>
+            <SettingsSection title=move_tr!(
+                "data-section"
+            )>
                 {
                     let ie_status = RwSignal::new(ImportExportStatus::Idle);
                     let sr_announcement = RwSignal::new(String::new());
                     let import_dialog_ref = NodeRef::<leptos::html::Dialog>::new();
-                    let import_data_signal: RwSignal<Option<csv_export_import::ParsedImportData>> = RwSignal::new(None);
+                    let import_data_signal: RwSignal<Option<csv_export_import::ParsedImportData>> = RwSignal::new(
+                        None,
+                    );
                     let file_input_ref = NodeRef::<leptos::html::Input>::new();
-
-                    // Sentinel placeholders for i18n template strings.
-                    // tr!() is called inside each event handler (before spawn_local)
-                    // so it reads the current language. spawn_local does not preserve
-                    // the Leptos reactive owner, so tr!() must not be called after
-                    // the async boundary.
                     const PH1: &str = "\x00";
                     const PH2: &str = "\x01";
-
                     let handle_export = {
                         move |_| {
                             let msg_db_unavailable = tr!("database-not-available");
@@ -822,13 +941,11 @@ pub fn SettingsView() -> impl IntoView {
                             });
                         }
                     };
-
                     let handle_import_click = move |_| {
                         if let Some(input) = file_input_ref.get() {
                             input.click();
                         }
                     };
-
                     let handle_file_selected = {
                         move |_| {
                             let input = match file_input_ref.get() {
@@ -839,7 +956,6 @@ pub fn SettingsView() -> impl IntoView {
                                 Some(f) => f,
                                 None => return,
                             };
-
                             if file.size() > 10_000_000.0 {
                                 let msg = tr!("file-too-large");
                                 sr_announcement.set(msg.clone());
@@ -851,11 +967,11 @@ pub fn SettingsView() -> impl IntoView {
                                 input.set_value("");
                                 return;
                             }
-
                             let msg_import_failed_tpl = tr!("import-failed", {"error" => PH1});
                             input.set_value("");
                             spawn_local(async move {
-                                let content = match csv_export_import::read_file_as_text(file).await {
+                                let content = match csv_export_import::read_file_as_text(file).await
+                                {
                                     Ok(c) => c,
                                     Err(msg) => {
                                         sr_announcement.set(msg.clone());
@@ -863,7 +979,6 @@ pub fn SettingsView() -> impl IntoView {
                                         return;
                                     }
                                 };
-
                                 match csv_export_import::parse_import_file(&content) {
                                     Ok(parsed) => {
                                         for warning in &parsed.warnings {
@@ -887,11 +1002,12 @@ pub fn SettingsView() -> impl IntoView {
                             });
                         }
                     };
-
                     let handle_import_replace = {
                         move |_| {
                             let msg_db_unavailable = tr!("database-not-available");
-                            let msg_records_imported_tpl = tr!("records-imported", {"count" => PH1});
+                            let msg_records_imported_tpl = tr!(
+                                "records-imported", {"count" => PH1}
+                            );
                             let msg_import_failed_tpl = tr!("import-failed", {"error" => PH1});
                             ie_status.set(ImportExportStatus::Importing);
                             if let Some(dialog) = import_dialog_ref.get() {
@@ -907,7 +1023,8 @@ pub fn SettingsView() -> impl IntoView {
                                     };
                                     match result {
                                         Ok(count) => {
-                                            let msg = msg_records_imported_tpl.replace(PH1, &count.to_string());
+                                            let msg = msg_records_imported_tpl
+                                                .replace(PH1, &count.to_string());
                                             sr_announcement.set(msg.clone());
                                             ie_status.set(ImportExportStatus::ImportSuccess(msg));
                                             TimeoutFuture::new(1500).await;
@@ -925,11 +1042,12 @@ pub fn SettingsView() -> impl IntoView {
                             });
                         }
                     };
-
                     let handle_import_merge = {
                         move |_| {
                             let msg_db_unavailable = tr!("database-not-available");
-                            let msg_records_merged_tpl = tr!("records-merged", {"imported" => PH1, "skipped" => PH2});
+                            let msg_records_merged_tpl = tr!(
+                                "records-merged", {"imported" => PH1, "skipped" => PH2}
+                            );
                             let msg_import_failed_tpl = tr!("import-failed", {"error" => PH1});
                             ie_status.set(ImportExportStatus::Importing);
                             if let Some(dialog) = import_dialog_ref.get() {
@@ -945,8 +1063,12 @@ pub fn SettingsView() -> impl IntoView {
                                     };
                                     match result {
                                         Ok(r) => {
-                                            let imported = r.discrimination_imported + r.pitch_matching_imported + r.rhythm_offset_imported + r.continuous_rhythm_imported;
-                                            let skipped = r.discrimination_skipped + r.pitch_matching_skipped + r.rhythm_offset_skipped + r.continuous_rhythm_skipped;
+                                            let imported = r.discrimination_imported
+                                                + r.pitch_matching_imported + r.rhythm_offset_imported
+                                                + r.continuous_rhythm_imported;
+                                            let skipped = r.discrimination_skipped
+                                                + r.pitch_matching_skipped + r.rhythm_offset_skipped
+                                                + r.continuous_rhythm_skipped;
                                             let msg = msg_records_merged_tpl
                                                 .replace(PH1, &imported.to_string())
                                                 .replace(PH2, &skipped.to_string());
@@ -967,13 +1089,18 @@ pub fn SettingsView() -> impl IntoView {
                             });
                         }
                     };
-
                     let handle_import_cancel = move |_| {
                         if let Some(dialog) = import_dialog_ref.get() {
                             dialog.close();
                         }
                         import_data_signal.set(None);
                     };
+
+                    // Sentinel placeholders for i18n template strings.
+                    // tr!() is called inside each event handler (before spawn_local)
+                    // so it reads the current language. spawn_local does not preserve
+                    // the Leptos reactive owner, so tr!() must not be called after
+                    // the async boundary.
 
                     view! {
                         // Export row
@@ -1027,11 +1154,16 @@ pub fn SettingsView() -> impl IntoView {
                         // Status message
                         {move || {
                             if let ImportExportStatus::Error(ref msg) = ie_status.get() {
-                                Some(view! {
-                                    <p class="px-4 py-2 text-sm text-red-600 dark:text-red-400" role="alert">
-                                        {msg.clone()}
-                                    </p>
-                                })
+                                Some(
+                                    view! {
+                                        <p
+                                            class="px-4 py-2 text-sm text-red-600 dark:text-red-400"
+                                            role="alert"
+                                        >
+                                            {msg.clone()}
+                                        </p>
+                                    },
+                                )
                             } else {
                                 None
                             }
@@ -1048,20 +1180,26 @@ pub fn SettingsView() -> impl IntoView {
                             aria-labelledby="import-dialog-title"
                             class="rounded-lg p-6 max-w-md mx-auto bg-white text-gray-900 backdrop:bg-black/50 dark:bg-gray-800 dark:text-gray-100"
                         >
-                            <h2 id="import-dialog-title" class="text-lg font-bold">{move_tr!("import-dialog-title")}</h2>
+                            <h2 id="import-dialog-title" class="text-lg font-bold">
+                                {move_tr!("import-dialog-title")}
+                            </h2>
                             <p class="mt-3 text-sm text-gray-600 dark:text-gray-300">
                                 {move || {
                                     if let Some(ref data) = import_data_signal.get() {
                                         let warnings_text = if data.warnings.is_empty() {
                                             String::new()
                                         } else {
-                                            tr!("import-dialog-warnings", {"count" => data.warnings.len().to_string()})
+                                            tr!(
+                                                "import-dialog-warnings", {"count" => data.warnings.len().to_string()}
+                                            )
                                         };
-                                        tr!("import-dialog-found", {
+                                        tr!(
+                                            "import-dialog-found", {
                                             "discriminations" => data.pitch_discriminations.len().to_string(),
                                             "matchings" => data.pitch_matchings.len().to_string(),
                                             "warnings" => warnings_text,
-                                        })
+                                        }
+                                        )
                                     } else {
                                         String::new()
                                     }
@@ -1098,7 +1236,9 @@ pub fn SettingsView() -> impl IntoView {
                 aria-labelledby="reset-dialog-title"
                 class="rounded-lg p-6 max-w-md mx-auto bg-white text-gray-900 backdrop:bg-black/50 dark:bg-gray-800 dark:text-gray-100"
             >
-                <h2 id="reset-dialog-title" class="text-lg font-bold">{move_tr!("reset-dialog-title")}</h2>
+                <h2 id="reset-dialog-title" class="text-lg font-bold">
+                    {move_tr!("reset-dialog-title")}
+                </h2>
                 <p class="mt-3 text-sm text-gray-600 dark:text-gray-300">
                     {move_tr!("reset-dialog-message")}
                 </p>

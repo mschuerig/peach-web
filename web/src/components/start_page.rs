@@ -44,7 +44,9 @@ fn TrainingCard(
         <A
             href=href
             attr:aria-label=move || aria_label.get()
-            attr:class=move || if disabled.get() { disabled_cls.clone() } else { enabled_cls.clone() }
+            attr:class=move || {
+                if disabled.get() { disabled_cls.clone() } else { enabled_cls.clone() }
+            }
             attr:aria-disabled=move || if disabled.get() { Some("true") } else { None }
             attr:tabindex=move || if disabled.get() { Some("-1") } else { None }
             on:click=move |ev| {
@@ -55,7 +57,9 @@ fn TrainingCard(
                 }
             }
         >
-            <span class="text-xl" aria-hidden="true">{icon}</span>
+            <span class="text-xl" aria-hidden="true">
+                {icon}
+            </span>
             <div class="flex flex-col">
                 <span>{move || label.get()}</span>
                 <ProgressSparkline mode=mode />
@@ -98,12 +102,27 @@ pub fn StartPage() -> impl IntoView {
             <NavBar
                 title=move_tr!("app-name")
                 pill_group=true
-                left_content=ViewFn::from(move || view! {
-                    <NavIconButton label=move_tr!("nav-info") icon="\u{24D8}".to_string() href=base_href("/info") filled=true />
+                left_content=ViewFn::from(move || {
+                    view! {
+                        <NavIconButton
+                            label=move_tr!("nav-info")
+                            icon="\u{24D8}".to_string()
+                            href=base_href("/info")
+                            filled=true
+                        />
+                    }
                 })
             >
-                <NavIconButton label=move_tr!("nav-profile") icon="\u{1F4CA}".to_string() href=base_href("/profile") />
-                <NavIconButton label=move_tr!("nav-settings") icon="\u{2699}\u{FE0F}".to_string() href=base_href("/settings") />
+                <NavIconButton
+                    label=move_tr!("nav-profile")
+                    icon="\u{1F4CA}".to_string()
+                    href=base_href("/profile")
+                />
+                <NavIconButton
+                    label=move_tr!("nav-settings")
+                    icon="\u{2699}\u{FE0F}".to_string()
+                    href=base_href("/settings")
+                />
             </NavBar>
 
             // Loading indicator
@@ -115,18 +134,26 @@ pub fn StartPage() -> impl IntoView {
                             aria-live="polite"
                             class="w-full rounded-lg bg-indigo-50 border border-indigo-200 px-4 py-3 text-center text-indigo-700 dark:bg-indigo-900/30 dark:border-indigo-700 dark:text-indigo-300"
                         >
-                            <span class="inline-block animate-pulse">{move_tr!("loading-sounds")}</span>
+                            <span class="inline-block animate-pulse">
+                                {move_tr!("loading-sounds")}
+                            </span>
                         </div>
-                    }.into_any()
+                    }
+                        .into_any()
                 } else {
                     view! { <span></span> }.into_any()
                 }
             }}
 
-            <nav aria-label="Training modes" class="flex w-full flex-col gap-7 md:flex-row md:gap-8">
+            <nav
+                aria-label="Training modes"
+                class="flex w-full flex-col gap-7 md:flex-row md:gap-8"
+            >
                 // Single Notes section
                 <section class="flex-1">
-                    <h2 class="mb-2.5 text-center text-sm font-medium text-gray-500 dark:text-gray-400">{move_tr!("single-notes")}</h2>
+                    <h2 class="mb-2.5 text-center text-sm font-medium text-gray-500 dark:text-gray-400">
+                        {move_tr!("single-notes")}
+                    </h2>
                     <div class="flex flex-col gap-2.5">
                         <TrainingCard
                             label=move_tr!("compare")
@@ -149,7 +176,9 @@ pub fn StartPage() -> impl IntoView {
 
                 // Intervals section
                 <section class="flex-1">
-                    <h2 class="mb-2.5 text-center text-sm font-medium text-gray-500 dark:text-gray-400">{move_tr!("intervals")}</h2>
+                    <h2 class="mb-2.5 text-center text-sm font-medium text-gray-500 dark:text-gray-400">
+                        {move_tr!("intervals")}
+                    </h2>
                     <div class="flex flex-col gap-2.5">
                         <TrainingCard
                             label=move_tr!("compare")
@@ -172,7 +201,9 @@ pub fn StartPage() -> impl IntoView {
 
                 // Rhythm section
                 <section class="flex-1">
-                    <h2 class="mb-2.5 text-center text-sm font-medium text-gray-500 dark:text-gray-400">{move_tr!("rhythm")}</h2>
+                    <h2 class="mb-2.5 text-center text-sm font-medium text-gray-500 dark:text-gray-400">
+                        {move_tr!("rhythm")}
+                    </h2>
                     <div class="flex flex-col gap-2.5">
                         <TrainingCard
                             label=move_tr!("compare-timing")
@@ -206,7 +237,8 @@ pub fn StartPage() -> impl IntoView {
                         >
                             {move_tr!("sound-load-failed")}
                         </div>
-                    }.into_any();
+                    }
+                        .into_any();
                 }
                 view! { <span></span> }.into_any()
             }}

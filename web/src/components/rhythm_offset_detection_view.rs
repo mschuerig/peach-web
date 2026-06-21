@@ -666,11 +666,31 @@ pub fn RhythmOffsetDetectionView() -> impl IntoView {
     view! {
         <div class="flex flex-col pt-4 pb-12 h-screen">
             <NavBar title=rhythm_offset_title show_back=true on_back=on_nav_away_cb pill_group=true>
-                <NavIconButton label="Help".to_string() icon="?".to_string() on_click=on_help_cb circled=true />
-                <NavIconButton label="Settings".to_string() icon="\u{2699}\u{FE0F}".to_string() href=base_href("/settings") before_nav=on_nav_away_cb />
-                <NavIconButton label="Profile".to_string() icon="\u{1F4CA}".to_string() href=base_href("/profile") before_nav=on_nav_away_cb />
+                <NavIconButton
+                    label="Help".to_string()
+                    icon="?".to_string()
+                    on_click=on_help_cb
+                    circled=true
+                />
+                <NavIconButton
+                    label="Settings".to_string()
+                    icon="\u{2699}\u{FE0F}".to_string()
+                    href=base_href("/settings")
+                    before_nav=on_nav_away_cb
+                />
+                <NavIconButton
+                    label="Profile".to_string()
+                    icon="\u{1F4CA}".to_string()
+                    href=base_href("/profile")
+                    before_nav=on_nav_away_cb
+                />
             </NavBar>
-            <HelpModal title=move_tr!("rhythm-offset-help-title") sections=RHYTHM_OFFSET_DETECTION_HELP is_open=is_help_open on_close=on_help_close />
+            <HelpModal
+                title=move_tr!("rhythm-offset-help-title")
+                sections=RHYTHM_OFFSET_DETECTION_HELP
+                is_open=is_help_open
+                on_close=on_help_close
+            />
 
             <AudioGateOverlay />
 
@@ -693,17 +713,35 @@ pub fn RhythmOffsetDetectionView() -> impl IntoView {
                     {move || {
                         if show_feedback.get() {
                             let icon = if is_last_correct.get() {
-                                view! { <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-green-500 dark:bg-green-600 text-white font-bold text-lg">{"\u{2714}"}</span> }.into_any()
+                                view! {
+                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-green-500 dark:bg-green-600 text-white font-bold text-lg">
+                                        {"\u{2714}"}
+                                    </span>
+                                }
+                                    .into_any()
                             } else {
-                                view! { <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-red-500 dark:bg-red-600 text-white font-bold text-lg">{"\u{2718}"}</span> }.into_any()
+                                view! {
+                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-red-500 dark:bg-red-600 text-white font-bold text-lg">
+                                        {"\u{2718}"}
+                                    </span>
+                                }
+                                    .into_any()
                             };
-                            let pct_text = difficulty_pct_signal.get().map(|pct| tr!("difficulty-pct", {"value" => format!("{:.0}", pct)})).unwrap_or_default();
+                            let pct_text = difficulty_pct_signal
+                                .get()
+                                .map(|pct| {
+                                    tr!("difficulty-pct", {"value" => format!("{:.0}", pct)})
+                                })
+                                .unwrap_or_default();
                             view! {
                                 <div class="flex items-center gap-2">
                                     {icon}
-                                    <span class="text-lg font-semibold text-gray-700 dark:text-gray-300">{pct_text}</span>
+                                    <span class="text-lg font-semibold text-gray-700 dark:text-gray-300">
+                                        {pct_text}
+                                    </span>
                                 </div>
-                            }.into_any()
+                            }
+                                .into_any()
                         } else {
                             view! { <div class="w-8 h-8"></div> }.into_any()
                         }
@@ -718,27 +756,31 @@ pub fn RhythmOffsetDetectionView() -> impl IntoView {
 
             // 4-dot visual metronome
             <div class="flex justify-center items-center gap-6 my-8" aria-hidden="true">
-                {(0..4usize).map(|i| {
-                    let is_accent = i == 0;
-                    let is_offset = i == 2;
-                    view! {
-                        <div class=move || {
-                            let active = active_dot.get() == Some(i);
-                            let size = if is_accent { "w-10 h-10" } else { "w-7 h-7" };
-                            let color = if active {
-                                "bg-blue-500 dark:bg-blue-400"
-                            } else {
-                                "bg-gray-300 dark:bg-gray-600"
-                            };
-                            let border = if is_offset {
-                                " ring-2 ring-gray-400 dark:ring-gray-500 ring-offset-2 dark:ring-offset-gray-900"
-                            } else {
-                                ""
-                            };
-                            format!("{size} rounded-full transition-colors duration-75 {color}{border}")
-                        } />
-                    }
-                }).collect_view()}
+                {(0..4usize)
+                    .map(|i| {
+                        let is_accent = i == 0;
+                        let is_offset = i == 2;
+                        view! {
+                            <div class=move || {
+                                let active = active_dot.get() == Some(i);
+                                let size = if is_accent { "w-10 h-10" } else { "w-7 h-7" };
+                                let color = if active {
+                                    "bg-blue-500 dark:bg-blue-400"
+                                } else {
+                                    "bg-gray-300 dark:bg-gray-600"
+                                };
+                                let border = if is_offset {
+                                    " ring-2 ring-gray-400 dark:ring-gray-500 ring-offset-2 dark:ring-offset-gray-900"
+                                } else {
+                                    ""
+                                };
+                                format!(
+                                    "{size} rounded-full transition-colors duration-75 {color}{border}",
+                                )
+                            } />
+                        }
+                    })
+                    .collect_view()}
             </div>
 
             // Early / Late answer buttons
@@ -749,7 +791,12 @@ pub fn RhythmOffsetDetectionView() -> impl IntoView {
                     class=move || if buttons_enabled.get() { btn_enabled } else { btn_disabled }
                     aria-label=move || tr!("early")
                 >
-                    <span class="flex items-center justify-center w-16 h-16 rounded-full bg-white/30 text-white text-3xl" aria-hidden="true">{"\u{2190}"}</span>
+                    <span
+                        class="flex items-center justify-center w-16 h-16 rounded-full bg-white/30 text-white text-3xl"
+                        aria-hidden="true"
+                    >
+                        {"\u{2190}"}
+                    </span>
                     {move || tr!("early")}
                 </button>
                 <button
@@ -758,7 +805,12 @@ pub fn RhythmOffsetDetectionView() -> impl IntoView {
                     class=move || if buttons_enabled.get() { btn_enabled } else { btn_disabled }
                     aria-label=move || tr!("late")
                 >
-                    <span class="flex items-center justify-center w-16 h-16 rounded-full bg-white/30 text-white text-3xl" aria-hidden="true">{"\u{2192}"}</span>
+                    <span
+                        class="flex items-center justify-center w-16 h-16 rounded-full bg-white/30 text-white text-3xl"
+                        aria-hidden="true"
+                    >
+                        {"\u{2192}"}
+                    </span>
                     {move || tr!("late")}
                 </button>
             </div>
@@ -773,7 +825,8 @@ pub fn RhythmOffsetDetectionView() -> impl IntoView {
                         >
                             {msg}
                         </div>
-                    }.into_any()
+                    }
+                        .into_any()
                 } else {
                     view! { <span></span> }.into_any()
                 }
@@ -789,7 +842,8 @@ pub fn RhythmOffsetDetectionView() -> impl IntoView {
                         >
                             {msg}
                         </div>
-                    }.into_any()
+                    }
+                        .into_any()
                 } else {
                     view! { <span></span> }.into_any()
                 }

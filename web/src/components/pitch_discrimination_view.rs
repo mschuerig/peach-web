@@ -735,12 +735,37 @@ pub fn PitchDiscriminationView() -> impl IntoView {
 
     view! {
         <div class="pt-4 pb-12">
-            <NavBar title=discrimination_title show_back=true on_back=on_nav_away_cb pill_group=true>
-                <NavIconButton label="Help".to_string() icon="?".to_string() on_click=on_help_cb circled=true />
-                <NavIconButton label="Settings".to_string() icon="\u{2699}\u{FE0F}".to_string() href=base_href("/settings") before_nav=on_nav_away_cb />
-                <NavIconButton label="Profile".to_string() icon="\u{1F4CA}".to_string() href=base_href("/profile") before_nav=on_nav_away_cb />
+            <NavBar
+                title=discrimination_title
+                show_back=true
+                on_back=on_nav_away_cb
+                pill_group=true
+            >
+                <NavIconButton
+                    label="Help".to_string()
+                    icon="?".to_string()
+                    on_click=on_help_cb
+                    circled=true
+                />
+                <NavIconButton
+                    label="Settings".to_string()
+                    icon="\u{2699}\u{FE0F}".to_string()
+                    href=base_href("/settings")
+                    before_nav=on_nav_away_cb
+                />
+                <NavIconButton
+                    label="Profile".to_string()
+                    icon="\u{1F4CA}".to_string()
+                    href=base_href("/profile")
+                    before_nav=on_nav_away_cb
+                />
             </NavBar>
-            <HelpModal title=move_tr!("discrimination-help-title") sections=PITCH_DISCRIMINATION_HELP is_open=is_help_open on_close=on_help_close />
+            <HelpModal
+                title=move_tr!("discrimination-help-title")
+                sections=PITCH_DISCRIMINATION_HELP
+                is_open=is_help_open
+                on_close=on_help_close
+            />
 
             <AudioGateOverlay />
 
@@ -755,7 +780,8 @@ pub fn PitchDiscriminationView() -> impl IntoView {
                         >
                             <span class="inline-block animate-pulse">"Loading sounds\u{2026}"</span>
                         </div>
-                    }.into_any()
+                    }
+                        .into_any()
                 } else {
                     view! { <span></span> }.into_any()
                 }
@@ -767,10 +793,15 @@ pub fn PitchDiscriminationView() -> impl IntoView {
                 if !label.is_empty() {
                     view! {
                         <div class="text-center mt-4 mb-2">
-                            <p class="text-lg text-indigo-600 dark:text-indigo-400 font-medium">{label}</p>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">{tuning_label.get()}</p>
+                            <p class="text-lg text-indigo-600 dark:text-indigo-400 font-medium">
+                                {label}
+                            </p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">
+                                {tuning_label.get()}
+                            </p>
                         </div>
-                    }.into_any()
+                    }
+                        .into_any()
                 } else {
                     view! { <span></span> }.into_any()
                 }
@@ -790,9 +821,19 @@ pub fn PitchDiscriminationView() -> impl IntoView {
                     {move || {
                         if show_feedback.get() {
                             if is_last_correct.get() {
-                                view! { <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-green-500 dark:bg-green-600 text-white font-bold text-lg">{"\u{2714}"}</span> }.into_any()
+                                view! {
+                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-green-500 dark:bg-green-600 text-white font-bold text-lg">
+                                        {"\u{2714}"}
+                                    </span>
+                                }
+                                    .into_any()
                             } else {
-                                view! { <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-red-500 dark:bg-red-600 text-white font-bold text-lg">{"\u{2718}"}</span> }.into_any()
+                                view! {
+                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-red-500 dark:bg-red-600 text-white font-bold text-lg">
+                                        {"\u{2718}"}
+                                    </span>
+                                }
+                                    .into_any()
                             }
                         } else {
                             view! { <div class="w-8 h-8"></div> }.into_any()
@@ -815,19 +856,33 @@ pub fn PitchDiscriminationView() -> impl IntoView {
                         <button
                             on:click=on_answer_higher
                             disabled=move || !buttons_enabled.get()
-                            class=move || if buttons_enabled.get() { btn_enabled } else { btn_disabled }
+                            class=move || {
+                                if buttons_enabled.get() { btn_enabled } else { btn_disabled }
+                            }
                             aria-label=move || tr!("higher")
                         >
-                            <span class="flex items-center justify-center w-16 h-16 rounded-full bg-white/30 text-white text-3xl" aria-hidden="true">{"\u{2191}"}</span>
+                            <span
+                                class="flex items-center justify-center w-16 h-16 rounded-full bg-white/30 text-white text-3xl"
+                                aria-hidden="true"
+                            >
+                                {"\u{2191}"}
+                            </span>
                             {move || tr!("higher")}
                         </button>
                         <button
                             on:click=on_answer_lower
                             disabled=move || !buttons_enabled.get()
-                            class=move || if buttons_enabled.get() { btn_enabled } else { btn_disabled }
+                            class=move || {
+                                if buttons_enabled.get() { btn_enabled } else { btn_disabled }
+                            }
                             aria-label=move || tr!("lower")
                         >
-                            <span class="flex items-center justify-center w-16 h-16 rounded-full bg-white/30 text-white text-3xl" aria-hidden="true">{"\u{2193}"}</span>
+                            <span
+                                class="flex items-center justify-center w-16 h-16 rounded-full bg-white/30 text-white text-3xl"
+                                aria-hidden="true"
+                            >
+                                {"\u{2193}"}
+                            </span>
                             {move || tr!("lower")}
                         </button>
                     </div>
@@ -844,7 +899,8 @@ pub fn PitchDiscriminationView() -> impl IntoView {
                         >
                             {msg}
                         </div>
-                    }.into_any()
+                    }
+                        .into_any()
                 } else {
                     view! { <span></span> }.into_any()
                 }
@@ -860,7 +916,8 @@ pub fn PitchDiscriminationView() -> impl IntoView {
                         >
                             {msg}
                         </div>
-                    }.into_any()
+                    }
+                        .into_any()
                 } else {
                     view! { <span></span> }.into_any()
                 }
