@@ -34,6 +34,9 @@ jobs:
       - name: Check view! macro formatting
         run: leptosfmt --check .
 
+      - name: Check i18n keys
+        run: sh .claude/skills/checking-i18n-keys/scripts/validate_i18n.sh
+
       - name: Clippy lints
         run: cargo clippy --workspace --all-targets -- -D warnings
 
