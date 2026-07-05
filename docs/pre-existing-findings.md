@@ -34,17 +34,17 @@ Single source of truth for all known pre-existing issues. Every finding has a un
 
 - **Status:** OPEN — future enhancement, not blocking.
 - **Surfaced:** Story 22.2 code review (2026-03-26)
-- **Location:** `web/src/adapters/midi_input.rs` — `setup_midi_listeners()`
-- **Description:** `setup_midi_listeners` iterates connected MIDI inputs at call time but does not attach a `statechange` listener on `MidiAccess`. Devices plugged in after training starts are never registered. The user gets no MIDI input and no indication why.
-- **Recommendation:** Add a `statechange` listener on `MidiAccess` that attaches `midimessage` handlers to newly connected inputs and removes them from disconnected ones.
+- **Location:** `web/src/adapters/midi_input.rs` — both `setup_midi_listeners()` and `setup_midi_pitch_bend_listeners()`.
+- **Description:** Both setup functions iterate connected MIDI inputs at call time but do not attach a `statechange` listener on `MidiAccess`. Devices plugged in after training starts are never registered. The user gets no MIDI input and no indication why.
+- **Recommendation:** Add a `statechange` listener on `MidiAccess` that attaches `midimessage` handlers to newly connected inputs and removes them from disconnected ones. If the two setup functions are unified per PEF-041, wire the hot-plug handling once in the shared helper.
 
 ### PEF-017: MIDI event.data() errors silently swallowed
 
 - **Status:** OPEN — observability gap, low practical impact.
 - **Surfaced:** Story 22.2 code review (2026-03-26)
-- **Location:** `web/src/adapters/midi_input.rs` — `setup_midi_listeners()` closure (line ~116)
-- **Description:** If `MidiMessageEvent.data()` returns `Err`, the event is silently skipped with no log. If a device systematically returns errors, all MIDI input silently stops working with no diagnostic trace.
-- **Recommendation:** Add `log::warn!` on `event.data()` failure for observability.
+- **Location:** `web/src/adapters/midi_input.rs` — the `midimessage` closures in both `setup_midi_listeners()` (`:142`, `if let Ok(data) = event.data()`) and `setup_midi_pitch_bend_listeners()` (`:210`).
+- **Description:** If `MidiMessageEvent.data()` returns `Err`, the event is silently skipped with no log, in both closures. If a device systematically returns errors, all MIDI input silently stops working with no diagnostic trace.
+- **Recommendation:** Add `log::warn!` on `event.data()` failure for observability. If the two setup functions are unified per PEF-041, the fix lives in one place.
 
 ### PEF-018: Fluent help text uses fragile Unicode escape for paragraph breaks
 
@@ -278,3 +278,11 @@ Single source of truth for all known pre-existing issues. Every finding has a un
 - **Location:** `web/src/adapters/rhythm_scheduler.rs` — module/struct doc at `:79–82`; `schedule_click_at` (`:236–268`); the lookahead loop `schedule_ahead` (`:158–206`).
 - **Description:** The scheduler's doc claims it "uses the Web Audio clock for sample-accurate timing" via the "two clocks" lookahead pattern (a ~25ms `setInterval` looking ~100ms ahead). The lookahead half is implemented, but the precise-dispatch half is not: `schedule_click_at` takes the precise audio-clock time `when`, computes `delay_ms = (when - current_time) * 1000`, and fires the noteOn through `gloo_timers::callback::Timeout::new(delay_ms, …)` — i.e. main-thread `setTimeout`. The whole point of the two-clocks pattern is to *avoid* `setTimeout` jitter by scheduling sound on the audio clock; here the computed audio-clock time is handed to a jittery main-thread timer, so the delivered timing is not sample-accurate. In a rhythm-*training* app where the trained offsets are on the order of tens of milliseconds, `setTimeout` jitter (typically 1–4ms, worse under load) is a meaningful fraction of the signal.
 - **Recommendation:** Reconcile claim and mechanism. If the OxiSynth worklet can accept a scheduled audio-time and enqueue the note internally, push scheduled-time noteOn into the worklet so dispatch rides the audio clock (true sample-accuracy). If the worklet only plays on message receipt — in which case `setTimeout` is the only available lever — then the *doc* is what's wrong: soften it to describe the actual timer-dispatched precision, and note the accuracy ceiling. Uncertainty: confirming which case applies requires checking the worklet's message handling (`synth-worklet/` / the processor JS). Verify audio behavior in-app. Related to PEF-039 (both concern the host-side timers this file leans on).
+
+### PEF-041: The two MIDI listener-setup functions are near-identical (~60 lines duplicated)
+
+- **Status:** OPEN — cross-function duplication / maintainability; no behavioral bug. PEF-023-family (like PEF-038). Fixing it is also the natural home for the PEF-016 and PEF-017 fixes.
+- **Surfaced:** Code read-through (2026-07-05)
+- **Location:** `web/src/adapters/midi_input.rs` — `setup_midi_listeners()` (`:107–167`) and `setup_midi_pitch_bend_listeners()` (`:177–235`).
+- **Description:** The two `async` setup functions share essentially their entire bodies: window/navigator lookup, `MidiOptions` with `set_sysex(false)`, `request_midi_access_with_options` + `JsFuture` await, the hand-rolled JS-iterator-protocol loop over `input_map.values()` (`next()` → check `"done"` → get `"value"` → `dyn_into`), closure creation, `add_event_listener_with_callback`, per-port error isolation, listener bookkeeping, and `MidiCleanupHandle` construction. They differ *only* in the closure body: `is_note_on(&data)` → `cb(event.time_stamp())` versus `is_pitch_bend(&data)` → `cb(parse_pitch_bend(&data))`. That is ~60 duplicated lines plus the iterator boilerplate written out twice.
+- **Recommendation:** Extract one shared helper — e.g. `async fn setup_midi_message_listeners(handle: impl Fn(&MidiMessageEvent) + 'static) -> Result<MidiCleanupHandle, JsValue>` (or one taking a per-message `Fn(&[u8], f64)`) — that owns the MIDI-access acquisition, the input iteration, and the listener/cleanup bookkeeping. The two public functions become thin wrappers supplying their own filter/map closure. Removes the duplication and centralizes the iterator protocol. Then the PEF-016 (hot-plug `statechange`) and PEF-017 (`data()`-error logging) fixes each land once in the helper instead of twice. Contained to `midi_input.rs`; the existing unit tests plus a build cover it.
