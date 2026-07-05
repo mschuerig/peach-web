@@ -5,9 +5,8 @@ use web_sys::{IdbDatabase, IdbOpenDbRequest, IdbRequest, IdbTransactionMode};
 
 use domain::ports::StorageError;
 use domain::records::{
-    CONTINUOUS_RHYTHM_MATCHING_STORE, ContinuousRhythmMatchingRecord, PITCH_DISCRIMINATION_STORE,
-    PITCH_MATCHING_STORE, PitchDiscriminationRecord, PitchMatchingRecord,
-    RHYTHM_OFFSET_DETECTION_STORE, RhythmOffsetDetectionRecord, TrainingRecord,
+    CONTINUOUS_RHYTHM_MATCHING_STORE, PITCH_DISCRIMINATION_STORE, PITCH_MATCHING_STORE,
+    RHYTHM_OFFSET_DETECTION_STORE, TrainingRecord,
 };
 
 const DB_NAME: &str = "peach";
@@ -96,13 +95,7 @@ impl IndexedDbStore {
     pub async fn save_record(&self, record: &TrainingRecord) -> Result<(), StorageError> {
         let store_name = record.store_name();
 
-        let js_value = match record {
-            TrainingRecord::PitchDiscrimination(r) => serde_wasm_bindgen::to_value(r),
-            TrainingRecord::PitchMatching(r) => serde_wasm_bindgen::to_value(r),
-            TrainingRecord::RhythmOffsetDetection(r) => serde_wasm_bindgen::to_value(r),
-            TrainingRecord::ContinuousRhythmMatching(r) => serde_wasm_bindgen::to_value(r),
-        }
-        .map_err(|e| StorageError::WriteFailed(format!("Serialization: {e}")))?;
+        let js_value = serialize_record(record)?;
 
         let transaction = self
             .db
@@ -124,47 +117,80 @@ impl IndexedDbStore {
         Ok(())
     }
 
+    /// Fetch, deserialize, and wrap every record from one store.
+    ///
+    /// A single record that fails to deserialize is logged and skipped (incrementing
+    /// `skipped`) rather than aborting the whole batch — one malformed row must not
+    /// wipe the user's entire history (PEF-031). A store-level read failure still
+    /// propagates as `Err`.
+    async fn fetch_records_from_store<F>(
+        &self,
+        store_name: &str,
+        parse: F,
+        skipped: &mut usize,
+    ) -> Result<Vec<TrainingRecord>, StorageError>
+    where
+        F: Fn(JsValue) -> Result<TrainingRecord, serde_wasm_bindgen::Error>,
+    {
+        let values = self.fetch_jsvalues_from_store(store_name).await?;
+        let mut records = Vec::with_capacity(values.len());
+        for value in values {
+            match parse(value) {
+                Ok(record) => records.push(record),
+                Err(e) => {
+                    *skipped += 1;
+                    log::warn!("Skipping malformed record in store '{store_name}': {e}");
+                }
+            }
+        }
+        Ok(records)
+    }
+
     /// Fetch all training records from all populated stores, wrapped in TrainingRecord.
     ///
-    /// When adding a new `TrainingRecord` variant, add a corresponding fetch block here.
+    /// When adding a new `TrainingRecord` variant, add a corresponding fetch line here.
     /// The compiler enforces exhaustive matches in `save_record` and `store_name`,
     /// but this method must be updated manually.
     pub async fn fetch_all_records(&self) -> Result<Vec<TrainingRecord>, StorageError> {
         let mut all = Vec::new();
+        let mut skipped = 0usize;
 
-        for value in self
-            .fetch_jsvalues_from_store(PITCH_DISCRIMINATION_STORE)
-            .await?
-        {
-            let record: PitchDiscriminationRecord = serde_wasm_bindgen::from_value(value)
-                .map_err(|e| StorageError::ReadFailed(format!("Deserialization: {e}")))?;
-            all.push(TrainingRecord::PitchDiscrimination(record));
+        all.extend(
+            self.fetch_records_from_store(
+                PITCH_DISCRIMINATION_STORE,
+                |v| serde_wasm_bindgen::from_value(v).map(TrainingRecord::PitchDiscrimination),
+                &mut skipped,
+            )
+            .await?,
+        );
+        all.extend(
+            self.fetch_records_from_store(
+                PITCH_MATCHING_STORE,
+                |v| serde_wasm_bindgen::from_value(v).map(TrainingRecord::PitchMatching),
+                &mut skipped,
+            )
+            .await?,
+        );
+        all.extend(
+            self.fetch_records_from_store(
+                RHYTHM_OFFSET_DETECTION_STORE,
+                |v| serde_wasm_bindgen::from_value(v).map(TrainingRecord::RhythmOffsetDetection),
+                &mut skipped,
+            )
+            .await?,
+        );
+        all.extend(
+            self.fetch_records_from_store(
+                CONTINUOUS_RHYTHM_MATCHING_STORE,
+                |v| serde_wasm_bindgen::from_value(v).map(TrainingRecord::ContinuousRhythmMatching),
+                &mut skipped,
+            )
+            .await?,
+        );
+
+        if skipped > 0 {
+            log::warn!("Skipped {skipped} malformed record(s) during hydration");
         }
-
-        for value in self.fetch_jsvalues_from_store(PITCH_MATCHING_STORE).await? {
-            let record: PitchMatchingRecord = serde_wasm_bindgen::from_value(value)
-                .map_err(|e| StorageError::ReadFailed(format!("Deserialization: {e}")))?;
-            all.push(TrainingRecord::PitchMatching(record));
-        }
-
-        for value in self
-            .fetch_jsvalues_from_store(RHYTHM_OFFSET_DETECTION_STORE)
-            .await?
-        {
-            let record: RhythmOffsetDetectionRecord = serde_wasm_bindgen::from_value(value)
-                .map_err(|e| StorageError::ReadFailed(format!("Deserialization: {e}")))?;
-            all.push(TrainingRecord::RhythmOffsetDetection(record));
-        }
-
-        for value in self
-            .fetch_jsvalues_from_store(CONTINUOUS_RHYTHM_MATCHING_STORE)
-            .await?
-        {
-            let record: ContinuousRhythmMatchingRecord = serde_wasm_bindgen::from_value(value)
-                .map_err(|e| StorageError::ReadFailed(format!("Deserialization: {e}")))?;
-            all.push(TrainingRecord::ContinuousRhythmMatching(record));
-        }
-
         Ok(all)
     }
 
@@ -231,6 +257,92 @@ impl IndexedDbStore {
 
         Ok(())
     }
+
+    /// Atomically replace all stored records: clear every store and insert `records`
+    /// within a single readwrite transaction. IndexedDB transactions are all-or-nothing,
+    /// so if any clear/add fails the transaction aborts and no data changes — a failed
+    /// import can no longer destroy the user's existing data (PEF-042).
+    pub async fn replace_all_records(
+        &self,
+        records: &[TrainingRecord],
+    ) -> Result<(), StorageError> {
+        let store_names = serde_wasm_bindgen::to_value(STORE_NAMES)
+            .map_err(|e| StorageError::WriteFailed(format!("{e}")))?;
+        let transaction = self
+            .db
+            .transaction_with_str_sequence_and_mode(&store_names, IdbTransactionMode::Readwrite)
+            .map_err(|e| StorageError::WriteFailed(format!("{e:?}")))?;
+
+        // Clear every store first.
+        for &name in STORE_NAMES {
+            transaction
+                .object_store(name)
+                .map_err(|e| StorageError::WriteFailed(format!("{e:?}")))?
+                .clear()
+                .map_err(|e| StorageError::WriteFailed(format!("{e:?}")))?;
+        }
+
+        // Insert all imported records into their respective stores. Individual add()
+        // requests are not awaited here: a request error bubbles to the transaction and
+        // aborts it, which `idb_transaction_to_future` surfaces below.
+        for record in records {
+            let js_value = serialize_record(record)?;
+            transaction
+                .object_store(record.store_name())
+                .map_err(|e| StorageError::WriteFailed(format!("{e:?}")))?
+                .add(&js_value)
+                .map_err(|e| StorageError::WriteFailed(format!("{e:?}")))?;
+        }
+
+        // Await atomic completion — commits on success, rolls back on any error/abort.
+        idb_transaction_to_future(transaction)
+            .await
+            .map_err(|e| StorageError::WriteFailed(format!("{e:?}")))?;
+        Ok(())
+    }
+}
+
+/// Serialize a training record to a `JsValue` for storage, dispatched by variant.
+fn serialize_record(record: &TrainingRecord) -> Result<JsValue, StorageError> {
+    match record {
+        TrainingRecord::PitchDiscrimination(r) => serde_wasm_bindgen::to_value(r),
+        TrainingRecord::PitchMatching(r) => serde_wasm_bindgen::to_value(r),
+        TrainingRecord::RhythmOffsetDetection(r) => serde_wasm_bindgen::to_value(r),
+        TrainingRecord::ContinuousRhythmMatching(r) => serde_wasm_bindgen::to_value(r),
+    }
+    .map_err(|e| StorageError::WriteFailed(format!("Serialization: {e}")))
+}
+
+/// Await an IDB transaction's atomic completion: resolves on `complete`, rejects on
+/// `error`/`abort`. The `unwrap()`s mirror `idb_request_to_future` — resolve/reject
+/// `call` only fails on JS engine-level errors, and a Result cannot be returned from
+/// a JS event closure.
+async fn idb_transaction_to_future(tx: web_sys::IdbTransaction) -> Result<(), JsValue> {
+    let promise = js_sys::Promise::new(&mut |resolve, reject| {
+        let reject_abort = reject.clone();
+        let on_complete = Closure::once(move |_event: web_sys::Event| {
+            resolve.call0(&JsValue::NULL).unwrap();
+        });
+        let on_error = Closure::once(move |_event: web_sys::Event| {
+            reject
+                .call1(&JsValue::NULL, &JsValue::from_str("transaction failed"))
+                .unwrap();
+        });
+        let on_abort = Closure::once(move |_event: web_sys::Event| {
+            reject_abort
+                .call1(&JsValue::NULL, &JsValue::from_str("transaction aborted"))
+                .unwrap();
+        });
+
+        tx.set_oncomplete(Some(on_complete.as_ref().unchecked_ref()));
+        tx.set_onerror(Some(on_error.as_ref().unchecked_ref()));
+        tx.set_onabort(Some(on_abort.as_ref().unchecked_ref()));
+        on_complete.forget();
+        on_error.forget();
+        on_abort.forget();
+    });
+
+    JsFuture::from(promise).await.map(|_| ())
 }
 
 /// Convert an IDB request into a Rust future via a JS Promise wrapper.

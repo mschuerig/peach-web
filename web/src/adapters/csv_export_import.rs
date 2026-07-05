@@ -1,4 +1,6 @@
+use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
+use std::rc::Rc;
 
 use wasm_bindgen::JsCast;
 use wasm_bindgen::closure::Closure;
@@ -592,49 +594,47 @@ fn parse_continuous_rhythm_row(
     })
 }
 
-/// Import records in replace mode: delete all existing data, then save imported records.
-/// Returns total number of records imported.
+/// Import records in replace mode: atomically clear existing data and insert the
+/// imported records in a single transaction. Returns total number of records imported.
+///
+/// The clear+insert is all-or-nothing (see `IndexedDbStore::replace_all_records`), so a
+/// failure part-way through cannot leave the user with their old data deleted (PEF-042).
 pub async fn import_replace(
     store: &IndexedDbStore,
     data: &ParsedImportData,
 ) -> Result<usize, String> {
+    let mut records: Vec<TrainingRecord> = Vec::new();
+    records.extend(
+        data.pitch_discriminations
+            .iter()
+            .cloned()
+            .map(TrainingRecord::PitchDiscrimination),
+    );
+    records.extend(
+        data.pitch_matchings
+            .iter()
+            .cloned()
+            .map(TrainingRecord::PitchMatching),
+    );
+    records.extend(
+        data.rhythm_offset_detections
+            .iter()
+            .cloned()
+            .map(TrainingRecord::RhythmOffsetDetection),
+    );
+    records.extend(
+        data.continuous_rhythm_matchings
+            .iter()
+            .cloned()
+            .map(TrainingRecord::ContinuousRhythmMatching),
+    );
+
+    let count = records.len();
     store
-        .delete_all()
+        .replace_all_records(&records)
         .await
-        .map_err(|e| format!("Failed to delete existing data: {e:?}"))?;
-
-    for record in &data.pitch_discriminations {
-        store
-            .save_record(&TrainingRecord::PitchDiscrimination(record.clone()))
-            .await
-            .map_err(|e| format!("Failed to save pitch discrimination record: {e:?}"))?;
-    }
-
-    for record in &data.pitch_matchings {
-        store
-            .save_record(&TrainingRecord::PitchMatching(record.clone()))
-            .await
-            .map_err(|e| format!("Failed to save pitch matching: {e:?}"))?;
-    }
-
-    for record in &data.rhythm_offset_detections {
-        store
-            .save_record(&TrainingRecord::RhythmOffsetDetection(record.clone()))
-            .await
-            .map_err(|e| format!("Failed to save rhythm offset detection record: {e:?}"))?;
-    }
-
-    for record in &data.continuous_rhythm_matchings {
-        store
-            .save_record(&TrainingRecord::ContinuousRhythmMatching(record.clone()))
-            .await
-            .map_err(|e| format!("Failed to save continuous rhythm matching record: {e:?}"))?;
-    }
-
-    Ok(data.pitch_discriminations.len()
-        + data.pitch_matchings.len()
-        + data.rhythm_offset_detections.len()
-        + data.continuous_rhythm_matchings.len())
+        .map_err(|e| format!("Failed to replace training data: {e:?}"))?;
+    Ok(count)
 }
 
 /// Import records in merge mode: skip duplicates based on timestamp+type matching.
@@ -748,21 +748,34 @@ pub async fn read_file_as_text(file: web_sys::File) -> Result<String, String> {
         web_sys::FileReader::new().map_err(|e| format!("Failed to create FileReader: {e:?}"))?;
 
     let (sender, receiver) = futures_channel::oneshot::channel::<Result<String, String>>();
-    let mut sender = Some(sender);
+    // Shared so both onload and onerror can resolve the channel (whichever fires first).
+    let sender = Rc::new(RefCell::new(Some(sender)));
 
     let reader_clone = reader.clone();
+    let sender_load = Rc::clone(&sender);
     let onload = Closure::once(move |_event: web_sys::Event| {
         let result = reader_clone
             .result()
             .map(|val| val.as_string().unwrap_or_default())
             .map_err(|e| format!("Failed to read file: {e:?}"));
-        if let Some(s) = sender.take() {
+        if let Some(s) = sender_load.borrow_mut().take() {
             let _ = s.send(result);
         }
     });
 
+    // Without an onerror handler a failed read never fires onload, so the channel
+    // would never resolve and the awaiting import would hang forever (PEF-043).
+    let sender_err = Rc::clone(&sender);
+    let onerror = Closure::once(move |_event: web_sys::Event| {
+        if let Some(s) = sender_err.borrow_mut().take() {
+            let _ = s.send(Err("Failed to read file".to_string()));
+        }
+    });
+
     reader.set_onload(Some(onload.as_ref().unchecked_ref()));
+    reader.set_onerror(Some(onerror.as_ref().unchecked_ref()));
     onload.forget();
+    onerror.forget();
     reader
         .read_as_text(&file)
         .map_err(|e| format!("Failed to start reading file: {e:?}"))?;
