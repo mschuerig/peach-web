@@ -160,7 +160,7 @@ pub fn next_pitch_discrimination_trial(
         offset: Cents::new(cent_offset),
     };
 
-    PitchDiscriminationTrial::new(reference_note, target_note)
+    PitchDiscriminationTrial::new(reference_note, target_note, interval)
 }
 
 #[cfg(test)]

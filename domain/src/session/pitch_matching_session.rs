@@ -134,9 +134,7 @@ impl PitchMatchingSession {
     }
 
     pub fn current_interval(&self) -> Option<DirectedInterval> {
-        self.current_challenge
-            .as_ref()
-            .and_then(|c| DirectedInterval::between(c.reference_note(), c.target_note()).ok())
+        self.current_challenge.as_ref().map(|c| c.interval())
     }
 
     // --- State transitions ---
@@ -302,13 +300,14 @@ impl PitchMatchingSession {
         let interval = self.random_interval();
         let challenge = self.generate_challenge(interval);
 
-        // Calculate playback data
-        let reference_frequency = self
-            .session_tuning_system
-            .frequency_for_note(challenge.reference_note(), self.session_reference_pitch);
-        let target_frequency = self
-            .session_tuning_system
-            .frequency_for_note(challenge.target_note(), self.session_reference_pitch);
+        // The trial owns its reference-relative playback frequencies: the
+        // reference tone sounds equal-tempered and the in-tune target is a pure
+        // interval away, so its pitch never depends on the reference note's
+        // position relative to A (Story 87.1). Slider math and evaluation stay
+        // relative to this in-tune target.
+        let reference_frequency = challenge.reference_frequency(self.session_reference_pitch);
+        let target_frequency = challenge
+            .in_tune_target_frequency(self.session_tuning_system, self.session_reference_pitch);
 
         // Initial tunable frequency includes the random cent offset
         let initial_offset = challenge.initial_cent_offset();
@@ -357,7 +356,7 @@ impl PitchMatchingSession {
         let initial_cent_offset =
             rand::random::<f64>() * INITIAL_OFFSET_RANGE - PITCH_SLIDER_CENTS_RANGE; // [-PITCH_SLIDER_CENTS_RANGE, +PITCH_SLIDER_CENTS_RANGE]
 
-        PitchMatchingTrial::new(reference_note, target_note, initial_cent_offset)
+        PitchMatchingTrial::new(reference_note, target_note, initial_cent_offset, interval)
     }
 
     fn random_interval(&self) -> DirectedInterval {

@@ -63,19 +63,11 @@ pub struct PitchDiscriminationRecord {
 impl PitchDiscriminationRecord {
     /// Construct a flat persistence record from a completed pitch discrimination trial.
     ///
-    /// The `interval` field stores semitone distance. `Interval::between()` returns
-    /// `Err` when the distance exceeds one octave (13+ semitones), which can happen
-    /// with large transposition intervals. Defaulting to 0 (Prime) is safe here
-    /// because this field is informational for the storage schema, not used for
-    /// any logic that depends on accurate interval reconstruction.
+    /// The `interval` field stores semitone distance, read from the trial's
+    /// carried directed interval — never re-derived from MIDI-note distance.
     pub fn from_completed(completed: &CompletedPitchDiscriminationTrial) -> Self {
         let pitch_discrimination_trial = completed.pitch_discrimination_trial();
-        let interval = Interval::between(
-            pitch_discrimination_trial.reference_note(),
-            pitch_discrimination_trial.target_note().note,
-        )
-        .map(|i| i.semitones())
-        .unwrap_or(0);
+        let interval = pitch_discrimination_trial.interval().interval.semitones();
 
         let tuning_system = match completed.tuning_system() {
             TuningSystem::EqualTemperament => "equalTemperament",
@@ -185,7 +177,7 @@ impl ContinuousRhythmMatchingRecord {
 mod tests {
     use super::*;
     use crate::training::PitchDiscriminationTrial;
-    use crate::types::{Cents, DetunedMIDINote, MIDINote};
+    use crate::types::{Cents, DetunedMIDINote, DirectedInterval, MIDINote};
 
     fn make_completed(
         ref_note: u8,
@@ -194,12 +186,15 @@ mod tests {
         higher: bool,
         tuning: TuningSystem,
     ) -> CompletedPitchDiscriminationTrial {
+        let reference = MIDINote::new(ref_note);
+        let target = MIDINote::new(target_note);
         let comp = PitchDiscriminationTrial::new(
-            MIDINote::new(ref_note),
+            reference,
             DetunedMIDINote {
-                note: MIDINote::new(target_note),
+                note: target,
                 offset: Cents::new(offset),
             },
+            DirectedInterval::between(reference, target).unwrap(),
         );
         CompletedPitchDiscriminationTrial::new(
             comp,
@@ -232,15 +227,6 @@ mod tests {
         assert!(record.is_correct); // target lower (offset < 0), user said lower
         assert_eq!(record.interval, 0); // same note = prime
         assert_eq!(record.tuning_system, "justIntonation");
-    }
-
-    #[test]
-    fn test_from_completed_interval_exceeds_octave_defaults_to_zero() {
-        // 13 semitones apart — exceeds octave, Interval::between returns Err
-        let completed = make_completed(60, 73, 10.0, true, TuningSystem::EqualTemperament);
-        let record = PitchDiscriminationRecord::from_completed(&completed);
-
-        assert_eq!(record.interval, 0);
     }
 
     #[test]

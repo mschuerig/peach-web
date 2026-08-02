@@ -15,8 +15,7 @@ use crate::training::{CompletedPitchDiscriminationTrial, PitchDiscriminationTria
 use crate::training_discipline::TrainingDiscipline;
 use crate::tuning::TuningSystem;
 use crate::types::{
-    AmplitudeDB, Cents, DetunedMIDINote, DirectedInterval, Frequency, MIDINote, NoteDuration,
-    NoteRange,
+    AmplitudeDB, Cents, DirectedInterval, Frequency, MIDINote, NoteDuration, NoteRange,
 };
 
 /// Feedback display duration in seconds.
@@ -134,9 +133,7 @@ impl PitchDiscriminationSession {
     }
 
     pub fn current_interval(&self) -> Option<DirectedInterval> {
-        self.current_trial
-            .as_ref()
-            .and_then(|c| DirectedInterval::between(c.reference_note(), c.target_note().note).ok())
+        self.current_trial.as_ref().map(|c| c.interval())
     }
 
     pub fn current_playback_data(&self) -> Option<PitchDiscriminationPlaybackData> {
@@ -342,14 +339,13 @@ impl PitchDiscriminationSession {
         );
         drop(profile); // Release borrow before computing frequencies
 
-        // Calculate playback data
-        let ref_detuned = DetunedMIDINote::from(trial.reference_note());
-        let reference_frequency = self
-            .session_tuning_system
-            .frequency(ref_detuned, self.session_reference_pitch);
-        let target_frequency = self
-            .session_tuning_system
-            .frequency(trial.target_note(), self.session_reference_pitch);
+        // The trial owns its reference-relative playback frequencies: the
+        // reference tone sounds equal-tempered and the target is a pure interval
+        // away, so the in-tune point never depends on the reference note's
+        // position relative to A (Story 87.1).
+        let reference_frequency = trial.reference_frequency(self.session_reference_pitch);
+        let target_frequency =
+            trial.target_frequency(self.session_tuning_system, self.session_reference_pitch);
         let target_amplitude_db = calculate_target_amplitude(self.session_vary_loudness);
 
         self.current_trial = Some(trial);
@@ -362,11 +358,8 @@ impl PitchDiscriminationSession {
 
         #[cfg(feature = "training-log")]
         {
-            let interval_str =
-                DirectedInterval::between(trial.reference_note(), trial.target_note().note)
-                    .map_or("?".to_string(), |di| {
-                        format!("{:?}{:?}", di.interval, di.direction)
-                    });
+            let interval = trial.interval();
+            let interval_str = format!("{:?}{:?}", interval.interval, interval.direction);
             let tuning_str = match self.session_tuning_system {
                 TuningSystem::EqualTemperament => "ET",
                 TuningSystem::JustIntonation => "JI",
