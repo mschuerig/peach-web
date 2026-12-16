@@ -1,0 +1,37 @@
+# Stories of epic-ios-terminology-alignment, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Domain Crate Terminology Rename"
+description = "Intent (v6): I want all domain crate types renamed to match the iOS terminology alignment"
+verify = "Key renames: `TrainingMode` → `TrainingDiscipline`, `PitchComparison` → `PitchDiscriminationTrial`, `CompletedPitchComparison` → `CompletedPitchDiscriminationTrial`, `PitchMatchingChallenge` → `PitchMatchingTrial`, `CompletedPitchMatching` → `CompletedPitchMatchingTrial`, `PitchComparisonSession` → `PitchDiscriminationSession`, observer and port trait renames, file renames, slug updates."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "14-1-domain-terminology-rename"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Web Crate Terminology Rename"
+description = "Intent (v6): I want the web crate updated to match the domain terminology from story 14.1"
+verify = "Key changes: component file/function renames (`PitchComparisonView` → `PitchDiscriminationView`), route path update (`/training/comparison` → `/training/pitch-discrimination`), bridge adapter renames, localization key updates (`comparison-*` → `discrimination-*`), button labels simplified (\"Hear & Compare\" → \"Compare\", \"Tune & Match\" → \"Match\")."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "14-2-web-terminology-rename"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Update Living Documentation"
+description = "Intent (v6): I want living documentation updated to reflect the new terminology"
+verify = "---"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "14-3-update-living-docs"

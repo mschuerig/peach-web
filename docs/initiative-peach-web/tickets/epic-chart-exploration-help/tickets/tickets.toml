@@ -1,0 +1,25 @@
+# Stories of epic-chart-exploration-help, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Chart Tap Annotation"
+description = "Intent (v6): I want to tap a data point on the chart and see its details in a popover"
+verify = "When I tap/click on the chart area, then the tap resolves to the nearest bucket index by rounding the X coordinate"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "13-1-chart-tap-annotation"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Profile Help Overlay"
+description = "Intent (v6): I want a help overlay on the profile screen that explains what each chart element means"
+verify = "When rendered, then a help button (? icon) is visible in the toolbar trailing position"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "13-2-profile-help-overlay"

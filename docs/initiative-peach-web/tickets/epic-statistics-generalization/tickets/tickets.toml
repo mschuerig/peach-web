@@ -1,0 +1,49 @@
+# Stories of epic-statistics-generalization, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Generalize TrainingDisciplineStatistics from Cents to f64"
+description = "Intent (v6): I want statistics tracking to work with any f64 metric value (not just Cents)"
+verify = "Replaces `Cents` with `f64` in the statistics engine. `WelfordAccumulator` is already generic; needs `MetricPoint<f64>` instead of `MetricPoint<Cents>`."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "16-1-generalize-statistics-from-cents-to-f64"
+
+[[entry]]
+id = 2
+type = "story"
+title = "StatisticsKey and Profile Redesign"
+description = "Intent (v6): I want the perceptual profile to use typed `StatisticsKey`s instead of `TrainingDiscipline` as map keys"
+verify = "AC1 — StatisticsKey enum: ```rust pub enum StatisticsKey { Pitch(TrainingDiscipline), Rhythm(TrainingDiscipline, TempoRange, RhythmDirection), } ``` Derives `Clone, Copy, Hash, Eq, Debug`."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "16-2-statistics-key-and-profile-redesign"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Decouple Observers with Port Traits"
+description = "Intent (v6): I want discipline-specific observer traits replaced with generic port traits"
+verify = "Two generic port traits that all disciplines use, replacing per-discipline observers."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "16-3-decouple-observers-with-port-traits"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Generalize IndexedDB Store and Hydration"
+description = "Intent (v6): I want the IndexedDB store to use a generic record interface and the hydration pipeline to be discipline-driven"
+verify = "---"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "16-4-generalize-store-and-hydration"

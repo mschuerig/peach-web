@@ -1,0 +1,49 @@
+# Stories of epic-profile-progress-charts, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Progress Data Pipeline"
+description = "Intent (v6): I want the domain crate to extract metric points from training records, bucket them into multi-granularity display zones, compute EWMA over session-level buckets, and determine trend direction"
+verify = "When metric extraction runs for the Unison Comparison mode, then each record produces a metric point of (timestamp, abs(centOffset))"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-1-progress-data-pipeline"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Profile Screen Layout & Chart Cards"
+description = "Intent (v6): I want to see a profile screen with a card for each training mode I've used, showing my current EWMA and trend at a glance"
+verify = "When training data exists for at least one mode, then I see a scrollable list of chart cards, one per mode with data"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-2-profile-screen-layout-and-chart-cards"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Chart Rendering"
+description = "Intent (v6): I want to see my progress visualized as a chart with trend lines, variability bands, session dots, and a target baseline"
+verify = "When the chart renders, then the X-axis is index-based: each bucket gets equal visual width regardless of time span"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-3-chart-rendering"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Chart Scrolling"
+description = "Intent (v6): I want to scroll through my chart history when I have more than 8 data points"
+verify = "When the chart renders, then all buckets are visible in a static layout with no scrolling"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-4-chart-scrolling"

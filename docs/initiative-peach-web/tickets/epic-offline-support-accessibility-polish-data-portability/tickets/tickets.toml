@@ -1,0 +1,49 @@
+# Stories of epic-offline-support-accessibility-polish-data-portability, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Info View & Complete Navigation"
+description = "Intent (v6): I want to see basic app information and navigate smoothly between all views"
+verify = "When the Info view loads (FR47), then I see the app name (Peach), developer name, copyright notice, and version number"
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-1-info-view-and-complete-navigation"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Screen Reader Accessibility Polish"
+description = "Intent (v6): I want all training feedback and state changes announced"
+verify = "When I answer a comparison, then the screen reader announces \"Correct\" or \"Incorrect\""
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-2-screen-reader-accessibility-polish"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Data Export & Import"
+description = "Intent (v6): I want to export my training data and settings to a file and import them back"
+verify = "When I click \"Export Data\" (FR39), then a JSON file is generated containing all comparison records, all pitch matching records, and all settings"
+covers = ["R1", "R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-3-data-export-and-import"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Service Worker & Offline Support"
+description = "Intent (v6): I want Peach to work fully offline after the first visit"
+verify = "When the page loads, then a Service Worker is registered (NFR11)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-4-service-worker-and-offline-support"

@@ -1,0 +1,13 @@
+# Stories of epic-mobile-compatibility, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Mobile SoundFont Playback"
+description = "Intent (v6): I want SoundFont playback to work on mobile browsers (iOS Safari, mobile Chromium)"
+verify = "SoundFont playback produces audible sound on iOS Safari (17+) when the user has selected a SoundFont preset as sound source"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-1-mobile-soundfont-playback"

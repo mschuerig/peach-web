@@ -1,0 +1,37 @@
+# Stories of epic-csv-v3-data-portability, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "CSV V3 Format Alignment"
+description = "Intent (v6): I want CSV export/import to use the V3 format compatible with the iOS app"
+verify = "V3 format: 19 columns covering all 4 training types. Replaces V1 (12 columns, pitch only)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-1-csv-v3-format-alignment"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Rhythm Profile Visualization"
+description = "Intent (v6): I want to see my rhythm training progress on the profile screen"
+verify = "Adds rhythm chart cards to the profile screen with discipline-aware unit labels."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-2-rhythm-profile-visualization"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Rhythm Spectrogram Visualization"
+description = "Intent (v6): I want to see my rhythm accuracy as a heatmap across tempo ranges and time"
+verify = "Replaces (or augments) the rhythm line charts with a spectrogram-style grid: x-axis = time buckets (session/day/month, matching existing `ProgressTimeline`), y-axis = trained tempo ranges (Slow/Medium/Fast), cell color = accuracy level (green/yellow/red). Tap a cell for early/late breakdown detail. Follows the iOS `SpectrogramData` + `RhythmSpectrogramView` pattern, adapted to the web's SVG chart architecture."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-3-rhythm-spectrogram-visualization"

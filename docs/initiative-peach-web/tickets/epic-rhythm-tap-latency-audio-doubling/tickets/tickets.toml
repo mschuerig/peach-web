@@ -1,0 +1,49 @@
+# Stories of epic-rhythm-tap-latency-audio-doubling, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "AudioContext latencyHint and Tap Click Overlap Suppression"
+description = "Intent (v6): I want the audio engine to use minimum-latency settings and not double-play clicks when my tap coincides with a scheduled beat"
+verify = "Requires sharing `beat_times` and `gap_index` with the tap handler (via `Rc<Cell<>>`, following existing `shared_click_buffer` pattern)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-1-audiocontext-latencyhint-and-tap-click-overlap-suppression"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Tap Timestamp Bridging via getOutputTimestamp"
+description = "Intent (v6): I want the tap handler to convert `PointerEvent.timeStamp` to audio clock time using `getOutputTimestamp()`"
+verify = "Requires manual `#[wasm_bindgen]` FFI for `getOutputTimestamp()` (not in `web_sys`). Falls back to `current_time()` when unsupported (Safari). The `on_tap` closure must be updated to accept the event timestamp."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-2-tap-timestamp-bridging-via-getoutputtimestamp"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Output Latency Compensation in Tap Evaluation"
+description = "Intent (v6): I want my tap accuracy to be evaluated relative to when I *heard* the beat, not when it was scheduled"
+verify = "Falls back to 0.0 when `outputLatency` is unsupported (Safari) or returns NaN. Domain crate remains pure (no `web_sys` dependency)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-3-output-latency-compensation-in-tap-evaluation"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Immediate Tap Click Playback with start(0)"
+description = "Intent (v6): I want the tap click to play at the earliest possible moment"
+verify = "---"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-4-immediate-tap-click-playback-with-start-0"

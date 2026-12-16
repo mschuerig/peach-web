@@ -1,0 +1,25 @@
+# Stories of epic-ui-polish-sound-level, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "UI Consistency and Sound Level Fixes"
+description = "Intent (v6): I want the web app to match the iOS app's visual layout and sound level"
+verify = "Audio playback is approximately 12 dB louder than current levels, matching the perceived volume of the iOS app."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "11-1-ui-consistency-and-sound-level"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Headline Layout and Modal Consistency"
+description = "Intent (v6): I want consistent headline layouts and modal behavior across all pages"
+verify = "On all pages (start page, training pages, settings, profile, info), the headline layout follows this structure: left pill flush left, title centered in the remaining space, right pill flush right."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "11-2-headline-layout-and-modal-consistency"

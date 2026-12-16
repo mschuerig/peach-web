@@ -1,0 +1,49 @@
+# Stories of epic-rhythm-offset-detection, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Rhythm Domain Types, Records, and Observer Ports"
+description = "Intent (v6): I want rhythm-specific domain types, record structs, and trial types defined"
+verify = "Adds rhythm-specific domain types mirroring the iOS domain model."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "17-1-rhythm-domain-types-and-records"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Click Synthesis and Rhythm Scheduler"
+description = "Intent (v6): I want a Web Audio lookahead scheduler that plays percussion clicks with sample-accurate timing"
+verify = "Uses the \"two clocks\" pattern: main-thread timer looks ahead ~100ms and schedules `AudioBufferSourceNode.start(when)` calls on the audio clock."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "17-2-click-synthesis-and-rhythm-scheduler"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Rhythm Offset Detection Session State Machine"
+description = "Intent (v6): I want a session state machine for rhythm offset detection training"
+verify = "AC1 — Session state enum: ```rust pub enum RhythmOffsetDetectionSessionState { Idle, Playing, AwaitingAnswer, ShowingFeedback, } ```"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "17-3-rhythm-offset-detection-session"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Rhythm Offset Detection Screen UI"
+description = "Intent (v6): I want to practice rhythm offset detection with a visual metronome, Early/Late buttons, and feedback display"
+verify = "---"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "17-4-rhythm-offset-detection-screen"

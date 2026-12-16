@@ -1,0 +1,138 @@
+# Stories of epic-training-view-refactoring, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Extract Shared Training Session Lifecycle"
+description = """
+Intent (v6): I want shared training lifecycle infrastructure extracted from the four training views
+
+Folded from the v6 story file (archive-v6/20-1-extract-shared-training-session-lifecycle.md); never started.
+
+## Story
+
+As a developer,
+I want shared training lifecycle infrastructure extracted from the four training views,
+so that cross-cutting behavior (audio interruption, visibility changes, error handling, cleanup) is defined once and reused.
+
+## Context
+
+Adversarial review (2025-03-25) identified ARV-001 and ARV-002 as the highest-impact findings: the four training views (`pitch_matching_view.rs`, `pitch_discrimination_view.rs`, `rhythm_offset_detection_view.rs`, `continuous_rhythm_matching_view.rs`) are 700-854 line monoliths that duplicate ~600 lines of shared infrastructure.
+
+### iOS Reference
+
+The iOS sibling app (`peach-ios`) solves this with:
+- **`SessionLifecycle`** (`Peach/Core/Training/SessionLifecycle.swift`) — shared task cancellation, audio interruption handling, background/foreground hooks
+- **Observer + Adapter pattern** — sessions notify observers; adapters bridge to persistence/profile
+- **Composition root** (`PeachApp.swift`) — all wiring in one place; views are thin consumers
+
+This story focuses on extracting the web equivalent. It does NOT restructure how sessions are created or how observers work (those may follow in later stories).
+
+### Duplicated Code Inventory
+
+The following patterns are copy-pasted across all four training views:
+
+1. **AudioContext state-change handler** (~50 lines x 4 = 200 lines)
+   - Listens for `onstatechange` on AudioContext
+   - Pauses training on `suspended`/`closed`, resumes on `running`
+   - Sets `AudioNeedsGesture` signal when gesture required
+
+2. **Visibility-change handler** (~20 lines x 4 = 80 lines)
+   - Listens for `visibilitychange` on document
+   - Pauses training when tab hidden, resumes when visible
+
+3. **Error auto-dismiss Effects** (~15 lines x 2 signals x 4 = 120 lines)
+   - `audio_error` signal: set to Some, auto-clear after 5s
+   - `storage_error` signal: set to Some, auto-clear after 5s
+
+4. **Help-modal pause coordination** (~15 lines x 4 = 60 lines)
+   - `help_paused` signal toggles `cancelled` flag
+   - Training loop checks `cancelled` before advancing
+
+5. **Cancellation/termination flag setup** (~10 lines x 4 = 40 lines)
+   - `cancelled: Rc<Cell<bool>>` for pause
+   - `terminated: Rc<Cell<bool>>` for navigation exit
+
+6. **Navigation cleanup** (~15 lines x 4 = 60 lines)
+   - `on_cleanup` closure: set terminated, stop session, sync state
+
+**Total duplicated:** ~560 lines
+
+## Acceptance Criteria
+
+1. **AC1 — `training_common` module:** A new `web/src/components/training_common.rs` module exists, exported from `components/mod.rs`.
+
+2. **AC2 — Cancellation/termination flags:** A struct (e.g., `TrainingFlags`) encapsulates `cancelled: Rc<Cell<bool>>` and `terminated: Rc<Cell<bool>>` with methods `pause()`, `resume()`, `terminate()`, `is_cancelled()`, `is_terminated()`.
+
+3. **AC3 — AudioContext state handler:** A function (e.g., `setup_audio_state_handler`) accepts the training flags and `AudioNeedsGesture` signal, installs the `onstatechange` listener, and returns a cleanup handle. Identical behavior to the current per-view implementation.
+
+4. **AC4 — Visibility-change handler:** A function (e.g., `setup_visibility_handler`) accepts the training flags, installs the `visibilitychange` listener, and returns a cleanup handle.
+
+5. **AC5 — Error auto-dismiss:** A function (e.g., `setup_error_autodismiss`) accepts an `RwSignal<Option<String>>` and installs an Effect that clears it after 5 seconds using `spawn_local_scoped_with_cancellation`.
+
+6. **AC6 — Help-modal coordination:** A function (e.g., `setup_help_pause`) accepts `help_paused: RwSignal<bool>` and the training flags, installs an Effect that toggles `cancelled` on help open/close.
+
+7. **AC7 — All four training views refactored:** Each training view calls the shared functions instead of inlining the logic. Net line reduction per view: ~140 lines minimum.
+
+8. **AC8 — No behavior change:** All training interactions work identically before and after. No regressions in audio state handling, visibility pausing, error display, help modal, or navigation cleanup.
+
+9. **AC9 — Cleanup correctness:** All event listeners installed by shared functions are properly removed in `on_cleanup`, matching current behavior.
+
+See also PEF-052 in docs/pre-existing-findings.md: the same duplicated session-driver scaffold, found again in the July 2026 read-through.
+"""
+verify = "Extracts a `training_common` module with: `SessionLifecycle` (cancellation/termination flags, AudioContext state handler, visibility-change handler, navigation cleanup), error auto-dismiss Effect factory, and help-modal pause coordination. Each training view delegates to shared utilities instead of reimplementing them."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-1-extract-shared-training-session-lifecycle"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Harden Numerical Guards in Statistics Pipeline"
+description = """
+Intent (v6): I want the statistics engine to gracefully reject invalid float values at runtime
+
+Folded from the v6 story file (archive-v6/20-2-harden-numerical-guards-in-statistics-pipeline.md); never started.
+
+## Story
+
+As a user,
+I want the statistics engine to gracefully reject invalid float values at runtime,
+so that a single poisoned measurement (NaN, infinity, negative) cannot silently corrupt my training profile.
+
+## Context
+
+Adversarial review finding ARV-003: `WelfordAccumulator::update()` and `MetricPoint::new()` use `debug_assert!` to guard against non-finite and negative values. These checks are stripped in release builds (`opt-level = 'z'`), meaning production WASM silently accepts poisoned values.
+
+A NaN entering Welford's algorithm poisons `mean` and `m2` irreversibly — every subsequent update produces NaN. Since `WelfordAccumulator` feeds `TrainingDisciplineStatistics`, which feeds the profile and progress charts, one bad value corrupts the user's entire discipline history.
+
+### Root Cause
+
+The original `debug_assert!` was a reasonable choice during initial development, but the statistics pipeline is now a production data path receiving values derived from browser audio timing (`audioContext.currentTime`), pointer events, and float arithmetic — all of which can produce edge-case non-finite results.
+
+## Acceptance Criteria
+
+1. **AC1 — Welford rejects non-finite values:** `WelfordAccumulator::update()` silently skips (early return, no state change) if `value` is NaN or infinity. A `log::warn!` is emitted behind the `training-log` feature flag.
+
+2. **AC2 — MetricPoint rejects invalid values:** `MetricPoint::new()` returns `Option<Self>`, returning `None` for negative, NaN, or infinite values. Callers updated accordingly.
+
+3. **AC3 — Callers handle None:** All call sites of `MetricPoint::new()` use `if let Some(point)` or equivalent, skipping the metric point if invalid. No panics, no silent corruption.
+
+4. **AC4 — Tests for rejection:** Unit tests confirm:
+   - `WelfordAccumulator::update(f64::NAN)` leaves state unchanged
+   - `WelfordAccumulator::update(f64::INFINITY)` leaves state unchanged
+   - `WelfordAccumulator` state remains valid after reject (subsequent valid updates work)
+   - `MetricPoint::new(ts, f64::NAN)` returns `None`
+   - `MetricPoint::new(ts, -1.0)` returns `None`
+   - `MetricPoint::new(ts, f64::INFINITY)` returns `None`
+
+5. **AC5 — No behavior change for valid inputs:** All existing tests pass unchanged.
+"""
+verify = "---"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-2-harden-numerical-guards-in-statistics-pipeline"

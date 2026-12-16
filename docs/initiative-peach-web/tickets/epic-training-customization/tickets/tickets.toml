@@ -1,0 +1,37 @@
+# Stories of epic-training-customization, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Settings View — Core Training Parameters"
+description = "Intent (v6): I want to configure my training note range, note duration, reference pitch, sound source, loudness variation, and tuning system"
+verify = "When the view loads, then all settings display their current values from localStorage"
+covers = ["R1", "R2", "R3", "R4", "R5", "R7", "R9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-1-settings-view-core-training-parameters"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Interval Selection"
+description = "Intent (v6): I want to select which directed intervals I want to train"
+verify = "When the control loads, then all directed intervals are displayed (13 intervals × 2 directions, with prime always up-only)"
+covers = ["R6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-2-interval-selection"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Reset Training Data"
+description = "Intent (v6): I want to reset all my training data with a confirmation step"
+verify = "When I see the \"Reset all training data\" button, then it is visually distinct as a destructive action (FR29)"
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-3-reset-training-data"

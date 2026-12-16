@@ -1,0 +1,25 @@
+# Stories of epic-interval-training-sound-quality, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Interval Training Mode"
+description = "Intent (v6): I want to train comparison and pitch matching with musical intervals"
+verify = "When it loads, then I see \"Interval Comparison\" and \"Interval Pitch Matching\" buttons below a visual separator (FR2, FR10)"
+covers = ["R1", "R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-1-interval-training-mode"
+
+[[entry]]
+id = 2
+type = "story"
+title = "SoundFont Audio"
+description = "Intent (v6): I want to hear richer instrument sounds during training"
+verify = "When SoundFont loading begins, then the SoundFont file is fetched asynchronously via `fetch()`"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-2-soundfont-audio"

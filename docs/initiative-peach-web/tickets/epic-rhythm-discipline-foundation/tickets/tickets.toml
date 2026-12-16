@@ -1,0 +1,49 @@
+# Stories of epic-rhythm-discipline-foundation, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Rhythm Discipline Enum Cases and Domain Types"
+description = "Intent (v6): I want the `TrainingDiscipline` enum extended with rhythm cases and basic rhythm domain types added"
+verify = "Adds `RhythmOffsetDetection` and `ContinuousRhythmMatching` variants to `TrainingDiscipline`, plus `TempoBPM` and `StepPosition` domain types."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "15-1-rhythm-discipline-enum-and-domain-types"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Start Screen Three-Section Layout with Rhythm Routes"
+description = "Intent (v6): I want to see rhythm training options on the start screen alongside pitch training"
+verify = "Three sections of 2 buttons each matching the iOS layout, with routes for all 6 training disciplines."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "15-2-start-screen-three-section-layout"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Placeholder Rhythm Training Screens"
+description = "Intent (v6): I want to see informative placeholder screens when navigating to rhythm training"
+verify = "Two placeholder screens with NavBar, title, and description — later replaced by full training UIs."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "15-3-placeholder-rhythm-screens"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Rhythm Settings"
+description = "Intent (v6): I want to configure rhythm training parameters in the settings screen"
+verify = "---"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "15-4-rhythm-settings"

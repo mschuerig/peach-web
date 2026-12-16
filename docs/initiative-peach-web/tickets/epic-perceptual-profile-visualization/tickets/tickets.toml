@@ -1,0 +1,37 @@
+# Stories of epic-perceptual-profile-visualization, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Profile View with Summary Statistics"
+description = "Intent (v6): I want to view my detection threshold statistics and pitch matching accuracy"
+verify = "When the Profile view loads, then it replaces the placeholder from Epic 1 with the full profile view"
+covers = ["R2", "R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-1-profile-view-with-summary-statistics"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Perceptual Profile Visualization"
+description = "Intent (v6): I want to see my pitch discrimination ability visualized across the piano keyboard"
+verify = "When the visualization renders, then I see a horizontal piano keyboard strip with stylized key rectangles"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-2-perceptual-profile-visualization"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Profile Preview on Start Page"
+description = "Intent (v6): I want to see a compact profile preview on the start page that I can click to view details"
+verify = "When it loads with training data (FR19), then a compact profile preview is visible showing the same band shape as the full visualization"
+covers = ["R4", "R5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-3-profile-preview-on-start-page"

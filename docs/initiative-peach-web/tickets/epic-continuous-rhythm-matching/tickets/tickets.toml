@@ -1,0 +1,25 @@
+# Stories of epic-continuous-rhythm-matching, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Continuous Rhythm Matching Session and Step Sequencer"
+description = "Intent (v6): I want a session state machine and step sequencer for continuous rhythm matching"
+verify = "AC1 — Session state enum: ```rust pub enum ContinuousRhythmMatchingSessionState { Idle, Running, } ```"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "18-1-continuous-rhythm-matching-session"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Continuous Rhythm Matching Screen UI"
+description = "Intent (v6): I want to practice continuous rhythm matching with a looping beat, a tap button, and timing feedback"
+verify = "---"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "18-2-continuous-rhythm-matching-screen"

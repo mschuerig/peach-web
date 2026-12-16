@@ -1,0 +1,129 @@
+# Stories of epic-fixes-improvements, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Audio Playback Reliability Research"
+description = "Intent (v6): I want to research why audio playback is intermittently failing and propose a mitigation strategy"
+verify = "Root cause analysis identifies the specific failure mode(s) causing intermittent silence"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-1-audio-playback-reliability-research"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Audio Playback Reliability Fix"
+description = "Intent (v6): I want audio to play reliably every time I start a training session"
+verify = "AudioContext is guaranteed to be in `Running` state before any note playback begins in both training modes"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-2-audio-playback-reliability-fix"
+
+[[entry]]
+id = 3
+type = "story"
+title = "SoundFont Loading UX"
+description = "Intent (v6): I want the app to wait for my chosen SoundFont to load before I can start training"
+verify = "When the user's `sound_source` setting starts with `\"sf2:\"`, the Start Page training buttons are disabled (visually and functionally) until SoundFont assets (Phase 1) have finished loading"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-3-soundfont-loading-ux"
+
+[[entry]]
+id = 4
+type = "story"
+title = "iOS UI Alignment"
+description = "Intent (v6): I want the web app's layout and navigation to look and feel closer to the native iOS version"
+verify = "Navigation bar on all pages follows the iOS pattern: back arrow (left) returns to previous/start page, page title centered, icon buttons for contextual actions (help, settings, profile) on the right — replacing the current text-link nav"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-4-ios-ui-alignment"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Settings Page iOS Alignment"
+description = "Intent (v6): I want the settings page to use grouped card sections with iOS-style controls"
+verify = "Settings are organized into visually distinct grouped card sections with section headers above each card, matching the iOS \"Einstellungen\" layout: Pitch Range, Intervals, Sound, Difficulty, Data"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-5-settings-page-ios-alignment"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Pitch Comparison Feedback Icons"
+description = "Intent (v6): I want to see a brief checkmark (correct) or X (incorrect) in a colored circle after each pitch comparison answer"
+verify = "Correct answers show a white checkmark inside a green circle in the top-right area of the header"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-6-pitch-comparison-feedback-icons"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Extract Business Logic from Settings View"
+description = "Intent (v6): I want business logic extracted from settings_view.rs into proper domain and adapter layers"
+verify = "`settings_view.rs` contains only presentation logic (Leptos components, signal wiring, DOM rendering) -- no business logic, no constants that duplicate domain knowledge, no data transformation"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-7-extract-settings-view-logic"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Clean Up Export/Import Architecture"
+description = "Intent (v6): I want the export/import code properly structured with domain logic on domain types, adapter code named honestly, and view orchestration extracted"
+verify = "`domain/src/portability.rs` is deleted -- all its logic lives on domain types or in the web adapter"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-8-clean-up-export-import-architecture"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Keyboard Interaction Fixes"
+description = """
+Intent (v6): I want keyboard shortcuts on the pitch comparison screen to only trigger without browser-modifier keys, and all help/info screens to close when Escape is pressed
+
+No `### Story 8.9` section in v6 epics.md; written from the story file.
+"""
+verify = "On the pitch comparison screen, pressing H/h or L/l answers \"higher\"/\"lower\" ONLY when no modifier keys are held (no Ctrl, no Cmd/Meta, no Alt) — Shift alone is allowed"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-9-keyboard-interaction-fixes"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Settings Sound Source Preview"
+description = """
+Intent (v6): I want to preview the selected sound source from the Settings screen
+
+No `### Story 8.10` section in v6 epics.md; written from the story file.
+"""
+verify = "A preview button (speaker icon) is visible to the right of the Sound picker in the Sound section of Settings"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-10-settings-sound-source-preview"

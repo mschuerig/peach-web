@@ -1,0 +1,49 @@
+# Stories of epic-pitch-matching-training, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Pitch Matching Session State Machine"
+description = "Intent (v6): I want the PitchMatchingSession state machine implemented with challenge generation, pitch adjustment, and commit logic"
+verify = "When it is in `idle` state, then no audio is playing and no training loop is running"
+covers = ["R4", "R7"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-1-pitch-matching-session-state-machine"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Vertical Pitch Slider"
+description = "Intent (v6): I want a vertical slider that I can drag to tune a note by ear"
+verify = "When rendered, then it is vertically oriented, occupying most of the training view height"
+covers = ["R9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-2-vertical-pitch-slider"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Pitch Matching Training UI"
+description = "Intent (v6): I want to start pitch matching from the start page, tune notes by ear with real-time audio feedback, and see how close I was after each attempt"
+verify = "When I click the \"Pitch Matching\" button (FR9), then I navigate to the Pitch Matching Training view"
+covers = ["R1", "R2", "R3", "R5", "R6", "R7", "R10"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-3-pitch-matching-training-ui"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Pitch Matching Persistence"
+description = "Intent (v6): I want my pitch matching results to persist and feed into my perceptual profile"
+verify = "When a pitch matching attempt is completed, then a PitchMatchingRecord is saved to `pitch_matching_records` in the `peach` database (FR37)"
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-4-pitch-matching-persistence"

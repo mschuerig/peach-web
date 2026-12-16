@@ -1,0 +1,170 @@
+# Epics of initiative-peach-web, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[epic]]
+id = 1
+slug = "epic-core-comparison-training"
+title = "Core Comparison Training"
+description = "User can open Peach, click \"Comparison,\" hear two notes via oscillator, answer higher/lower via click or keyboard, see feedback, and keep training. Data persists across sessions. The adaptive algorithm targets weak spots from the start."
+covers = ["R1", "R3", "R4", "R5", "R6", "R7", "R8", "R21", "R30", "R31", "R32", "R34", "R35", "R36", "R38", "R41", "R42", "R43", "R48"]
+
+[[epic]]
+id = 2
+slug = "epic-training-customization"
+title = "Training Customization"
+description = "User can configure their training experience — note range, note duration, reference pitch, sound source, loudness variation, tuning system — and reset all training data if desired. Settings accessible from within training views."
+covers = ["R22", "R23", "R24", "R25", "R26", "R27", "R28", "R29", "R49"]
+
+[[epic]]
+id = 3
+slug = "epic-perceptual-profile-visualization"
+title = "Perceptual Profile & Visualization"
+description = "User can see their pitch discrimination ability visualized on a piano keyboard with confidence band, view summary statistics (mean threshold, standard deviation, trend), and see a compact profile preview on the start page."
+covers = ["R16", "R17", "R18", "R19", "R20"]
+
+[[epic]]
+id = 4
+slug = "epic-pitch-matching-training"
+title = "Pitch Matching Training"
+description = "User can do pitch matching training — hear a reference note, tune a note by ear using a vertical slider with real-time pitch adjustment, see directional feedback with cent accuracy. Matching data persists and feeds into the profile."
+covers = ["R9", "R11", "R12", "R13", "R14", "R15", "R33", "R37", "R44", "R45"]
+
+[[epic]]
+id = 5
+slug = "epic-interval-training-sound-quality"
+title = "Interval Training & Sound Quality"
+description = "User can train comparison and pitch matching with musical intervals (minor second through octave). Richer instrument sounds available via SoundFont. Interval selection setting and sound source selection become fully meaningful."
+covers = ["R2", "R10"]
+
+[[epic]]
+id = 6
+slug = "epic-offline-support-accessibility-polish-data-portability"
+title = "Offline Support, Accessibility Polish & Data Portability"
+description = "App works fully offline after initial load via Service Worker. Complete screen reader support for all feedback events. Info view. User can export and import training data in JSON format."
+covers = ["R39", "R40", "R46", "R47"]
+
+[[epic]]
+id = 7
+slug = "epic-ios-parity-profile-ui-refresh"
+title = "iOS Parity — Profile & UI Refresh"
+description = "Redesigned start screen, profile progress charts with EWMA adaptive bucketing, training stats with trend arrows, sparklines on start page, and help content for all views."
+covers = []
+
+[[epic]]
+id = 8
+slug = "epic-fixes-improvements"
+title = "Fixes & Improvements"
+description = "Audio playback reliability, SoundFont loading UX, iOS UI alignment across settings and training pages, feedback icons, settings view logic extraction, keyboard interaction fixes, and sound source preview."
+covers = []
+
+[[epic]]
+id = 9
+slug = "epic-mobile-compatibility"
+title = "Mobile Compatibility"
+description = "Fix SoundFont playback on mobile Safari and other mobile browsers where AudioWorklet behavior differs."
+covers = []
+
+[[epic]]
+id = 10
+slug = "epic-ci-cd-pipeline-github-pages-deployment"
+title = "CI/CD Pipeline & GitHub Pages Deployment"
+description = "Automated quality checks (fmt, clippy, tests) and deployment to GitHub Pages on every push to `main`."
+covers = []
+
+[[epic]]
+id = 11
+slug = "epic-ui-polish-sound-level"
+title = "UI Polish & Sound Level"
+description = "Visual polish to match iOS app: audio volume alignment, consistent headline layouts with true title centering, modal behavior standardization, and icon consistency across all pages."
+covers = []
+
+[[epic]]
+id = 12
+slug = "epic-profile-progress-charts"
+title = "Profile Progress Charts"
+description = "Users can see their training progress over time, with a chart card for each active training mode showing trend lines, variability bands, session dots, baselines, scrollable history, and a headline with EWMA value and trend indicator."
+covers = []
+
+[[epic]]
+id = 13
+slug = "epic-chart-exploration-help"
+title = "Chart Exploration & Help"
+description = "Tap/click annotations on chart data points with date, mean, stddev, and record count. Help overlay explaining chart elements (trend line, variability band, target baseline, time zones)."
+covers = []
+
+[[epic]]
+id = 14
+slug = "epic-ios-terminology-alignment"
+title = "iOS Terminology Alignment"
+description = "Rename domain types and web crate terminology to match iOS/psychoacoustic standards: `TrainingMode` → `TrainingDiscipline`, `PitchComparison` → `PitchDiscriminationTrial`, settings drop \"Training\" suffix. Cascade through living documentation."
+covers = []
+
+[[epic]]
+id = 15
+slug = "epic-rhythm-discipline-foundation"
+title = "Rhythm Discipline Foundation"
+description = "Extend `TrainingDiscipline` with rhythm cases, add rhythm sections to start screen, placeholder rhythm training screens, and rhythm settings (tempo, gap positions)."
+covers = []
+after = [{ epic = 14, needs = "terminology rename complete" }]
+
+[[epic]]
+id = 16
+slug = "epic-statistics-generalization"
+title = "Statistics Generalization"
+description = "Generalize statistics from cents to f64, introduce `StatisticsKey` for multi-key expansion (tempo range x direction), decouple observers with generic port traits, and generalize IndexedDB store and hydration."
+covers = []
+after = [{ epic = 15, needs = "rhythm types exist" }]
+
+[[epic]]
+id = 17
+slug = "epic-rhythm-offset-detection"
+title = "Rhythm Offset Detection"
+description = "Rhythm domain types and records, click synthesis with lookahead scheduler, rhythm offset detection session state machine, and full training screen UI with visual metronome."
+covers = []
+after = [{ epic = 16, needs = "architecture refactoring complete" }]
+
+[[epic]]
+id = 18
+slug = "epic-continuous-rhythm-matching"
+title = "Continuous Rhythm Matching"
+description = "Session state machine and step sequencer for continuous rhythm matching (\"Fill the Gap\"), plus full training screen UI with looping beat and tap interaction."
+covers = []
+after = [{ epic = 17, needs = "story 17.2: rhythm scheduler with loop mode" }]
+
+[[epic]]
+id = 19
+slug = "epic-csv-v3-data-portability"
+title = "CSV V3 & Data Portability"
+description = "CSV export/import using V3 format compatible with the iOS app (19 columns, all 4 training types). Rhythm profile visualization on the profile screen."
+covers = []
+after = [{ epic = 17, needs = "all rhythm record types exist" }, { epic = 18, needs = "all rhythm record types exist" }]
+
+[[epic]]
+id = 21
+slug = "epic-rhythm-tap-latency-audio-doubling"
+title = "Rhythm Tap Latency & Audio Doubling"
+description = "Improve the \"Fill the Gap\" training experience by reducing tap-to-sound latency and eliminating audio doubling when user taps coincide with scheduled beats. Based on technical research in `docs/planning-artifacts/research/domain-web-audio-tap-latency-research-2026-03-25.md`."
+covers = []
+after = [{ epic = 18, needs = "continuous rhythm matching exists" }]
+
+[[epic]]
+id = 20
+slug = "epic-training-view-refactoring"
+title = "Training View Refactoring"
+description = "Extract shared infrastructure from the four training view components to eliminate ~600 lines of duplicated code. Modeled after the iOS app's `SessionLifecycle` + observer/adapter architecture (see `peach-ios/docs/arc42.md` sections 5-8)."
+covers = []
+after = [{ epic = 17, needs = "all four training views exist" }, { epic = 18, needs = "all four training views exist" }]
+
+[[epic]]
+id = 22
+slug = "epic-midi-input-for-rhythm-training"
+title = "MIDI Input for Rhythm Training"
+description = "Users with a connected MIDI controller can tap rhythm training beats using any MIDI note-on event, automatically and alongside existing pointer/keyboard input. Progressive enhancement — the app works identically when MIDI is unavailable. Based on technical research in `docs/planning-artifacts/research/technical-web-midi-input-research-2026-03-26.md`."
+covers = ["R50", "R51", "R52"]
+after = [{ epic = 18, needs = "continuous rhythm matching exists" }, { epic = 21, needs = "tap latency pipeline with `bridge_event_to_audio_time`" }]
+
+[[epic]]
+id = 23
+slug = "epic-help-text-documentation-updates"
+title = "Help Text & Documentation Updates"
+description = "Help texts and planning docs cover every discipline and input method."
+covers = []

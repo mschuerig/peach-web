@@ -1,0 +1,109 @@
+# Stories of epic-ios-parity-profile-ui-refresh, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = "0a"
+type = "story"
+title = "Rename Comparison to PitchComparison"
+description = "Intent (v6): I want all `Comparison*` types renamed to `PitchComparison*`"
+verify = "AC1 — Type renames: All public types renamed: - `Comparison` → `PitchComparison` - `CompletedComparison` → `CompletedPitchComparison` - `ComparisonSession` → `PitchComparisonSession` - `ComparisonSessionState` → `PitchComparisonSessionState` - `ComparisonPlaybackData` → `PitchComparisonPlaybackData`…"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-0a-rename-comparison-to-pitch-comparison"
+
+[[entry]]
+id = "0b"
+type = "story"
+title = "Extract Constants and Thread Domain Types"
+description = "Intent (v6): I want magic numbers replaced with named constants and raw `f64` parameters replaced with domain types where appropriate"
+verify = "AC1 — Cents constants: `Cents::PER_OCTAVE` (1200.0) and `Cents::PER_SEMITONE_ET` (100.0) exist as associated constants on the `Cents` type"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-0b-extract-constants-and-domain-types"
+
+[[entry]]
+id = 1
+type = "story"
+title = "TrainingMode Enum and TrainingModeConfig"
+description = "Intent (v6): I want a `TrainingMode` enum with four variants and per-mode configuration"
+verify = "AC1 — TrainingMode enum: `TrainingMode` enum exists in the domain crate with four variants: `UnisonPitchComparison`, `IntervalPitchComparison`, `UnisonMatching`, `IntervalMatching`"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-1-training-mode-enum-and-config"
+
+[[entry]]
+id = 2
+type = "story"
+title = "ProgressTimeline with EWMA and Adaptive Bucketing"
+description = "Intent (v6): I want my training progress tracked with exponentially weighted moving averages and adaptive time bucketing"
+verify = "AC1 — ProgressTimeline struct: `ProgressTimeline` exists in the domain crate with a `new()` constructor"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-2-progress-timeline-ewma-adaptive-bucketing"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Start Screen Redesign"
+description = "Intent (v6): I want the start screen organized into \"Single Notes\" and \"Intervals\" sections with descriptive labels (\"Hear & Compare\", \"Tune & Match\")"
+verify = "AC1 — Section grouping: Start page shows two sections: \"Single Notes\" and \"Intervals\", each with a secondary-styled header"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-3-start-screen-redesign"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Profile Screen with Progress Charts"
+description = "Intent (v6): I want to see per-mode progress charts showing EWMA trends with stddev bands"
+verify = "AC1 — Per-mode display: Profile page shows one progress card per TrainingMode that has data (state == Active). Modes with no data are hidden."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-4-profile-screen-progress-charts"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Training Stats with Trend Arrows"
+description = "Intent (v6): I want to see my latest result and session best with a trend indicator on the training screens"
+verify = "AC1 — TrainingStats component: A reusable `TrainingStats` component exists showing latest value, session best, and trend arrow"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-5-training-stats-trend-arrows"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Start Page Sparklines"
+description = "Intent (v6): I want to see miniature sparklines on each training card on the start page"
+verify = "AC1 — Sparkline component: A `ProgressSparkline` component renders a miniature line chart from an array of f64 values"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-6-start-page-sparklines"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Help Content"
+description = "Intent (v6): I want contextual help text available in the app"
+verify = "---"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-7-help-content"

@@ -1,0 +1,49 @@
+# Stories of epic-midi-input-for-rhythm-training, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "MIDI Adapter Module with Note-On Detection"
+description = "Intent (v6): I want a `midi_input.rs` adapter that handles Web MIDI API access, feature detection, and note-on event listening"
+verify = "When the MIDI feature flags are added, then `MidiAccess`, `MidiInput`, `MidiInputMap`, `MidiMessageEvent`, `MidiOptions`, `MidiPort`, `MidiConnectionEvent`, and `Navigator` features are enabled"
+covers = ["R1", "R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-1-midi-adapter-module-with-note-on-detection"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Wire MIDI Input into Continuous Rhythm Matching View"
+description = "Intent (v6): I want my MIDI note-on events to trigger tap evaluation in rhythm training"
+verify = "When AudioContext is resumed (user gesture), then `setup_midi_listeners` is called with a clone of the existing `on_tap` closure"
+covers = ["R1", "R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-2-wire-midi-input-into-continuous-rhythm-matching-view"
+
+[[entry]]
+id = 3
+type = "story"
+title = "MIDI Pitch Bend for Pitch Matching"
+description = "Intent (v6): I want my pitch bend wheel to control the pitch matching slider"
+verify = "When `is_pitch_bend(data)` is called, then it returns `true`"
+covers = ["R2", "R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-3-midi-pitch-bend-for-pitch-matching"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Update Planning Docs for MIDI Features"
+description = "Intent (v6): I want living documentation updated to reflect the MIDI input features added in Epic 22"
+verify = "When the PRD is reviewed, then it includes functional requirements for MIDI note-on tap input and pitch bend slider control"
+covers = ["R1", "R2", "R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-4-update-planning-docs-for-midi-features"

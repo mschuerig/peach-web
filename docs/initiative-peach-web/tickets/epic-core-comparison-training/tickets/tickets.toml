@@ -1,0 +1,125 @@
+# Stories of epic-core-comparison-training, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Project Scaffold"
+description = "Intent (v6): I want a working Cargo workspace with Leptos CSR, Trunk, and Tailwind CSS configured"
+verify = "When I run `trunk serve`, then the application compiles and serves a page at localhost"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-1-project-scaffold"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Domain Value Types & Tuning System"
+description = "Intent (v6): I want all domain value types and the tuning system implemented with unit tests"
+verify = "When I construct a MIDINote with rawValue 60, then it succeeds and `name` returns \"C4\""
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-2-domain-value-types-and-tuning-system"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Perceptual Profile & Adaptive Algorithm"
+description = "Intent (v6): I want the perceptual profile, adaptive algorithm, trend analyzer, and threshold timeline implemented with unit tests"
+verify = "When I call `update(MIDINote(60), centOffset: 50.0, isCorrect: true)`, then note 60's mean is 50.0, sampleCount is 1, stdDev is 0.0"
+covers = ["R7"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-3-perceptual-profile-and-adaptive-algorithm"
+
+[[entry]]
+id = 4
+type = "story"
+title = "App Shell & Routing"
+description = "Intent (v6): I want to see a start page with a Comparison training button and navigate between views"
+verify = "When I navigate to `/`, then I see the Start Page with a \"Comparison\" button as the primary action"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-4-app-shell-and-routing"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Audio Engine (Oscillator)"
+description = "Intent (v6): I want to hear notes played through my browser"
+verify = "When I call play with a frequency, duration, velocity, and amplitudeDB, then a sine wave plays at the specified frequency via Web Audio OscillatorNode + GainNode"
+covers = ["R10", "R11", "R12", "R13"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-5-audio-engine-oscillator"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Comparison Session State Machine"
+description = "Intent (v6): I want the ComparisonSession state machine implemented with its full training loop and observer pattern"
+verify = "When it is in `idle` state, then no audio is playing and no training loop is running"
+covers = ["R2", "R3", "R6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-6-comparison-session-state-machine"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Comparison Training UI"
+description = "Intent (v6): I want to click \"Comparison,\" hear two notes, answer higher/lower via click or keyboard, see brief feedback, and keep training"
+verify = "When I click the \"Comparison\" button, then I navigate to the Comparison Training view"
+covers = ["R1", "R3", "R4", "R5", "R13", "R16", "R17", "R18"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-7-comparison-training-ui"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Persistence & Profile Hydration"
+description = "Intent (v6): I want my training data and settings to persist across page refreshes and browser restarts"
+verify = "When a comparison is completed during training, then a ComparisonRecord is saved to `comparison_records` in the `peach` database (FR36)"
+covers = ["R8", "R9", "R14", "R15"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-8-persistence-and-profile-hydration"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Interruption Handling"
+description = "Intent (v6): I want training to stop cleanly when I switch tabs or encounter an audio interruption"
+verify = "When I switch to another browser tab, then training stops immediately, audio stops, incomplete comparison is discarded silently (FR7, FR48)"
+covers = ["R5", "R6", "R19"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-9-interruption-handling"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Code Quality Review"
+description = """
+Intent (v6): I want the Epic 1 codebase reviewed for idiomatic Rust, best practices, fallible constructors, concurrency safety, and resource management
+
+No `### Story 1.10` section in v6 epics.md; written from the story file.
+"""
+verify = "AC1 — Idiomatic Rust: All code follows standard Rust idioms: proper use of iterators, pattern matching, Option/Result, traits, and ownership patterns. No anti-patterns such as non-idiomatic Clone implementations or unnecessary type wrapping."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-10-code-quality-review"

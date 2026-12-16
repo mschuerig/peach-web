@@ -1,0 +1,17 @@
+# Stories of epic-help-text-documentation-updates, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Help Text Updates for Rhythm and MIDI"
+description = """
+Intent (v6): I want help text that covers all training disciplines and input methods
+
+No `### Story 23.1` section in v6 epics.md; written from the story file.
+"""
+verify = "Info view lists all 6 disciplines: The \"Training Modes\" help section on the info page includes rhythm disciplines \"Compare Timing\" (Rhythm Offset Detection) and \"Fill the Gap\" (Continuous Rhythm Matching) alongside the existing 4 pitch disciplines."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "23-1-help-text-updates-for-rhythm-and-midi"

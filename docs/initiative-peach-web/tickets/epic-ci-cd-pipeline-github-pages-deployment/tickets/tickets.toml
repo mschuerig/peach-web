@@ -1,0 +1,25 @@
+# Stories of epic-ci-cd-pipeline-github-pages-deployment, in build order. Migrated from v6 epics.md + sprint-status.yaml (2026-12-16).
+
+[[entry]]
+id = 1
+type = "story"
+title = "CI Quality Gate"
+description = "Intent (v6): I want automated quality checks to run on every push to `main`"
+verify = "A GitHub Actions workflow file exists at `.github/workflows/ci.yml` and triggers on push to `main`"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-1-ci-quality-gate"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Build & Deploy to GitHub Pages"
+description = "Intent (v6): I want the app to be automatically built and deployed to GitHub Pages after all checks pass"
+verify = "A `build-deploy` job in `.github/workflows/ci.yml` runs only after the `quality-gate` job passes (`needs: quality-gate`)"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-2-build-and-deploy-to-github-pages"
