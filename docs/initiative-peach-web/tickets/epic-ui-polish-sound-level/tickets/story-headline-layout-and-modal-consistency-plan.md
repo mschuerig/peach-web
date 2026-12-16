@@ -115,7 +115,7 @@ Alternative: keep flexbox but make left and right containers equal width by sett
 - [Source: web/src/components/info_view.rs] — InfoView page component
 - [Source: web/src/components/pitch_comparison_view.rs#L688-692] — Comparison training NavBar usage
 - [Source: web/src/components/pitch_matching_view.rs#L717-721] — Pitch matching NavBar usage
-- [Source: docs/implementation-artifacts/11-1-ui-consistency-and-sound-level.md] — Previous story context
+- [Source: docs/initiative-peach-web/tickets/epic-ui-polish-sound-level/tickets/story-ui-consistency-and-sound-level-plan.md] — Previous story context
 - [Source: docs/project-context.md] — Project conventions and rules
 
 ## Dev Agent Record
@@ -152,7 +152,7 @@ None — clean implementation, no debugging needed.
 - web/src/components/pitch_comparison_view.rs (modified — removed title_left=true)
 - web/src/components/pitch_matching_view.rs (modified — removed title_left=true)
 - web/src/components/settings_view.rs (modified — added circled=true to Help icon)
-- docs/implementation-artifacts/sprint-status.yaml (modified — story status)
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml (modified — story status)
 
 ## Original epic criteria (v6 epics.md, Story 11.2)
 

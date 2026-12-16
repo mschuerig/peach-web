@@ -369,22 +369,22 @@ d86e6e1 Add story 1.5 Audio Engine Oscillator and mark as ready-for-dev
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 1.6: Comparison Session State Machine]
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 1.6: Comparison Session State Machine]
 - [Source: docs/ios-reference/domain-blueprint.md#§7 Session State Machines]
 - [Source: docs/ios-reference/domain-blueprint.md#§7.1 ComparisonSession]
 - [Source: docs/ios-reference/domain-blueprint.md#§4 Training Entities]
 - [Source: docs/ios-reference/domain-blueprint.md#§9 Port Interfaces]
 - [Source: docs/ios-reference/domain-blueprint.md#§9.8 Observer Protocols]
 - [Source: docs/ios-reference/domain-blueprint.md#§11 Composition Rules]
-- [Source: docs/planning-artifacts/architecture.md#Async Model]
-- [Source: docs/planning-artifacts/architecture.md#Frontend Architecture]
-- [Source: docs/planning-artifacts/architecture.md#Implementation Patterns & Consistency Rules]
-- [Source: docs/planning-artifacts/architecture.md#Project Structure & Boundaries]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Comparison Loop Mechanics]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Interruption Handling]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Async Model]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Frontend Architecture]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Implementation Patterns & Consistency Rules]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Project Structure & Boundaries]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Comparison Loop Mechanics]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Interruption Handling]
 - [Source: docs/project-context.md#Critical Implementation Rules]
 - [Source: docs/project-context.md#Rust Language Rules]
-- [Source: docs/implementation-artifacts/1-5-audio-engine-oscillator.md#Dev Notes]
+- [Source: docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-audio-engine-oscillator-plan.md#Dev Notes]
 
 ## Dev Agent Record
 
@@ -417,8 +417,8 @@ Claude Opus 4.6
 - domain/src/lib.rs (MODIFIED — added pub mod session, re-exported new traits and session types)
 - domain/src/session/mod.rs (NEW — session module declarations and re-exports)
 - domain/src/session/comparison_session.rs (NEW — ComparisonSession, ComparisonSessionState, ComparisonPlaybackData, tests)
-- docs/implementation-artifacts/sprint-status.yaml (MODIFIED — status updated)
-- docs/implementation-artifacts/1-6-comparison-session-state-machine.md (MODIFIED — story file updated)
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml (MODIFIED — status updated)
+- docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-comparison-session-state-machine-plan.md (MODIFIED — story file updated)
 
 ## Original epic criteria (v6 epics.md, Story 1.6)
 

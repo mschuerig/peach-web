@@ -219,13 +219,13 @@ The web crate is untouched since story 1.1 scaffold. This is the FIRST story tha
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 1.4: App Shell & Routing]
-- [Source: docs/planning-artifacts/architecture.md#Frontend Architecture]
-- [Source: docs/planning-artifacts/architecture.md#Project Structure & Boundaries]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Start Page]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Hub-and-Spoke Model]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Responsive Design]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Accessibility]
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 1.4: App Shell & Routing]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Frontend Architecture]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Project Structure & Boundaries]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Start Page]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Hub-and-Spoke Model]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Responsive Design]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Accessibility]
 - [Source: docs/project-context.md#Leptos Framework Rules]
 - [Source: docs/project-context.md#Routing]
 - [Leptos Router 0.8 API: https://docs.rs/leptos_router/latest/leptos_router/]
@@ -280,9 +280,9 @@ Claude Opus 4.6
 
 **Docs Updated:**
 - `docs/project-context.md` — routing section updated to `?intervals=<codes>` format
-- `docs/planning-artifacts/ux-design-specification.md` — route table updated
-- `docs/planning-artifacts/epics.md` — story ACs updated
-- `docs/planning-artifacts/implementation-readiness-report-2026-03-03.md` — alignment note updated
+- `docs/initiative-peach-web/ux-design-specification/ux-design-specification.md` — route table updated
+- `docs/initiative-peach-web/archive-v6/epics.md` — story ACs updated
+- `docs/initiative-peach-web/implementation-readiness-report-2026-03-03/implementation-readiness-report-2026-03-03.md` — alignment note updated
 
 ### File List
 
@@ -295,12 +295,12 @@ Claude Opus 4.6
 - web/src/components/profile_view.rs (modified — placeholder ProfileView, padding + focus fix)
 - web/src/components/settings_view.rs (modified — placeholder SettingsView, padding + focus fix)
 - web/src/components/info_view.rs (modified — placeholder InfoView, padding + focus fix)
-- docs/implementation-artifacts/sprint-status.yaml (modified — status updated)
-- docs/implementation-artifacts/1-4-app-shell-and-routing.md (modified — review record)
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml (modified — status updated)
+- docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-app-shell-and-routing-plan.md (modified — review record)
 - docs/project-context.md (modified — interval query parameter format)
-- docs/planning-artifacts/ux-design-specification.md (modified — route table)
-- docs/planning-artifacts/epics.md (modified — interval route ACs)
-- docs/planning-artifacts/implementation-readiness-report-2026-03-03.md (modified — alignment note)
+- docs/initiative-peach-web/ux-design-specification/ux-design-specification.md (modified — route table)
+- docs/initiative-peach-web/archive-v6/epics.md (modified — interval route ACs)
+- docs/initiative-peach-web/implementation-readiness-report-2026-03-03/implementation-readiness-report-2026-03-03.md (modified — alignment note)
 
 ## Original epic criteria (v6 epics.md, Story 1.4)
 

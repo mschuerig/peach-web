@@ -256,12 +256,12 @@ Reuses the same `--pv-*` CSS custom properties from `input.css` (established in 
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 3.3] — Full acceptance criteria with BDD scenarios
-- [Source: docs/planning-artifacts/architecture.md#Component Architecture] — Lists `profile_preview.rs` as custom component (Medium complexity)
-- [Source: docs/planning-artifacts/architecture.md#Frontend Architecture] — StartPage composes Profile Preview + training buttons + nav links
-- [Source: docs/planning-artifacts/ux-design-specification.md#Profile Preview] — Compact, clickable, same band shape, no axis labels, empty state
-- [Source: docs/planning-artifacts/ux-design-specification.md#Start Page] — Profile preview element specification
-- [Source: docs/planning-artifacts/ux-design-specification.md#Empty States] — "Subtle placeholder shape" for profile preview with no data
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 3.3] — Full acceptance criteria with BDD scenarios
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Component Architecture] — Lists `profile_preview.rs` as custom component (Medium complexity)
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Frontend Architecture] — StartPage composes Profile Preview + training buttons + nav links
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Profile Preview] — Compact, clickable, same band shape, no axis labels, empty state
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Start Page] — Profile preview element specification
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Empty States] — "Subtle placeholder shape" for profile preview with no data
 - [Source: docs/project-context.md] — Coding conventions, anti-patterns, type naming rules
 - [Source: web/src/components/profile_visualization.rs] — SVG rendering helpers to reuse (note_x_center, build_band_segments, etc.)
 - [Source: web/src/components/start_page.rs] — Current start page to integrate preview into
@@ -322,8 +322,8 @@ Followed the story's task sequence exactly. Key decisions:
 - `web/src/components/profile_visualization.rs` (modified) — pub(crate) visibility for shared items
 - `web/src/components/mod.rs` (modified) — added profile_preview module and pub use
 - `web/src/components/start_page.rs` (modified) — replaced loading placeholder with ProfilePreview
-- `docs/implementation-artifacts/sprint-status.yaml` (modified) — status tracking
-- `docs/implementation-artifacts/3-3-profile-preview-on-start-page.md` (modified) — story tracking
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` (modified) — status tracking
+- `docs/initiative-peach-web/tickets/epic-perceptual-profile-visualization/tickets/story-profile-preview-on-start-page-plan.md` (modified) — story tracking
 
 ## Change Log
 

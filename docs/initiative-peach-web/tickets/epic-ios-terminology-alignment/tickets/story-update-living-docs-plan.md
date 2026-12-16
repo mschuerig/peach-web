@@ -23,19 +23,19 @@ Stories 14.1–14.3 rename domain types and update CSV format. Living docs must 
 
 ## Acceptance Criteria
 
-1. **AC1 — Architecture doc updated:** `docs/planning-artifacts/architecture.md` reflects new type names (`TrainingDiscipline`, `PitchDiscriminationTrial`, etc.) wherever current types are referenced.
+1. **AC1 — Architecture doc updated:** `docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md` reflects new type names (`TrainingDiscipline`, `PitchDiscriminationTrial`, etc.) wherever current types are referenced.
 
-2. **AC2 — PRD updated:** `docs/planning-artifacts/prd.md` uses new terminology in functional requirements that reference training modes/disciplines.
+2. **AC2 — PRD updated:** `docs/initiative-peach-web/prd-peach-web/prd-peach-web.md` uses new terminology in functional requirements that reference training modes/disciplines.
 
-3. **AC3 — UX design spec updated:** `docs/planning-artifacts/ux-design-specification.md` uses new terminology for screen names and UI labels.
+3. **AC3 — UX design spec updated:** `docs/initiative-peach-web/ux-design-specification/ux-design-specification.md` uses new terminology for screen names and UI labels.
 
 4. **AC4 — arc42 doc updated:** `docs/arc42-architecture.md` uses new type names in building block and runtime views.
 
 5. **AC5 — Project context updated:** `docs/project-context.md` type references updated.
 
-6. **AC6 — Epics doc updated:** `docs/planning-artifacts/epics.md` — add Epic 14 with stories 14.1–14.3.
+6. **AC6 — Epics doc updated:** `docs/initiative-peach-web/archive-v6/epics.md` — add Epic 14 with stories 14.1–14.3.
 
-7. **AC7 — Sprint status updated:** `docs/implementation-artifacts/sprint-status.yaml` — add Epic 14 entries (stories 14.1–14.3).
+7. **AC7 — Sprint status updated:** `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — add Epic 14 entries (stories 14.1–14.3).
 
 8. **AC8 — NOT updated (historical records):**
    - `docs/ios-reference/domain-blueprint.md` — frozen reference
@@ -45,13 +45,13 @@ Stories 14.1–14.3 rename domain types and update CSV format. Living docs must 
 
 ## Tasks / Subtasks
 
-- [x] Task 1: Update `docs/planning-artifacts/architecture.md`
-- [x] Task 2: Update `docs/planning-artifacts/prd.md`
-- [x] Task 3: Update `docs/planning-artifacts/ux-design-specification.md`
+- [x] Task 1: Update `docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md`
+- [x] Task 2: Update `docs/initiative-peach-web/prd-peach-web/prd-peach-web.md`
+- [x] Task 3: Update `docs/initiative-peach-web/ux-design-specification/ux-design-specification.md`
 - [x] Task 4: Update `docs/arc42-architecture.md`
 - [x] Task 5: Update `docs/project-context.md`
-- [x] Task 6: Add Epic 14 to `docs/planning-artifacts/epics.md`
-- [x] Task 7: Add Epic 14 to `docs/implementation-artifacts/sprint-status.yaml`
+- [x] Task 6: Add Epic 14 to `docs/initiative-peach-web/archive-v6/epics.md`
+- [x] Task 7: Add Epic 14 to `docs/initiative-peach-web/archive-v6/sprint-status.yaml`
 
 ## Dev Notes
 
@@ -89,13 +89,13 @@ No issues encountered.
 
 ## File List
 
-- `docs/planning-artifacts/architecture.md` (modified)
-- `docs/planning-artifacts/prd.md` (modified)
-- `docs/planning-artifacts/ux-design-specification.md` (modified)
+- `docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md` (modified)
+- `docs/initiative-peach-web/prd-peach-web/prd-peach-web.md` (modified)
+- `docs/initiative-peach-web/ux-design-specification/ux-design-specification.md` (modified)
 - `docs/arc42-architecture.md` (modified)
-- `docs/planning-artifacts/epics.md` (modified)
-- `docs/implementation-artifacts/sprint-status.yaml` (modified)
-- `docs/implementation-artifacts/14-3-update-living-docs.md` (modified)
+- `docs/initiative-peach-web/archive-v6/epics.md` (modified)
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` (modified)
+- `docs/initiative-peach-web/tickets/epic-ios-terminology-alignment/tickets/story-update-living-docs-plan.md` (modified)
 
 ## Change Log
 

@@ -226,9 +226,9 @@ Recent commits (all in Epic 12 scope):
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 12.2: Profile Screen Layout & Chart Cards] — Full BDD acceptance criteria
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 12.2: Profile Screen Layout & Chart Cards] — Full BDD acceptance criteria
 - [Source: docs/ios-reference/profile-screen-specification.md] — Authoritative reference for layout, headline, accessibility
-- [Source: docs/planning-artifacts/epics.md#Epic 12: Profile Progress Charts] — PFR1-PFR2, PNFR1-PNFR5
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Epic 12: Profile Progress Charts] — PFR1-PFR2, PNFR1-PNFR5
 - [Source: web/src/components/progress_card.rs] — Existing card implementation to modify
 - [Source: web/src/components/profile_view.rs] — Existing profile view to modify
 - [Source: domain/src/progress_timeline.rs] — Public API (display_buckets, current_ewma, trend, latest_bucket_stddev, state)
@@ -271,7 +271,7 @@ None — clean implementation with no debugging needed.
 - input.css (modified — high contrast media queries for frosted glass cards)
 - web/locales/en/main.ftl (modified — 4 new i18n keys)
 - web/locales/de/main.ftl (modified — 4 new i18n keys)
-- docs/implementation-artifacts/sprint-status.yaml (modified — status update)
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml (modified — status update)
 
 ## Original epic criteria (v6 epics.md, Story 12.2)
 

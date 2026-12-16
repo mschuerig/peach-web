@@ -410,8 +410,8 @@ Files most recently modified: `progress_chart.rs`, `progress_card.rs`, `profile_
 - [Source: docs/ios-reference/profile-screen-specification.md#Increased Contrast Mode] — Opacity overrides
 - [Source: docs/ios-reference/profile-screen-specification.md#X-Axis Labels] — Label formatting rules, trailing dot stripping
 - [Source: docs/ios-reference/profile-screen-specification.md#Year Labels] — Year label positioning and padding
-- [Source: docs/planning-artifacts/epics.md#Story 12.3: Chart Rendering] — Full BDD acceptance criteria
-- [Source: docs/planning-artifacts/epics.md#Epic 12: Profile Progress Charts] — PFR8-PFR14, PFR16, PNFR3, PNFR5
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 12.3: Chart Rendering] — Full BDD acceptance criteria
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Epic 12: Profile Progress Charts] — PFR8-PFR14, PFR16, PNFR3, PNFR5
 - [Source: web/src/components/progress_chart.rs] — Existing SVG component to overhaul
 - [Source: web/src/components/progress_card.rs] — Card container with chart placeholder to replace
 - [Source: domain/src/progress_timeline.rs] — Public API (display_buckets, TimeBucket, BucketSize)
@@ -454,7 +454,7 @@ None — clean implementation with zero compilation issues.
 - `input.css` — Added `@media (prefers-contrast: more)` rules for chart SVG elements
 - `web/locales/en/main.ftl` — Added `chart-today = Today`
 - `web/locales/de/main.ftl` — Added `chart-today = Heute`
-- `docs/implementation-artifacts/sprint-status.yaml` — Updated 12-3-chart-rendering status
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — Updated 12-3-chart-rendering status
 
 ### Change Log
 

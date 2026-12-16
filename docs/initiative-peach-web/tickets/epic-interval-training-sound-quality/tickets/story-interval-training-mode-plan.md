@@ -222,12 +222,12 @@ This is reactive — it reads the current URL query params. Call once at compone
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 5.1 — Acceptance criteria and BDD]
-- [Source: docs/planning-artifacts/architecture.md#Frontend Architecture — routing, signals, component architecture]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Start Page — button hierarchy, interval buttons]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Comparison Training View — interval label display]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Pitch Matching Training View — interval label display]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Route Paths — query param convention]
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 5.1 — Acceptance criteria and BDD]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Frontend Architecture — routing, signals, component architecture]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Start Page — button hierarchy, interval buttons]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Comparison Training View — interval label display]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Pitch Matching Training View — interval label display]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Route Paths — query param convention]
 - [Source: docs/project-context.md#Routing — interval mode via query parameter convention]
 - [Source: domain/src/session/comparison_session.rs:128 — start() accepts HashSet<DirectedInterval>]
 - [Source: domain/src/session/pitch_matching_session.rs:122 — start() accepts HashSet<DirectedInterval>]
@@ -295,8 +295,8 @@ Claude Opus 4.6
 - `web/src/components/comparison_view.rs` (modified) — query param parsing, interval-based session start, interval label display
 - `web/src/components/pitch_matching_view.rs` (modified) — same changes as comparison_view
 - `web/src/components/settings_view.rs` (modified) — replaced local `interval_label()` with import from `interval_codes`
-- `docs/implementation-artifacts/sprint-status.yaml` (modified) — status updated to in-progress then review
-- `docs/implementation-artifacts/5-1-interval-training-mode.md` (modified) — task checkboxes, dev agent record, file list, change log
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` (modified) — status updated to in-progress then review
+- `docs/initiative-peach-web/tickets/epic-interval-training-sound-quality/tickets/story-interval-training-mode-plan.md` (modified) — task checkboxes, dev agent record, file list, change log
 
 ## Change Log
 

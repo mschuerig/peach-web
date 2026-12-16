@@ -411,10 +411,10 @@ Recent commits show:
 - [Source: docs/ios-reference/domain-blueprint.md#5-perceptual-profile-user-model] — PerceptualNote, Welford's algorithm, weak spots, summary stats, pitch matching accumulators, reset
 - [Source: docs/ios-reference/domain-blueprint.md#6-adaptive-algorithm-kazez-note-strategy] — nextComparison, kazez_narrow/widen, TrainingSettings
 - [Source: docs/ios-reference/domain-blueprint.md#8-trend-analysis] — TrendAnalyzer, ThresholdTimeline
-- [Source: docs/planning-artifacts/architecture.md] — Two-crate structure, file locations (profile.rs, strategy.rs, trend.rs, timeline.rs, training/)
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md] — Two-crate structure, file locations (profile.rs, strategy.rs, trend.rs, timeline.rs, training/)
 - [Source: docs/project-context.md] — Coding rules, error handling, serialization, testing standards
-- [Source: docs/planning-artifacts/epics.md#story-1-3] — BDD acceptance criteria
-- [Source: docs/implementation-artifacts/1-2-domain-value-types-and-tuning-system.md] — Previous story learnings, patterns, code review fixes
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#story-1-3] — BDD acceptance criteria
+- [Source: docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-domain-value-types-and-tuning-system-plan.md] — Previous story learnings, patterns, code review fixes
 
 ## Dev Agent Record
 
@@ -452,8 +452,8 @@ Claude Opus 4.6
 
 **Modified files:**
 - domain/src/lib.rs
-- docs/implementation-artifacts/sprint-status.yaml
-- docs/implementation-artifacts/1-3-perceptual-profile-and-adaptive-algorithm.md
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml
+- docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-perceptual-profile-and-adaptive-algorithm-plan.md
 
 ## Senior Developer Review (AI)
 

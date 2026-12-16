@@ -253,10 +253,10 @@ Existing `domain/src/lib.rs` contains only an empty `#[cfg(test)] mod tests {}` 
 
 - [Source: docs/ios-reference/domain-blueprint.md#2-domain-value-types] — Authoritative type definitions
 - [Source: docs/ios-reference/domain-blueprint.md#3-tuning-system-the-bridge] — TuningSystem, frequency formula, cent offset table
-- [Source: docs/planning-artifacts/architecture.md] — Two-crate structure, naming conventions, file layout
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md] — Two-crate structure, naming conventions, file layout
 - [Source: docs/project-context.md] — Coding rules, error handling, serialization, testing standards
-- [Source: docs/planning-artifacts/ux-design-specification.md] — Settings constraints (note duration, reference pitch, vary loudness)
-- [Source: docs/implementation-artifacts/1-1-project-scaffold.md] — Previous story learnings and patterns
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md] — Settings constraints (note duration, reference pitch, vary loudness)
+- [Source: docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-project-scaffold-plan.md] — Previous story learnings and patterns
 
 ## Dev Agent Record
 

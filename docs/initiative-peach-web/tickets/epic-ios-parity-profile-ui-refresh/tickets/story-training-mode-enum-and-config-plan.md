@@ -105,8 +105,8 @@ All 4 tasks completed in a single pass. 305 domain tests pass (14 new), zero cli
 
 - `domain/src/training_mode.rs` — NEW: TrainingMode enum, TrainingModeConfig, TrainingModeState, metric extraction methods, tests
 - `domain/src/lib.rs` — MODIFIED: added `pub mod training_mode` and re-exports
-- `docs/implementation-artifacts/sprint-status.yaml` — MODIFIED: story status updated
-- `docs/implementation-artifacts/7-1-training-mode-enum-and-config.md` — MODIFIED: task checkboxes, status, dev agent record
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — MODIFIED: story status updated
+- `docs/initiative-peach-web/tickets/epic-ios-parity-profile-ui-refresh/tickets/story-training-mode-enum-and-config-plan.md` — MODIFIED: task checkboxes, status, dev agent record
 
 ## Change Log
 

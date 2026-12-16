@@ -275,11 +275,11 @@ The iOS CSV format does **not** include settings — only training records. This
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Epic 6, Story 6.3]
-- [Source: docs/planning-artifacts/prd.md#FR39, FR40]
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Epic 6, Story 6.3]
+- [Source: docs/initiative-peach-web/prd-peach-web/prd-peach-web.md#FR39, FR40]
 - [Source: docs/ios-reference/peach-web-prd.md#Data Portability, G4, D5]
-- [Source: docs/planning-artifacts/architecture.md#Data Architecture]
-- [Source: docs/planning-artifacts/architecture.md#Storage Boundaries]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Data Architecture]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Storage Boundaries]
 - [Source: docs/project-context.md#Storage Edge Cases]
 - [Source: domain/src/records.rs — ComparisonRecord, PitchMatchingRecord structs]
 - [Source: domain/src/ports.rs — TrainingDataStore trait, StorageError]

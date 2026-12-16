@@ -172,5 +172,5 @@ Claude Opus 4.6
 - `web/src/components/pitch_comparison_view.rs` (modified) — added modifier-key guard to keydown handler, removed Escape handler, added help pause/resume with `'session` loop
 - `web/src/components/pitch_matching_view.rs` (modified) — removed Escape keydown handler, simplified `on_help_close`, added help pause/resume with `'session` loop
 - `web/src/components/info_view.rs` (modified) — added Escape keydown listener with navigate-back
-- `docs/implementation-artifacts/sprint-status.yaml` (modified) — updated story status
-- `docs/implementation-artifacts/8-9-keyboard-interaction-fixes.md` (modified) — updated task checkboxes, dev agent record
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` (modified) — updated story status
+- `docs/initiative-peach-web/tickets/epic-fixes-improvements/tickets/story-keyboard-interaction-fixes-plan.md` (modified) — updated task checkboxes, dev agent record

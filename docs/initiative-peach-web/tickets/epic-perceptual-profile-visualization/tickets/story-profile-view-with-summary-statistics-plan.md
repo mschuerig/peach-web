@@ -228,11 +228,11 @@ class="text-gray-500 dark:text-gray-400"
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 3.1] — Full acceptance criteria with BDD scenarios
-- [Source: docs/planning-artifacts/architecture.md#Component Architecture] — ProfileView component, routing at `/profile`
-- [Source: docs/planning-artifacts/architecture.md#Crate Boundary] — Domain crate pure Rust, web crate has Leptos UI
-- [Source: docs/planning-artifacts/ux-design-specification.md#Profile View] — Summary statistics, empty states, back navigation
-- [Source: docs/planning-artifacts/ux-design-specification.md#Empty States] — Dashes for no data, "Start training to build your profile"
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 3.1] — Full acceptance criteria with BDD scenarios
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Component Architecture] — ProfileView component, routing at `/profile`
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Crate Boundary] — Domain crate pure Rust, web crate has Leptos UI
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Profile View] — Summary statistics, empty states, back navigation
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Empty States] — Dashes for no data, "Start training to build your profile"
 - [Source: docs/project-context.md] — Coding conventions, anti-patterns, type naming rules
 - [Source: domain/src/profile.rs] — PerceptualProfile public API: overall_mean(), overall_std_dev(), matching_mean(), matching_std_dev(), note_stats()
 - [Source: domain/src/trend.rs] — TrendAnalyzer::trend() returns Option<Trend>, requires 20+ data points
@@ -299,8 +299,8 @@ Claude Opus 4.6
 
 - `domain/src/profile.rs` — Added `matching_count()` getter method + unit test
 - `web/src/components/profile_view.rs` — Replaced stub with full statistics display
-- `docs/implementation-artifacts/sprint-status.yaml` — Updated status to review
-- `docs/implementation-artifacts/3-1-profile-view-with-summary-statistics.md` — Updated tasks, status, dev agent record
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — Updated status to review
+- `docs/initiative-peach-web/tickets/epic-perceptual-profile-visualization/tickets/story-profile-view-with-summary-statistics-plan.md` — Updated tasks, status, dev agent record
 
 ## Original epic criteria (v6 epics.md, Story 3.1)
 

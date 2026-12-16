@@ -212,11 +212,11 @@ class="min-h-[44px] rounded-lg bg-gray-200 px-4 py-2 font-semibold text-gray-700
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 2.3] — Full acceptance criteria with BDD scenarios
-- [Source: docs/planning-artifacts/architecture.md#Storage Boundaries] — IndexedDB `peach` database with `comparison_records` object store
-- [Source: docs/planning-artifacts/architecture.md#Error Handling] — Storage write/delete failures must inform user (NFR8)
-- [Source: docs/planning-artifacts/ux-design-specification.md#Settings View] — "Reset all training data" button with confirmation dialog
-- [Source: docs/planning-artifacts/ux-design-specification.md#Form Behavior] — Destructive action requires explicit confirmation
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 2.3] — Full acceptance criteria with BDD scenarios
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Storage Boundaries] — IndexedDB `peach` database with `comparison_records` object store
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Error Handling] — Storage write/delete failures must inform user (NFR8)
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Settings View] — "Reset all training data" button with confirmation dialog
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Form Behavior] — Destructive action requires explicit confirmation
 - [Source: docs/project-context.md#Error Handling] — `let _ = fallible_call()` is forbidden; every Result must be handled
 - [Source: domain/src/ports.rs#Resettable] — `Resettable` trait (line 36), `TrainingDataStore::delete_all` (line 73), `StorageError::DeleteFailed` (line 57)
 - [Source: domain/src/profile.rs#reset] — `PerceptualProfile::reset()` (line 221), `reset_matching()` (line 226)

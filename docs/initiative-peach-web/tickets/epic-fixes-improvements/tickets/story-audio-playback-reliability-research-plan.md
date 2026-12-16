@@ -347,9 +347,9 @@ Diagnostic logging added with `[DIAG]` prefix to:
 - `web/src/app.rs` (modified — diagnostic logging)
 - `web/src/components/pitch_comparison_view.rs` (modified — diagnostic logging)
 - `web/src/components/pitch_matching_view.rs` (modified — diagnostic logging)
-- `docs/planning-artifacts/epics.md` (modified — added epic 8 and story 8.1)
-- `docs/implementation-artifacts/8-1-audio-playback-reliability-research.md` (modified — task checkboxes, analysis, strategy)
-- `docs/implementation-artifacts/sprint-status.yaml` (modified — status update)
+- `docs/initiative-peach-web/archive-v6/epics.md` (modified — added epic 8 and story 8.1)
+- `docs/initiative-peach-web/tickets/epic-fixes-improvements/tickets/story-audio-playback-reliability-research-plan.md` (modified — task checkboxes, analysis, strategy)
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` (modified — status update)
 
 ## Original epic criteria (v6 epics.md, Story 8.1)
 

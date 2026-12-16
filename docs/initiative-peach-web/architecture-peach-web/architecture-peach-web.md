@@ -7,7 +7,7 @@ lastStep: 8
 status: 'complete'
 completedAt: '2026-03-02'
 inputDocuments:
-  - docs/planning-artifacts/prd.md
+  - docs/initiative-peach-web/prd-peach-web/prd-peach-web.md
   - docs/ios-reference/domain-blueprint.md
   - docs/ios-reference/peach-web-prd.md
   - docs/ios-reference/peach-web-ux-spec.md
@@ -467,9 +467,9 @@ peach-web/
 ├── input.css                           # Tailwind directives (@tailwind base, etc.)
 ├── .gitignore
 ├── docs/                               # Project documentation (existing)
-│   ├── planning-artifacts/
-│   │   ├── prd.md
-│   │   └── architecture.md
+│   ├── initiative-peach-web/          # BMad v7 initiative (planning + tickets)
+│   │   ├── prd-peach-web/prd-peach-web.md
+│   │   └── architecture-peach-web/architecture-peach-web.md
 │   └── ios-reference/
 │       ├── domain-blueprint.md
 │       ├── peach-web-prd.md

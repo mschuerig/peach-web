@@ -126,7 +126,7 @@ After both 8.7 and 8.8, `settings_view.rs` should contain only:
 - [Source: web/src/adapters/data_portability_service.rs] 19-line file to delete (enums only)
 - [Source: web/src/interval_codes.rs:44-65] interval_label() match to simplify
 - [Source: web/src/components/settings_view.rs:572-641] FileReader orchestration to extract
-- [Predecessor: docs/implementation-artifacts/8-7-extract-settings-view-logic.md] Story 8.7 review findings
+- [Predecessor: docs/initiative-peach-web/tickets/epic-fixes-improvements/tickets/story-extract-settings-view-logic-plan.md] Story 8.7 review findings
 
 ## Dev Agent Record
 
@@ -165,7 +165,7 @@ All 6 tasks completed in a single pass:
 - `web/src/adapters/mod.rs` — replaced `data_portability` + `data_portability_service` with `csv_export_import`
 - `web/src/interval_codes.rs` — simplified `interval_label()` to use `Interval::display_name()`
 - `web/src/components/settings_view.rs` — simplified file reading to use `read_file_as_text()`, updated imports, removed unused `Closure`/`JsCast`
-- `docs/implementation-artifacts/sprint-status.yaml` — updated story status
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — updated story status
 
 ## Change Log
 

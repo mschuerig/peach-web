@@ -74,7 +74,7 @@ so that no data is lost and I can resume training with one click.
 
 Story 1.7 established the comparison training loop with `Rc<Cell<bool>>` cancellation and `on_cleanup` for component unmount. Story 1.8 added persistence observers. This story adds **external interruption detection** — the final piece of the Epic 1 training lifecycle.
 
-The UX specification mandates a single rule for ALL interruptions: **stop audio, discard incomplete exercise, return to start page. No error dialogs, no "resume" prompts.** [Source: docs/planning-artifacts/ux-design-specification.md#Interruption Handling]
+The UX specification mandates a single rule for ALL interruptions: **stop audio, discard incomplete exercise, return to start page. No error dialogs, no "resume" prompts.** [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Interruption Handling]
 
 ```
 Interruption Flow:
@@ -181,17 +181,17 @@ pub fn clear_state_change_handler(&self) {
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 1.9: Interruption Handling] — BDD acceptance criteria and user story
-- [Source: docs/planning-artifacts/ux-design-specification.md#Interruption Handling] — UX interruption behavior table
-- [Source: docs/planning-artifacts/ux-design-specification.md#Interruption and Recovery] — Mermaid flow diagram
-- [Source: docs/planning-artifacts/ux-design-specification.md#Web Audio Context Activation] — AudioContext suspension behavior
-- [Source: docs/planning-artifacts/ux-design-specification.md#Error States] — AudioContext suspension error handling
-- [Source: docs/planning-artifacts/architecture.md#AudioContext Lifecycle] — Architecture decision on AudioContext handling
-- [Source: docs/planning-artifacts/architecture.md#Async Model] — Session cancellation via Rc<Cell<bool>>
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 1.9: Interruption Handling] — BDD acceptance criteria and user story
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Interruption Handling] — UX interruption behavior table
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Interruption and Recovery] — Mermaid flow diagram
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Web Audio Context Activation] — AudioContext suspension behavior
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Error States] — AudioContext suspension error handling
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#AudioContext Lifecycle] — Architecture decision on AudioContext handling
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Async Model] — Session cancellation via Rc<Cell<bool>>
 - [Source: docs/ios-reference/domain-blueprint.md#Session Stop] — stop() cancels async tasks, stops audio, resets state
 - [Source: docs/project-context.md#AudioContext Lifecycle] — Tab visibility → stop session, return to start page
-- [Source: docs/implementation-artifacts/1-7-comparison-training-ui.md] — Established on_cleanup, keydown listener, and on_nav_away patterns
-- [Source: docs/implementation-artifacts/1-8-persistence-and-profile-hydration.md] — Observer-driven persistence, profile hydration
+- [Source: docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-comparison-training-ui-plan.md] — Established on_cleanup, keydown listener, and on_nav_away patterns
+- [Source: docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-persistence-and-profile-hydration-plan.md] — Observer-driven persistence, profile hydration
 
 ### Previous Story Intelligence (from Story 1.8)
 
@@ -248,8 +248,8 @@ None — clean implementation with no issues.
 | `web/Cargo.toml` | Added `"AudioContextState"` web-sys feature |
 | `web/src/adapters/audio_context.rs` | Added `set_state_change_handler()` and `clear_state_change_handler()` methods |
 | `web/src/components/comparison_view.rs` | Added `interrupt_and_navigate` shared closure with cancelled guard, `visibilitychange` listener, AudioContext `onstatechange` handler, refactored Escape to use shared closure, updated `on_cleanup` to remove all listeners |
-| `docs/implementation-artifacts/sprint-status.yaml` | Updated `1-9-interruption-handling` status |
-| `docs/implementation-artifacts/1-9-interruption-handling.md` | Updated task checkboxes, Dev Agent Record, File List, Change Log, Status |
+| `docs/initiative-peach-web/archive-v6/sprint-status.yaml` | Updated `1-9-interruption-handling` status |
+| `docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-interruption-handling-plan.md` | Updated task checkboxes, Dev Agent Record, File List, Change Log, Status |
 
 ## Original epic criteria (v6 epics.md, Story 1.9)
 

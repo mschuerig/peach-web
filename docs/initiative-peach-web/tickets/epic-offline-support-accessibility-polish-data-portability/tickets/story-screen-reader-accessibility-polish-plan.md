@@ -169,12 +169,12 @@ Recent commits show a pattern of clean, focused implementations:
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Epic 6, Story 6.2]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Accessibility]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Screen Reader Announcements]
-- [Source: docs/planning-artifacts/architecture.md#Frontend Architecture — Component Architecture]
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Epic 6, Story 6.2]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Accessibility]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Screen Reader Announcements]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Frontend Architecture — Component Architecture]
 - [Source: docs/project-context.md#Leptos Framework Rules]
-- [Source: docs/planning-artifacts/prd.md#Input & Accessibility — FR46]
+- [Source: docs/initiative-peach-web/prd-peach-web/prd-peach-web.md#Input & Accessibility — FR46]
 
 ## Dev Agent Record
 
@@ -206,7 +206,7 @@ Claude Opus 4.6
 - web/src/components/pitch_matching_view.rs (modified — training started/stopped announcements, aria-atomic)
 - web/src/components/info_view.rs (modified — added focus ring classes to 3 links, fixed http→https)
 - web/src/components/settings_view.rs (modified — added focus ring classes to dialog buttons)
-- docs/implementation-artifacts/sprint-status.yaml (modified — story status update)
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml (modified — story status update)
 
 ## Original epic criteria (v6 epics.md, Story 6.2)
 

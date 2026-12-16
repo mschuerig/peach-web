@@ -188,10 +188,10 @@ The popover dimensions in SVG viewBox units: estimate ~60 units wide, ~50 units 
 - [Source: docs/ios-reference/profile-screen-specification.md#Annotation Popover]
 - [Source: docs/ios-reference/profile-screen-specification.md#Tap Interaction]
 - [Source: docs/ios-reference/profile-screen-specification.md#Increased Contrast Mode]
-- [Source: docs/planning-artifacts/epics.md#Story 13.1]
-- [Source: docs/implementation-artifacts/12-3-chart-rendering.md] — SVG rendering patterns, coordinate system
-- [Source: docs/implementation-artifacts/12-4-chart-scrolling.md] — Scroll container, NodeRef pattern
-- [Source: docs/implementation-artifacts/12-2-profile-screen-layout-and-chart-cards.md] — Frosted glass, locale formatting
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 13.1]
+- [Source: docs/initiative-peach-web/tickets/epic-profile-progress-charts/tickets/story-chart-rendering-plan.md] — SVG rendering patterns, coordinate system
+- [Source: docs/initiative-peach-web/tickets/epic-profile-progress-charts/tickets/story-chart-scrolling-plan.md] — Scroll container, NodeRef pattern
+- [Source: docs/initiative-peach-web/tickets/epic-profile-progress-charts/tickets/story-profile-screen-layout-and-chart-cards-plan.md] — Frosted glass, locale formatting
 - [Source: web/src/components/progress_chart.rs] — Current chart implementation (665 lines)
 - [Source: web/src/components/progress_card.rs] — format_decimal_1(), frosted glass classes
 
@@ -226,8 +226,8 @@ Claude Opus 4.6
 - input.css (modified)
 - web/locales/en/main.ftl (modified)
 - web/locales/de/main.ftl (modified)
-- docs/implementation-artifacts/13-1-chart-tap-annotation.md (modified)
-- docs/implementation-artifacts/sprint-status.yaml (modified)
+- docs/initiative-peach-web/tickets/epic-chart-exploration-help/tickets/story-chart-tap-annotation-plan.md (modified)
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml (modified)
 
 ### Change Log
 

@@ -101,8 +101,8 @@ so that broken code is never deployed and I get fast feedback on regressions.
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Epic 10] Story 10.1 acceptance criteria and 10.2 dependency description
-- [Source: docs/planning-artifacts/architecture.md#Infrastructure & Deployment] CI/CD deferred decision, now being implemented
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Epic 10] Story 10.1 acceptance criteria and 10.2 dependency description
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Infrastructure & Deployment] CI/CD deferred decision, now being implemented
 - [Source: docs/project-context.md#Code Quality & Style Rules] `cargo clippy` and `cargo test -p domain` as standard quality checks
 - [Source: Cargo.toml] Workspace members: `domain`, `web`, `synth-worklet`
 - [Source: Trunk.toml] Pre-build hook for synth-worklet WASM — not relevant for quality gate (Trunk not invoked)
@@ -146,8 +146,8 @@ Reviewed by Claude Opus 4.6 on 2026-03-07. Findings and fixes:
 
 - `.github/workflows/ci.yml` (new) — CI quality gate workflow
 - `docs/project-context.md` (modified) — updated deployment and workspace descriptions
-- `docs/implementation-artifacts/sprint-status.yaml` (modified) — status update
-- `docs/implementation-artifacts/10-1-ci-quality-gate.md` (modified) — story tracking
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` (modified) — status update
+- `docs/initiative-peach-web/tickets/epic-ci-cd-pipeline-github-pages-deployment/tickets/story-ci-quality-gate-plan.md` (modified) — story tracking
 - `domain/src/progress_timeline.rs` (modified) — formatting + clippy fix in test helper
 - `domain/src/lib.rs` (modified) — formatting
 - `domain/src/ports.rs` (modified) — formatting

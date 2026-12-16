@@ -161,12 +161,12 @@ Recent commits follow pattern: imperative mood, story reference in parentheses.
 
 ### References
 
-- [Source: docs/implementation-artifacts/8-2-audio-playback-reliability-fix.md] — Two-phase worklet init, WorkletAssets, connect_worklet
-- [Source: docs/implementation-artifacts/8-1-audio-playback-reliability-research.md] — Root cause analysis, SoundFont fallback behavior
+- [Source: docs/initiative-peach-web/tickets/epic-fixes-improvements/tickets/story-audio-playback-reliability-fix-plan.md] — Two-phase worklet init, WorkletAssets, connect_worklet
+- [Source: docs/initiative-peach-web/tickets/epic-fixes-improvements/tickets/story-audio-playback-reliability-research-plan.md] — Root cause analysis, SoundFont fallback behavior
 - [Source: web/src/app.rs#fetch_worklet_assets] — Phase 1 fetch implementation
 - [Source: web/src/adapters/note_player.rs#create_note_player] — SF2 vs oscillator decision logic
 - [Source: docs/project-context.md] — Coding conventions, signal patterns, error handling
-- [Source: docs/planning-artifacts/architecture.md] — Audio architecture, SoundFont loading design
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md] — Audio architecture, SoundFont loading design
 
 ## Dev Agent Record
 
@@ -193,8 +193,8 @@ Claude Opus 4.6
 - `web/src/components/start_page.rs` (modified) — Added disabled prop to `TrainingCard`, loading indicator (prominent styled container), failure notification, SF2 status consumption
 - `web/src/components/pitch_comparison_view.rs` (modified) — Added SF2 wait loop before session start, loading indicator in view, failure notification with oscillator fallback
 - `web/src/components/pitch_matching_view.rs` (modified) — Added SF2 wait loop before session start, loading indicator in view, failure notification with oscillator fallback
-- `docs/implementation-artifacts/sprint-status.yaml` (modified) — Updated story status
-- `docs/planning-artifacts/epics.md` (modified) — Updated epic 8 status
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` (modified) — Updated story status
+- `docs/initiative-peach-web/archive-v6/epics.md` (modified) — Updated epic 8 status
 
 ## Change Log
 

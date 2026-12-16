@@ -29,16 +29,16 @@ Key features implemented that docs must reflect:
 
 ## Acceptance Criteria
 
-1. **AC1 — PRD updated:** `docs/planning-artifacts/prd.md` adds MIDI input as a supported input method. Add functional requirements for MIDI note-on (rhythm tap) and MIDI pitch bend (pitch matching) input. Update FR41–FR46 (Input & Accessibility) section to mention MIDI controller input alongside pointer/keyboard/touch.
+1. **AC1 — PRD updated:** `docs/initiative-peach-web/prd-peach-web/prd-peach-web.md` adds MIDI input as a supported input method. Add functional requirements for MIDI note-on (rhythm tap) and MIDI pitch bend (pitch matching) input. Update FR41–FR46 (Input & Accessibility) section to mention MIDI controller input alongside pointer/keyboard/touch.
 
-2. **AC2 — Architecture doc updated:** `docs/planning-artifacts/architecture.md` documents:
+2. **AC2 — Architecture doc updated:** `docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md` documents:
    - The `midi_input.rs` adapter module in the project structure and file tree
    - Web MIDI API as a browser API dependency (feature-detected, progressive enhancement)
    - MIDI event flow: `midimessage` → adapter parsing → existing tap/slider pipeline
    - `web-sys` MIDI feature flags (`MidiAccess`, `MidiInput`, `MidiInputMap`, `MidiMessageEvent`, `MidiOptions`, `MidiPort`, `MidiConnectionEvent`)
    - `MidiCleanupHandle` cleanup pattern
 
-3. **AC3 — UX design spec updated:** `docs/planning-artifacts/ux-design-specification.md` mentions MIDI as an additional input method for rhythm training (tap) and pitch matching (pitch bend wheel). Update multi-input interaction design challenge to include MIDI. No new screens — this is progressive enhancement.
+3. **AC3 — UX design spec updated:** `docs/initiative-peach-web/ux-design-specification/ux-design-specification.md` mentions MIDI as an additional input method for rhythm training (tap) and pitch matching (pitch bend wheel). Update multi-input interaction design challenge to include MIDI. No new screens — this is progressive enhancement.
 
 4. **AC4 — arc42 doc updated:** `docs/arc42-architecture.md` adds MIDI adapter to the building block view and updates the runtime view to show MIDI event flow where applicable.
 
@@ -47,24 +47,24 @@ Key features implemented that docs must reflect:
    - `midi_input.rs` to any file/module listings
    - MIDI-specific patterns: `MidiCleanupHandle`, `is_midi_available()` guard, non-blocking setup with `spawn_local`
 
-6. **AC6 — Epics doc updated:** `docs/planning-artifacts/epics.md` adds Story 22.3 (MIDI Pitch Bend for Pitch Matching) to Epic 22. Currently only Stories 22.1 and 22.2 are documented in the epics file.
+6. **AC6 — Epics doc updated:** `docs/initiative-peach-web/archive-v6/epics.md` adds Story 22.3 (MIDI Pitch Bend for Pitch Matching) to Epic 22. Currently only Stories 22.1 and 22.2 are documented in the epics file.
 
-7. **AC7 — Sprint status updated:** `docs/implementation-artifacts/sprint-status.yaml` adds `22-4-update-planning-docs-for-midi-features` entry under Epic 22.
+7. **AC7 — Sprint status updated:** `docs/initiative-peach-web/archive-v6/sprint-status.yaml` adds `22-4-update-planning-docs-for-midi-features` entry under Epic 22.
 
 8. **AC8 — NOT updated (historical records):**
    - `docs/ios-reference/` — frozen reference docs
    - Completed story files (22-1, 22-2, 22-3) — historical records
-   - Research docs (`docs/planning-artifacts/research/`) — point-in-time research
+   - Research docs (`docs/initiative-peach-web/*-research-*/`) — point-in-time research
 
 ## Tasks / Subtasks
 
-- [x] Task 1: Update `docs/planning-artifacts/prd.md` (AC: 1)
+- [x] Task 1: Update `docs/initiative-peach-web/prd-peach-web/prd-peach-web.md` (AC: 1)
   - [x] 1.1 Add MIDI controller input to the Input & Accessibility FRs (FR41–FR46 area)
   - [x] 1.2 Add FR for MIDI note-on as rhythm tap input (progressive enhancement)
   - [x] 1.3 Add FR for MIDI pitch bend as pitch matching input
   - [x] 1.4 Mention MIDI in product scope or any relevant phase descriptions
 
-- [x] Task 2: Update `docs/planning-artifacts/architecture.md` (AC: 2)
+- [x] Task 2: Update `docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md` (AC: 2)
   - [x] 2.1 Add `midi_input.rs` to the project directory structure listing under `web/src/adapters/`
   - [x] 2.2 Document Web MIDI API as a browser dependency (feature-detected)
   - [x] 2.3 Add `web-sys` MIDI feature flags to any dependency listing
@@ -72,7 +72,7 @@ Key features implemented that docs must reflect:
   - [x] 2.5 Add `MidiCleanupHandle` to cleanup/lifecycle patterns if documented
   - [x] 2.6 Update FR-to-file mapping if new MIDI FRs are added in Task 1
 
-- [x] Task 3: Update `docs/planning-artifacts/ux-design-specification.md` (AC: 3)
+- [x] Task 3: Update `docs/initiative-peach-web/ux-design-specification/ux-design-specification.md` (AC: 3)
   - [x] 3.1 Add MIDI to multi-input interaction design challenge
   - [x] 3.2 Mention MIDI controller input in rhythm training and pitch matching sections
   - [x] 3.3 Note progressive enhancement — no new UI needed, no MIDI settings
@@ -86,7 +86,7 @@ Key features implemented that docs must reflect:
   - [x] 5.2 Add `midi_input.rs` to any module/file listings
   - [x] 5.3 Add MIDI patterns: `MidiCleanupHandle`, `is_midi_available()` guard, non-blocking setup
 
-- [x] Task 6: Add Story 22.3 to `docs/planning-artifacts/epics.md` (AC: 6)
+- [x] Task 6: Add Story 22.3 to `docs/initiative-peach-web/archive-v6/epics.md` (AC: 6)
   - [x] 6.1 Add Story 22.3 (MIDI Pitch Bend for Pitch Matching) to Epic 22 section, following the BDD format of existing stories
 
 - [x] Task 7: Update sprint status (AC: 7)
@@ -156,11 +156,11 @@ Progressive enhancement: `is_midi_available()` → setup or skip. Failure → wa
 
 ### References
 
-- [Source: docs/implementation-artifacts/22-1-midi-adapter-module-with-note-on-detection.md] — MIDI adapter implementation details
-- [Source: docs/implementation-artifacts/22-2-wire-midi-input-into-continuous-rhythm-matching-view.md] — MIDI wiring for rhythm training
-- [Source: docs/implementation-artifacts/22-3-midi-pitch-bend-for-pitch-matching.md] — Pitch bend implementation
-- [Source: docs/implementation-artifacts/14-3-update-living-docs.md] — Prior living docs update pattern
-- [Source: docs/planning-artifacts/epics.md#Epic 22] — Current epic definition (missing Story 22.3)
+- [Source: docs/initiative-peach-web/tickets/epic-midi-input-for-rhythm-training/tickets/story-midi-adapter-module-with-note-on-detection-plan.md] — MIDI adapter implementation details
+- [Source: docs/initiative-peach-web/tickets/epic-midi-input-for-rhythm-training/tickets/story-wire-midi-input-into-continuous-rhythm-matching-view-plan.md] — MIDI wiring for rhythm training
+- [Source: docs/initiative-peach-web/tickets/epic-midi-input-for-rhythm-training/tickets/story-midi-pitch-bend-for-pitch-matching-plan.md] — Pitch bend implementation
+- [Source: docs/initiative-peach-web/tickets/epic-ios-terminology-alignment/tickets/story-update-living-docs-plan.md] — Prior living docs update pattern
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Epic 22] — Current epic definition (missing Story 22.3)
 - [Source: docs/project-context.md] — Current project context (no MIDI input references)
 
 ## Dev Agent Record
@@ -190,14 +190,14 @@ None — documentation-only story, no code changes.
 
 ### File List
 
-- docs/planning-artifacts/prd.md (modified)
-- docs/planning-artifacts/architecture.md (modified)
-- docs/planning-artifacts/ux-design-specification.md (modified)
+- docs/initiative-peach-web/prd-peach-web/prd-peach-web.md (modified)
+- docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md (modified)
+- docs/initiative-peach-web/ux-design-specification/ux-design-specification.md (modified)
 - docs/arc42-architecture.md (modified)
 - docs/project-context.md (modified)
-- docs/planning-artifacts/epics.md (modified)
-- docs/implementation-artifacts/sprint-status.yaml (modified)
-- docs/implementation-artifacts/22-4-update-planning-docs-for-midi-features.md (modified)
+- docs/initiative-peach-web/archive-v6/epics.md (modified)
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml (modified)
+- docs/initiative-peach-web/tickets/epic-midi-input-for-rhythm-training/tickets/story-update-planning-docs-for-midi-features-plan.md (modified)
 
 ## Original epic criteria (v6 epics.md, Story 22.4)
 

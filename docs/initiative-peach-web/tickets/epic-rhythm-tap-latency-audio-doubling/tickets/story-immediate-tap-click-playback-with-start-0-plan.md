@@ -21,7 +21,7 @@ so that I get the most immediate audible feedback when I tap.
 
 Prerequisite: Story 21.1 (overlap suppression modifies the same code path).
 
-Research: `docs/planning-artifacts/research/domain-web-audio-tap-latency-research-2026-03-25.md` — Implementation section.
+Research: `docs/initiative-peach-web/domain-web-audio-tap-latency-research-2026-03-25/domain-web-audio-tap-latency-research-2026-03-25.md` — Implementation section.
 
 The current `play_click_at()` reads `ctx.current_time()` and passes it to `source.start_with_when(when)`. If `currentTime` advances between the read and the `start()` call (even by one render quantum ~2.67ms), the browser may defer playback to the next quantum. Calling `source.start()` with no argument (equivalent to `start(0)`) tells the browser to play at the earliest possible moment.
 

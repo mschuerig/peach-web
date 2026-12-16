@@ -21,7 +21,7 @@ so that rhythm training feels responsive and sounds clean.
 
 Prerequisite: Epic 18 (continuous rhythm matching exists).
 
-Research: `docs/planning-artifacts/research/domain-web-audio-tap-latency-research-2026-03-25.md` — Tier 1 quick wins.
+Research: `docs/initiative-peach-web/domain-web-audio-tap-latency-research-2026-03-25/domain-web-audio-tap-latency-research-2026-03-25.md` — Tier 1 quick wins.
 
 Two independent issues bundled because both are small, high-impact changes:
 

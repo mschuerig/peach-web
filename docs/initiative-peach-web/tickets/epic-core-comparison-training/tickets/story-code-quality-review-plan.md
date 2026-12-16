@@ -220,14 +220,14 @@ Then update callers in `comparison_view.rs` that currently access `.0` directly 
 
 ### References
 
-- [Source: docs/planning-artifacts/architecture.md#Error Handling] — "Result<T, E> for all fallible operations, custom error enums per domain area via thiserror"
-- [Source: docs/planning-artifacts/architecture.md#Implementation Patterns] — "unwrap()/expect() only for invariants that are genuine programming errors"
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Error Handling] — "Result<T, E> for all fallible operations, custom error enums per domain area via thiserror"
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Implementation Patterns] — "unwrap()/expect() only for invariants that are genuine programming errors"
 - [Source: docs/project-context.md#Rust Language Rules] — "unwrap()/expect() only for genuine programming errors"
 - [Source: docs/project-context.md#Code Quality & Style Rules] — clippy enforcement, naming conventions
-- [Source: docs/planning-artifacts/architecture.md#Project Structure] — domain crate pure Rust, web crate browser-specific
-- [Source: docs/implementation-artifacts/1-7-comparison-training-ui.md] — Established event listener cleanup patterns
-- [Source: docs/implementation-artifacts/1-8-persistence-and-profile-hydration.md] — Observer injection patterns
-- [Source: docs/implementation-artifacts/1-9-interruption-handling.md] — Shared closure pattern, StoredValue lifecycle
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Project Structure] — domain crate pure Rust, web crate browser-specific
+- [Source: docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-comparison-training-ui-plan.md] — Established event listener cleanup patterns
+- [Source: docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-persistence-and-profile-hydration-plan.md] — Observer injection patterns
+- [Source: docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-interruption-handling-plan.md] — Shared closure pattern, StoredValue lifecycle
 
 ### Previous Story Intelligence (from Story 1.9)
 

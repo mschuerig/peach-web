@@ -350,12 +350,12 @@ Detect dark mode via `window().match_media("(prefers-color-scheme: dark)")` and 
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 3.2] — Full acceptance criteria with BDD scenarios
-- [Source: docs/planning-artifacts/architecture.md#Component Architecture] — Lists `profile_visualization.rs` as custom component
-- [Source: docs/planning-artifacts/architecture.md#Crate Boundary] — Domain crate pure Rust, web crate has Leptos UI
-- [Source: docs/planning-artifacts/ux-design-specification.md#Profile View] — Visualization spec: piano keyboard + confidence band, empty states
-- [Source: docs/planning-artifacts/ux-design-specification.md#Perceptual Profile Visualization] — Implementation details: Canvas/SVG, states, accessibility
-- [Source: docs/planning-artifacts/ux-design-specification.md#Empty States] — Cold start: keyboard renders, band absent or faint placeholder
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 3.2] — Full acceptance criteria with BDD scenarios
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Component Architecture] — Lists `profile_visualization.rs` as custom component
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Crate Boundary] — Domain crate pure Rust, web crate has Leptos UI
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Profile View] — Visualization spec: piano keyboard + confidence band, empty states
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Perceptual Profile Visualization] — Implementation details: Canvas/SVG, states, accessibility
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Empty States] — Cold start: keyboard renders, band absent or faint placeholder
 - [Source: docs/project-context.md] — Coding conventions, anti-patterns, type naming rules
 - [Source: domain/src/profile.rs] — PerceptualProfile API: note_stats(), overall_mean(), PerceptualNote type
 - [Source: domain/src/types/midi.rs] — MIDINote type: new(), name(), raw_value()
@@ -438,7 +438,7 @@ Claude Opus 4.6
 - `web/src/components/mod.rs` — MODIFIED: Added `mod profile_visualization;`
 - `web/src/components/profile_view.rs` — MODIFIED: Import and render `<ProfileVisualization />` above stats
 - `input.css` — MODIFIED: Added CSS custom properties for SVG colors with dark mode variants
-- `docs/implementation-artifacts/sprint-status.yaml` — MODIFIED: Story status ready-for-dev → in-progress
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — MODIFIED: Story status ready-for-dev → in-progress
 
 ### Change Log
 

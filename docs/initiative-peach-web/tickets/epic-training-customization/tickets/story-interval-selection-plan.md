@@ -256,11 +256,11 @@ This is a 3-line → 2-line change. The `LocalStorageSettings` import already ex
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 2.2] — Full acceptance criteria with BDD scenarios
-- [Source: docs/planning-artifacts/architecture.md#Storage Boundaries] — `peach.intervals` localStorage key (JSON array)
-- [Source: docs/planning-artifacts/architecture.md#Frontend Architecture] — Tailwind CSS, component patterns, signal naming
-- [Source: docs/planning-artifacts/ux-design-specification.md#Settings View] — Interval selection: multi-select control type
-- [Source: docs/planning-artifacts/ux-design-specification.md#Form Behavior] — Auto-save, bounded controls, no validation errors
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 2.2] — Full acceptance criteria with BDD scenarios
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Storage Boundaries] — `peach.intervals` localStorage key (JSON array)
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Frontend Architecture] — Tailwind CSS, component patterns, signal naming
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Settings View] — Interval selection: multi-select control type
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Form Behavior] — Auto-save, bounded controls, no validation errors
 - [Source: docs/project-context.md#Leptos Framework Rules] — Component architecture, signal patterns
 - [Source: docs/project-context.md#Storage Key Conventions] — `peach.` prefix + `snake_case`
 - [Source: domain/src/types/interval.rs] — Interval, Direction, DirectedInterval with serde support

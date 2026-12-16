@@ -7,11 +7,11 @@ lastStep: 14
 status: complete
 completedAt: '2026-03-03'
 inputDocuments:
-  - docs/planning-artifacts/prd.md
+  - docs/initiative-peach-web/prd-peach-web/prd-peach-web.md
   - docs/ios-reference/peach-web-prd.md
   - docs/ios-reference/domain-blueprint.md
   - docs/ios-reference/peach-web-ux-spec.md
-  - docs/planning-artifacts/architecture.md
+  - docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md
 ---
 
 # UX Design Specification peach-web

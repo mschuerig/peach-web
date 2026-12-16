@@ -156,11 +156,11 @@ Use `VStack` equivalent spacing: `space-y-8` or `gap-8` between sections. Muted/
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Epic 6, Story 6.1]
-- [Source: docs/planning-artifacts/architecture.md#Frontend Architecture — Routing]
-- [Source: docs/planning-artifacts/architecture.md#Component Architecture]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Info View]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Navigation Rules]
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Epic 6, Story 6.1]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Frontend Architecture — Routing]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Component Architecture]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Info View]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Navigation Rules]
 - [Source: docs/project-context.md#Leptos Framework Rules]
 - [Source: iOS reference — Peach/Info/InfoScreen.swift]
 
@@ -198,7 +198,7 @@ None — clean implementation with no issues.
 | `web/src/components/start_page.rs` | Modified (replaced utility nav with PageNav) |
 | `web/src/components/comparison_view.rs` | Modified (replaced bottom nav with top PageNav using on_nav_away) |
 | `web/src/components/pitch_matching_view.rs` | Modified (replaced bottom nav with top PageNav using on_nav_away) |
-| `docs/implementation-artifacts/sprint-status.yaml` | Modified (status → in-progress → review) |
+| `docs/initiative-peach-web/archive-v6/sprint-status.yaml` | Modified (status → in-progress → review) |
 
 ### Change Log
 

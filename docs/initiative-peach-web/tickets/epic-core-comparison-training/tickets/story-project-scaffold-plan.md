@@ -86,7 +86,7 @@ peach-web/
 │       └── main.rs         # Leptos mount, composition root
 └── dist/                   # Build output (git-ignored)
 ```
-[Source: docs/planning-artifacts/architecture.md — Project Structure section]
+[Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md — Project Structure section]
 
 ### Technology Versions
 
@@ -181,7 +181,7 @@ wasm-bindgen-test = "0.3"
 
 **Do NOT add** `web-sys`, `wasm-bindgen`, `wasm-bindgen-futures`, `gloo-timers`, `oxisynth`, or `serde_json` to the web crate yet — those are needed by later stories. Only add what this story requires.
 
-[Source: docs/planning-artifacts/architecture.md — Project Structure; web research on Leptos 0.8 starter template]
+[Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md — Project Structure; web research on Leptos 0.8 starter template]
 
 ### Leptos CSR Minimal Setup
 
@@ -207,7 +207,7 @@ fn App() -> impl IntoView {
 
 This satisfies AC #1 (displays "Peach" as a heading) and AC #3 (uses Tailwind utility classes to verify CSS processing). Routing setup is deferred to Story 1.4 (App Shell & Routing).
 
-[Source: docs/planning-artifacts/epics.md — Story 1.1 acceptance criteria]
+[Source: docs/initiative-peach-web/archive-v6/epics.md — Story 1.1 acceptance criteria]
 
 ### `index.html` Template
 
@@ -227,7 +227,7 @@ This satisfies AC #1 (displays "Peach" as a heading) and AC #3 (uses Tailwind ut
 
 The `<link data-trunk rel="rust" ...>` tells Trunk to compile the Rust crate to WASM. The `data-wasm-opt="z"` enables size optimization in release builds.
 
-[Source: Leptos start-trunk template; docs/planning-artifacts/architecture.md]
+[Source: Leptos start-trunk template; docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md]
 
 ### Anti-Patterns — Do NOT
 
@@ -264,10 +264,10 @@ cargo clippy -p domain       # Run before committing
 
 ### References
 
-- [Source: docs/planning-artifacts/architecture.md — Starter Template Evaluation, Project Structure, Frontend Architecture, Development Workflow]
-- [Source: docs/planning-artifacts/epics.md — Epic 1: Core Comparison Training, Story 1.1: Project Scaffold]
-- [Source: docs/planning-artifacts/prd.md — Phase 1 Foundation, Technical Constraints]
-- [Source: docs/planning-artifacts/ux-design-specification.md — Responsive Design, Accessibility, Visual Design Foundation]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md — Starter Template Evaluation, Project Structure, Frontend Architecture, Development Workflow]
+- [Source: docs/initiative-peach-web/archive-v6/epics.md — Epic 1: Core Comparison Training, Story 1.1: Project Scaffold]
+- [Source: docs/initiative-peach-web/prd-peach-web/prd-peach-web.md — Phase 1 Foundation, Technical Constraints]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md — Responsive Design, Accessibility, Visual Design Foundation]
 - [Source: docs/project-context.md — Technology Stack, Development Workflow Rules, Critical Implementation Rules]
 - [Source: docs/ios-reference/domain-blueprint.md — Two-World Model, Ports and Adapters, Composition Root]
 
@@ -312,7 +312,7 @@ Claude Opus 4.6
 - `domain/src/lib.rs` (new) — empty module with placeholder test
 - `web/Cargo.toml` (new) — Leptos CSR web crate
 - `web/src/main.rs` (new) — Leptos mount point with "Peach" heading
-- `docs/implementation-artifacts/1-1-project-scaffold.md` (modified) — story status updated
+- `docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-project-scaffold-plan.md` (modified) — story status updated
 
 ## Original epic criteria (v6 epics.md, Story 1.1)
 

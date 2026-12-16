@@ -162,8 +162,8 @@ All 7 tasks completed. Implementation is purely UI (web crate only), no domain c
 - `web/src/components/profile_visualization.rs` (deleted) — Piano keyboard SVG no longer needed
 - `web/src/components/profile_preview.rs` (deleted) — Unused since story 7.3
 - `input.css` (modified) — Removed `--pv-*` CSS custom properties
-- `docs/implementation-artifacts/sprint-status.yaml` (modified) — Status updated
-- `docs/implementation-artifacts/7-4-profile-screen-progress-charts.md` (modified) — Story file updated
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` (modified) — Status updated
+- `docs/initiative-peach-web/tickets/epic-ios-parity-profile-ui-refresh/tickets/story-profile-screen-progress-charts-plan.md` (modified) — Story file updated
 
 ## Change Log
 

@@ -457,13 +457,13 @@ Consider adding a Trunk `[[hooks]]` pre-build step to automate this, or document
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 5.2 — Acceptance criteria and BDD]
-- [Source: docs/planning-artifacts/architecture.md#Audio Architecture — hybrid oscillator+OxiSynth approach]
-- [Source: docs/planning-artifacts/architecture.md#Implementation Sequence — step 8, SoundFontNotePlayer]
-- [Source: docs/planning-artifacts/architecture.md#Performance Requirements — NFR1 audio onset < 50ms]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Loading States — non-blocking SoundFont loading]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Error States — silent SoundFont failure]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Experience Principles — sound first, pixels second]
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 5.2 — Acceptance criteria and BDD]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Audio Architecture — hybrid oscillator+OxiSynth approach]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Implementation Sequence — step 8, SoundFontNotePlayer]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Performance Requirements — NFR1 audio onset < 50ms]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Loading States — non-blocking SoundFont loading]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Error States — silent SoundFont failure]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Experience Principles — sound first, pixels second]
 - [Source: docs/project-context.md#Technology Stack — OxiSynth, web-sys]
 - [Source: docs/project-context.md#Web Audio Edge Cases — SoundFont loading non-blocking]
 - [Source: domain/src/ports.rs — NotePlayer trait, PlaybackHandle trait, AudioError]
@@ -558,8 +558,8 @@ Modified files:
 - web/src/components/comparison_view.rs (UnifiedNotePlayer)
 - web/src/components/pitch_matching_view.rs (UnifiedNotePlayer + UnifiedPlaybackHandle)
 - web/src/components/settings_view.rs (SoundFont preset options)
-- docs/implementation-artifacts/sprint-status.yaml (status update)
-- docs/implementation-artifacts/5-2-soundfont-audio.md (this file)
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml (status update)
+- docs/initiative-peach-web/tickets/epic-interval-training-sound-quality/tickets/story-soundfont-audio-plan.md (this file)
 
 ## Change Log
 

@@ -166,7 +166,7 @@ All acceptance criteria satisfied:
 
 - `web/src/components/start_page.rs` — rewritten (layout, TrainingCard component, interval_href helper)
 - `web/src/components/mod.rs` — removed unused `pub use profile_preview::ProfilePreview` re-export
-- `docs/implementation-artifacts/sprint-status.yaml` — updated story status
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — updated story status
 
 ## Change Log
 

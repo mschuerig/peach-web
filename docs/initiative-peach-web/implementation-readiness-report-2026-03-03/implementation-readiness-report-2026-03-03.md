@@ -10,10 +10,10 @@ stepsCompleted:
   - step-05-epic-quality-review
   - step-06-final-assessment
 filesIncluded:
-  prd: docs/planning-artifacts/prd.md
-  architecture: docs/planning-artifacts/architecture.md
-  epics: docs/planning-artifacts/epics.md
-  ux: docs/planning-artifacts/ux-design-specification.md
+  prd: docs/initiative-peach-web/prd-peach-web/prd-peach-web.md
+  architecture: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md
+  epics: docs/initiative-peach-web/archive-v6/epics.md
+  ux: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md
 assessmentType: re-check
 ---
 

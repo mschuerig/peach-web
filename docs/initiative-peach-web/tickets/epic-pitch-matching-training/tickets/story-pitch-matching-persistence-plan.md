@@ -167,14 +167,14 @@ No new files. No Cargo.toml changes. No new dependencies.
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 4.4]
-- [Source: docs/planning-artifacts/architecture.md#Data Architecture — split storage]
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 4.4]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Data Architecture — split storage]
 - [Source: docs/project-context.md#Storage Edge Cases — hydration replays ALL records]
 - [Source: web/src/adapters/indexeddb_store.rs:132-165 — fetch_all_comparisons() pattern]
 - [Source: web/src/app.rs:44-99 — comparison hydration pattern]
 - [Source: domain/src/profile.rs:192-200 — update_matching() API]
 - [Source: domain/src/records.rs:57-95 — PitchMatchingRecord schema]
-- [Source: docs/implementation-artifacts/4-3-pitch-matching-training-ui.md — previous story intelligence]
+- [Source: docs/initiative-peach-web/tickets/epic-pitch-matching-training/tickets/story-pitch-matching-training-ui-plan.md — previous story intelligence]
 
 ## Previous Story Intelligence
 

@@ -117,7 +117,7 @@ view! { <div class="w-8 h-8"></div> }.into_any()
 - [Source: web/src/components/pitch_comparison_view.rs#L717-730] Current feedback rendering
 - [Source: web/src/components/pitch_matching_view.rs#L746-772] Target layout reference
 - [Source: web/src/help_sections.rs#L36-37] Help text (already correct)
-- [Source: docs/implementation-artifacts/8-5-settings-page-ios-alignment.md] Previous story patterns
+- [Source: docs/initiative-peach-web/tickets/epic-fixes-improvements/tickets/story-settings-page-ios-alignment-plan.md] Previous story patterns
 
 ## Dev Agent Record
 
@@ -149,7 +149,7 @@ None — clean implementation, no issues encountered.
 ### File List
 
 - `web/src/components/pitch_comparison_view.rs` (modified)
-- `docs/implementation-artifacts/sprint-status.yaml` (modified)
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` (modified)
 
 ## Original epic criteria (v6 epics.md, Story 8.6)
 

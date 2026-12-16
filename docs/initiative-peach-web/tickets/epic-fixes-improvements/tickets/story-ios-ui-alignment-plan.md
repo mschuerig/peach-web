@@ -252,8 +252,8 @@ This story includes a fix outside its original scope: AudioContext user-gesture 
 - `web/src/components/pitch_matching_view.rs` — MODIFIED: NavBar, compact header, flex-1 slider, AudioGateOverlay
 - `web/src/adapters/audio_context.rs` — MODIFIED: added ensure_audio_ready() and provide_audio_gesture()
 - `web/src/app.rs` — MODIFIED: added audio_needs_gesture signal to context
-- `docs/implementation-artifacts/sprint-status.yaml` — MODIFIED: story status updated
-- `docs/implementation-artifacts/8-4-ios-ui-alignment.md` — MODIFIED: task checkboxes, dev agent record
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — MODIFIED: story status updated
+- `docs/initiative-peach-web/tickets/epic-fixes-improvements/tickets/story-ios-ui-alignment-plan.md` — MODIFIED: task checkboxes, dev agent record
 
 ## Change Log
 

@@ -237,5 +237,5 @@ Claude Opus 4.6
 - `web/src/app.rs` (modified) — added ensure_worklet_connected shared helper
 - `web/src/components/pitch_comparison_view.rs` (modified) — uses ensure_worklet_connected
 - `web/src/components/pitch_matching_view.rs` (modified) — uses ensure_worklet_connected
-- `docs/implementation-artifacts/sprint-status.yaml` (modified) — status updated to done
-- `docs/implementation-artifacts/8-10-settings-sound-source-preview.md` (modified) — task checkboxes, dev agent record
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` (modified) — status updated to done
+- `docs/initiative-peach-web/tickets/epic-fixes-improvements/tickets/story-settings-sound-source-preview-plan.md` (modified) — task checkboxes, dev agent record

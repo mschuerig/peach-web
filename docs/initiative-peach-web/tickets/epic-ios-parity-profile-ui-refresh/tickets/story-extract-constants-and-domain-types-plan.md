@@ -162,8 +162,8 @@ All 6 tasks completed. 306 domain tests pass (291 unit + 15 integration). Zero c
 - `domain/tests/strategy_convergence.rs` — Updated `profile.update` call to use `Cents`
 - `web/src/bridge.rs` — Updated `ProfileObserver` to wrap cent offset in `Cents::new()`
 - `web/src/app.rs` — Updated hydration code to wrap values in `Cents::new()`
-- `docs/implementation-artifacts/sprint-status.yaml` — Updated story status
-- `docs/implementation-artifacts/7-0b-extract-constants-and-domain-types.md` — Updated story file
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — Updated story status
+- `docs/initiative-peach-web/tickets/epic-ios-parity-profile-ui-refresh/tickets/story-extract-constants-and-domain-types-plan.md` — Updated story file
 
 ## Change Log
 

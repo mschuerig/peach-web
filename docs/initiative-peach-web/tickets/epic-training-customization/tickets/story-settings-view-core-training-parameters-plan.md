@@ -216,11 +216,11 @@ Follow the established styling patterns from `start_page.rs` and `comparison_vie
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 2.1] — Full acceptance criteria with BDD scenarios
-- [Source: docs/planning-artifacts/architecture.md#Frontend Architecture] — Tailwind CSS, component patterns, signal naming
-- [Source: docs/planning-artifacts/architecture.md#Storage Boundaries] — localStorage key conventions (`peach.` prefix)
-- [Source: docs/planning-artifacts/ux-design-specification.md#Settings View] — Control types and behavior rules
-- [Source: docs/planning-artifacts/ux-design-specification.md#Form Behavior] — Auto-save, bounded controls, no validation errors
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 2.1] — Full acceptance criteria with BDD scenarios
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Frontend Architecture] — Tailwind CSS, component patterns, signal naming
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Storage Boundaries] — localStorage key conventions (`peach.` prefix)
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Settings View] — Control types and behavior rules
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Form Behavior] — Auto-save, bounded controls, no validation errors
 - [Source: docs/project-context.md#Leptos Framework Rules] — Component architecture, signal patterns
 - [Source: docs/project-context.md#Storage Key Conventions] — `peach.` prefix + `snake_case`
 - [Source: web/src/adapters/localstorage_settings.rs] — Existing `set()` method and getter helpers
@@ -286,8 +286,8 @@ No debug issues encountered.
 
 - `web/src/components/settings_view.rs` — Replaced stub with full settings form (new implementation)
 - `web/src/adapters/localstorage_settings.rs` — Removed `#[allow(dead_code)]` from `set()`, made `get_string()` public
-- `docs/implementation-artifacts/sprint-status.yaml` — Updated story status
-- `docs/implementation-artifacts/2-1-settings-view-core-training-parameters.md` — Updated tasks, status, dev agent record
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — Updated story status
+- `docs/initiative-peach-web/tickets/epic-training-customization/tickets/story-settings-view-core-training-parameters-plan.md` — Updated tasks, status, dev agent record
 
 ## Change Log
 

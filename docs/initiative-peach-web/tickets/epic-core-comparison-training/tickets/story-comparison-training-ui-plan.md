@@ -679,24 +679,24 @@ e70f3b2 Add story 1.6 Comparison Session State Machine and mark as ready-for-dev
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 1.7: Comparison Training UI]
-- [Source: docs/planning-artifacts/architecture.md#Frontend Architecture]
-- [Source: docs/planning-artifacts/architecture.md#Async Model]
-- [Source: docs/planning-artifacts/architecture.md#Audio Architecture]
-- [Source: docs/planning-artifacts/architecture.md#Implementation Patterns & Consistency Rules]
-- [Source: docs/planning-artifacts/architecture.md#Project Structure & Boundaries]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Comparison Loop Mechanics]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Keyboard Shortcuts]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Interruption Handling]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Comparison Training View]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Comparison Feedback Indicator]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Accessibility]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Button Behavior]
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 1.7: Comparison Training UI]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Frontend Architecture]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Async Model]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Audio Architecture]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Implementation Patterns & Consistency Rules]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Project Structure & Boundaries]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Comparison Loop Mechanics]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Keyboard Shortcuts]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Interruption Handling]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Comparison Training View]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Comparison Feedback Indicator]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Accessibility]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Button Behavior]
 - [Source: docs/ios-reference/domain-blueprint.md#§11 Composition Rules]
 - [Source: docs/project-context.md#Critical Implementation Rules]
 - [Source: docs/project-context.md#Leptos Framework Rules]
 - [Source: docs/project-context.md#Rust Language Rules]
-- [Source: docs/implementation-artifacts/1-6-comparison-session-state-machine.md#Dev Notes]
+- [Source: docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-comparison-session-state-machine-plan.md#Dev Notes]
 
 ## Dev Agent Record
 
@@ -756,8 +756,8 @@ Modified files:
 - web/src/app.rs (added shared context providers for PerceptualProfile and AudioContextManager)
 - web/src/components/start_page.rs (Comparison link changed to button for Space key support — AC2)
 - web/src/components/comparison_view.rs (complete rewrite: training loop, UI, keyboard, nav, accessibility)
-- docs/implementation-artifacts/sprint-status.yaml (status: in-progress → review)
-- docs/implementation-artifacts/1-7-comparison-training-ui.md (task checkboxes, dev record, status)
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml (status: in-progress → review)
+- docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-comparison-training-ui-plan.md (task checkboxes, dev record, status)
 
 ## Original epic criteria (v6 epics.md, Story 1.7)
 

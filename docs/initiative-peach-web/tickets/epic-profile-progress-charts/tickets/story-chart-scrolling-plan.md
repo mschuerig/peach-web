@@ -198,8 +198,8 @@ Files most recently modified: `progress_chart.rs`, `progress_card.rs`, `mod.rs`,
 
 - [Source: docs/ios-reference/profile-screen-specification.md#Scrolling Behavior] — 8-bucket threshold, scroll position formula, smooth panning
 - [Source: docs/ios-reference/profile-screen-specification.md#Reduce Motion] — No animation for scroll position
-- [Source: docs/planning-artifacts/epics.md#Story 12.4: Chart Scrolling] — Full BDD acceptance criteria
-- [Source: docs/planning-artifacts/epics.md#Epic 12: Profile Progress Charts] — PFR9 (horizontal scrolling)
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 12.4: Chart Scrolling] — Full BDD acceptance criteria
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Epic 12: Profile Progress Charts] — PFR9 (horizontal scrolling)
 - [Source: web/src/components/progress_chart.rs] — Current SVG component with all 6 layers
 - [Source: docs/project-context.md] — Coding conventions, Leptos patterns, spawn_local_scoped rules
 

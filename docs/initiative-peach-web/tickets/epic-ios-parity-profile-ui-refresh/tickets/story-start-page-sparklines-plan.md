@@ -117,8 +117,8 @@ All 5 tasks completed. The ProgressSparkline component renders a 60x24 SVG polyl
 - `web/src/components/progress_sparkline.rs` — **new** — ProgressSparkline component with unit tests
 - `web/src/components/start_page.rs` — **modified** — added mode prop to TrainingCard, integrated ProgressSparkline
 - `web/src/components/mod.rs` — **modified** — registered progress_sparkline module
-- `docs/implementation-artifacts/sprint-status.yaml` — **modified** — story status updated
-- `docs/implementation-artifacts/7-6-start-page-sparklines.md` — **modified** — task checkboxes, dev record
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — **modified** — story status updated
+- `docs/initiative-peach-web/tickets/epic-ios-parity-profile-ui-refresh/tickets/story-start-page-sparklines-plan.md` — **modified** — task checkboxes, dev record
 
 ## Change Log
 

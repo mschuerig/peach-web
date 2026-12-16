@@ -269,10 +269,10 @@ No accessibility changes needed. The Service Worker operates entirely in the bac
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Epic 6, Story 6.4]
-- [Source: docs/planning-artifacts/prd.md#NFR10, NFR11, NFR12]
-- [Source: docs/planning-artifacts/architecture.md#Infrastructure & Deployment]
-- [Source: docs/planning-artifacts/architecture.md#Offline support]
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Epic 6, Story 6.4]
+- [Source: docs/initiative-peach-web/prd-peach-web/prd-peach-web.md#NFR10, NFR11, NFR12]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Infrastructure & Deployment]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Offline support]
 - [Source: docs/project-context.md#Development Workflow Rules]
 - [Source: index.html — Trunk entry point with copy-file directive pattern]
 - [Source: Trunk.toml — build configuration]

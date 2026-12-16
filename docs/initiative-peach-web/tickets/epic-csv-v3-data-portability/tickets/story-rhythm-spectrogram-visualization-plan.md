@@ -97,8 +97,8 @@ The web app already has the domain building blocks: `TempoRange` (Slow/Medium/Fa
 - `web/src/components/progress_card.rs` — MODIFIED: rhythm disciplines use spectrogram chart
 - `web/src/components/progress_chart.rs` — MODIFIED: made detect_zones, ZoneRange, format_annotation_date, format_decimal_1_chart pub(crate)
 - `web/locales/en/main.ftl` — MODIFIED: added spectrogram i18n keys (tempo-range-slow/medium/fast, spectrogram-early/late, spectrogram-chart-for)
-- `docs/implementation-artifacts/sprint-status.yaml` — MODIFIED: 19-3 status → review
-- `docs/implementation-artifacts/19-3-rhythm-spectrogram-visualization.md` — MODIFIED: tasks, status, dev record
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — MODIFIED: 19-3 status → review
+- `docs/initiative-peach-web/tickets/epic-csv-v3-data-portability/tickets/story-rhythm-spectrogram-visualization-plan.md` — MODIFIED: tasks, status, dev record
 
 ## Change Log
 

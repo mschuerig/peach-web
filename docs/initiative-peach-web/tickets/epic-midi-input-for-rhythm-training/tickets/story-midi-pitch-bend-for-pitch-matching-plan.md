@@ -108,11 +108,11 @@ Use a dead-zone of ±256 (out of 8192) for center detection, i.e. values in `[-0
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Epic 22] — MIDI progressive enhancement model
-- [Source: docs/planning-artifacts/architecture.md#Audio Architecture] — `.detune` for pitch adjustment
-- [Source: docs/planning-artifacts/ux-design-specification.md#Pitch Matching] — No visual proximity feedback, ear-only training
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Epic 22] — MIDI progressive enhancement model
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Audio Architecture] — `.detune` for pitch adjustment
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Pitch Matching] — No visual proximity feedback, ear-only training
 - [Source: docs/project-context.md] — Crate separation rules, numeric precision, error handling
-- [Source: docs/implementation-artifacts/22-2-wire-midi-input-into-continuous-rhythm-matching-view.md] — MIDI wiring patterns, cleanup handle storage
+- [Source: docs/initiative-peach-web/tickets/epic-midi-input-for-rhythm-training/tickets/story-wire-midi-input-into-continuous-rhythm-matching-view-plan.md] — MIDI wiring patterns, cleanup handle storage
 
 ## Dev Agent Record
 
@@ -140,8 +140,8 @@ None — clean implementation, no debugging needed.
 - web/src/adapters/midi_input.rs (modified) — pitch bend parsing + listener setup
 - web/src/components/pitch_slider.rs (modified) — external_value prop
 - web/src/components/pitch_matching_view.rs (modified) — MIDI pitch bend wiring
-- docs/implementation-artifacts/sprint-status.yaml (modified) — status updates
-- docs/implementation-artifacts/22-3-midi-pitch-bend-for-pitch-matching.md (modified) — story file updates
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml (modified) — status updates
+- docs/initiative-peach-web/tickets/epic-midi-input-for-rhythm-training/tickets/story-midi-pitch-bend-for-pitch-matching-plan.md (modified) — story file updates
 
 ## Original epic criteria (v6 epics.md, Story 22.3)
 

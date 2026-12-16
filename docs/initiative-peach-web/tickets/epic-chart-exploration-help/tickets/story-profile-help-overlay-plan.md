@@ -129,13 +129,13 @@ Translate the help content naturally. The existing German help text in the app u
 
 - [Source: docs/ios-reference/profile-screen-specification.md#Help Content]
 - [Source: docs/ios-reference/profile-screen-specification.md#Navigation Bar]
-- [Source: docs/planning-artifacts/epics.md#Story 13.2]
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 13.2]
 - [Source: web/src/components/settings_view.rs] — Reference implementation for help button + modal integration
 - [Source: web/src/components/help_content.rs] — HelpModal and HelpContent components
 - [Source: web/src/help_sections.rs] — Existing help section definitions
 - [Source: web/src/components/nav_bar.rs] — NavIconButton component
 - [Source: web/src/components/profile_view.rs] — Current profile view (no help button)
-- [Source: docs/implementation-artifacts/13-1-chart-tap-annotation.md] — Previous story context
+- [Source: docs/initiative-peach-web/tickets/epic-chart-exploration-help/tickets/story-chart-tap-annotation-plan.md] — Previous story context
 
 ## Dev Agent Record
 
@@ -167,8 +167,8 @@ No issues encountered.
 - `web/src/components/profile_view.rs` — added help button + HelpModal
 - `web/locales/en/main.ftl` — added English profile help i18n keys
 - `web/locales/de/main.ftl` — added German profile help i18n keys
-- `docs/implementation-artifacts/sprint-status.yaml` — status updated
-- `docs/implementation-artifacts/13-2-profile-help-overlay.md` — story file updated
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — status updated
+- `docs/initiative-peach-web/tickets/epic-chart-exploration-help/tickets/story-profile-help-overlay-plan.md` — story file updated
 
 ## Original epic criteria (v6 epics.md, Story 13.2)
 

@@ -213,8 +213,8 @@ Claude Opus 4.6
 ### File List
 
 - `web/src/components/settings_view.rs` — Major refactor: all settings reorganized into iOS-style grouped cards with SettingsSection/SettingsRow/Stepper components
-- `docs/implementation-artifacts/sprint-status.yaml` — Status updated: ready-for-dev → in-progress → review
-- `docs/implementation-artifacts/8-5-settings-page-ios-alignment.md` — Story file updated with completion status
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — Status updated: ready-for-dev → in-progress → review
+- `docs/initiative-peach-web/tickets/epic-fixes-improvements/tickets/story-settings-page-ios-alignment-plan.md` — Story file updated with completion status
 
 ## Original epic criteria (v6 epics.md, Story 8.5)
 

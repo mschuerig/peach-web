@@ -173,9 +173,9 @@ These downstream changes are **out of scope** for this story (they belong to sto
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 12.1: Progress Data Pipeline] — Full BDD acceptance criteria
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 12.1: Progress Data Pipeline] — Full BDD acceptance criteria
 - [Source: docs/ios-reference/profile-screen-specification.md] — Authoritative reference for bucketing, EWMA, trend algorithms
-- [Source: docs/planning-artifacts/epics.md#Epic 12: Profile Progress Charts] — PFR1-PFR16, PNFR1-PNFR5, additional requirements
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Epic 12: Profile Progress Charts] — PFR1-PFR16, PNFR1-PNFR5, additional requirements
 - [Source: domain/src/progress_timeline.rs] — Existing implementation (story 7.2)
 - [Source: domain/src/training_mode.rs] — TrainingMode enum and config
 - [Source: domain/src/trend.rs] — Trend enum
@@ -215,8 +215,8 @@ No debug issues encountered.
 - web/src/components/progress_chart.rs (modified)
 - web/src/components/progress_card.rs (modified)
 - web/src/components/progress_sparkline.rs (modified)
-- docs/implementation-artifacts/sprint-status.yaml (modified)
-- docs/implementation-artifacts/12-1-progress-data-pipeline.md (modified)
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml (modified)
+- docs/initiative-peach-web/tickets/epic-profile-progress-charts/tickets/story-progress-data-pipeline-plan.md (modified)
 
 ## Senior Developer Review (AI)
 

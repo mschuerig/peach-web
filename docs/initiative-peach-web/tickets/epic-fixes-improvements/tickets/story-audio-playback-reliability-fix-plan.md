@@ -138,7 +138,7 @@ Recent commits show consistent patterns:
 
 ### References
 
-- [Source: docs/implementation-artifacts/8-1-audio-playback-reliability-research.md] — Full root cause analysis and mitigation strategy
+- [Source: docs/initiative-peach-web/tickets/epic-fixes-improvements/tickets/story-audio-playback-reliability-research-plan.md] — Full root cause analysis and mitigation strategy
 - [Source: web/src/adapters/audio_context.rs] — AudioContextManager singleton, target for `ensure_running()`
 - [Source: web/src/app.rs#init_worklet_bridge] — Worklet init creating AudioContext outside gesture (lines 215-335)
 - [Source: web/src/components/pitch_comparison_view.rs#L54] — Eager AudioContext creation
@@ -183,9 +183,9 @@ None — clean implementation, no debug issues encountered.
 - web/src/app.rs — Split `init_worklet_bridge` into `fetch_worklet_assets` (phase 1) + `connect_worklet` (phase 2), added `WorkletAssets` struct, added `worklet_assets` context signal
 - web/src/components/pitch_comparison_view.rs — Added ensure_running + phase 2 worklet connect at training start, softened onstatechange handler, added audio_error signal and notification UI, added playback error notifications
 - web/src/components/pitch_matching_view.rs — Same changes as pitch_comparison_view
-- docs/implementation-artifacts/sprint-status.yaml — Updated story status
-- docs/planning-artifacts/epics.md — Updated epic 8 status
-- docs/implementation-artifacts/8-2-audio-playback-reliability-fix.md — Updated story status, tasks, dev agent record
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml — Updated story status
+- docs/initiative-peach-web/archive-v6/epics.md — Updated epic 8 status
+- docs/initiative-peach-web/tickets/epic-fixes-improvements/tickets/story-audio-playback-reliability-fix-plan.md — Updated story status, tasks, dev agent record
 
 ## Original epic criteria (v6 epics.md, Story 8.2)
 

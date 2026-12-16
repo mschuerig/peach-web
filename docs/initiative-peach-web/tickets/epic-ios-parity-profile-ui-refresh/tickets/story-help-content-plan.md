@@ -187,8 +187,8 @@ All 8 tasks completed. All 10 acceptance criteria satisfied:
 - `web/src/components/pitch_comparison_view.rs` (modified) — Added help button, HelpModal, pause/resume logic
 - `web/src/components/pitch_matching_view.rs` (modified) — Added help button, HelpModal, pause/resume logic
 - `web/src/components/info_view.rs` (modified) — Added inline HelpContent, reordered sections
-- `docs/implementation-artifacts/sprint-status.yaml` (modified) — Status updated
-- `docs/implementation-artifacts/7-7-help-content.md` (modified) — Story file updated
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` (modified) — Status updated
+- `docs/initiative-peach-web/tickets/epic-ios-parity-profile-ui-refresh/tickets/story-help-content-plan.md` (modified) — Story file updated
 
 ## Change Log
 

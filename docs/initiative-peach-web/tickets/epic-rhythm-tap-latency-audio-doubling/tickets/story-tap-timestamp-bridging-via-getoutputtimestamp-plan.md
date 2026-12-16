@@ -21,7 +21,7 @@ so that tap offset measurement is accurate regardless of main-thread delivery de
 
 Prerequisite: Story 21.1 (latencyHint and overlap suppression).
 
-Research: `docs/planning-artifacts/research/domain-web-audio-tap-latency-research-2026-03-25.md` — Tier 2a.
+Research: `docs/initiative-peach-web/domain-web-audio-tap-latency-research-2026-03-25/domain-web-audio-tap-latency-research-2026-03-25.md` — Tier 2a.
 
 The current tap handler reads `ctx.current_time()` at the moment the `pointerdown` handler executes. But the physical touch happened 10-30ms earlier (touch digitizer + OS pipeline + browser event dispatch). This introduces a systematic late bias in offset measurement.
 

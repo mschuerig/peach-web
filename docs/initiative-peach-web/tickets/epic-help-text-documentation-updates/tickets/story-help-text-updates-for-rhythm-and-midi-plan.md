@@ -126,8 +126,8 @@ Keep MIDI mentions brief and non-technical. The help text should say something l
 - [Source: web/src/components/pitch_discrimination_view.rs:328-335] — keyboard handler
 - [Source: web/src/components/continuous_rhythm_matching_view.rs:431-446] — MIDI note-on wiring
 - [Source: web/src/components/pitch_matching_view.rs:634-692] — MIDI pitch bend wiring
-- [Source: docs/implementation-artifacts/22-2-*.md] — MIDI note-on story (Fill the Gap)
-- [Source: docs/implementation-artifacts/22-3-*.md] — MIDI pitch bend story (Pitch Matching)
+- [Source: docs/initiative-peach-web/tickets/epic-midi-input-for-rhythm-training/tickets/story-wire-midi-input-into-continuous-rhythm-matching-view-plan.md] — MIDI note-on story (Fill the Gap)
+- [Source: docs/initiative-peach-web/tickets/epic-midi-input-for-rhythm-training/tickets/story-midi-pitch-bend-for-pitch-matching-plan.md] — MIDI pitch bend story (Pitch Matching)
 - [Source: docs/project-context.md#Anti-Patterns] — `untrack(|| tr!(...))` for one-time captures
 
 ## Dev Agent Record
@@ -155,8 +155,8 @@ None — clean implementation with no issues.
 - `web/locales/de/main.ftl` — Mirrored all English changes with German text
 - `web/src/components/rhythm_offset_detection_view.rs` — Replaced hardcoded key letters with locale-driven keys
 - `web/src/components/pitch_discrimination_view.rs` — Replaced hardcoded key letters with locale-driven keys
-- `docs/implementation-artifacts/23-1-help-text-updates-for-rhythm-and-midi.md` — Story file updated
-- `docs/implementation-artifacts/sprint-status.yaml` — Status updated
+- `docs/initiative-peach-web/tickets/epic-help-text-documentation-updates/tickets/story-help-text-updates-for-rhythm-and-midi-plan.md` — Story file updated
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — Status updated
 
 ### Change Log
 

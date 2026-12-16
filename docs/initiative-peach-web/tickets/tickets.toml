@@ -142,7 +142,7 @@ after = [{ epic = 17, needs = "all rhythm record types exist" }, { epic = 18, ne
 id = 21
 slug = "epic-rhythm-tap-latency-audio-doubling"
 title = "Rhythm Tap Latency & Audio Doubling"
-description = "Improve the \"Fill the Gap\" training experience by reducing tap-to-sound latency and eliminating audio doubling when user taps coincide with scheduled beats. Based on technical research in `docs/planning-artifacts/research/domain-web-audio-tap-latency-research-2026-03-25.md`."
+description = "Improve the \"Fill the Gap\" training experience by reducing tap-to-sound latency and eliminating audio doubling when user taps coincide with scheduled beats. Based on technical research in `docs/initiative-peach-web/domain-web-audio-tap-latency-research-2026-03-25/domain-web-audio-tap-latency-research-2026-03-25.md`."
 covers = []
 after = [{ epic = 18, needs = "continuous rhythm matching exists" }]
 
@@ -158,7 +158,7 @@ after = [{ epic = 17, needs = "all four training views exist" }, { epic = 18, ne
 id = 22
 slug = "epic-midi-input-for-rhythm-training"
 title = "MIDI Input for Rhythm Training"
-description = "Users with a connected MIDI controller can tap rhythm training beats using any MIDI note-on event, automatically and alongside existing pointer/keyboard input. Progressive enhancement — the app works identically when MIDI is unavailable. Based on technical research in `docs/planning-artifacts/research/technical-web-midi-input-research-2026-03-26.md`."
+description = "Users with a connected MIDI controller can tap rhythm training beats using any MIDI note-on event, automatically and alongside existing pointer/keyboard input. Progressive enhancement — the app works identically when MIDI is unavailable. Based on technical research in `docs/initiative-peach-web/technical-web-midi-input-research-2026-03-26/technical-web-midi-input-research-2026-03-26.md`."
 covers = ["R50", "R51", "R52"]
 after = [{ epic = 18, needs = "continuous rhythm matching exists" }, { epic = 21, needs = "tap latency pipeline with `bridge_event_to_audio_time`" }]
 

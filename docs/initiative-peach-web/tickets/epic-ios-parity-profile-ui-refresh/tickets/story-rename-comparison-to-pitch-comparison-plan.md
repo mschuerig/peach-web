@@ -212,7 +212,7 @@ This is a mechanical find-and-replace operation. Recommended approach:
 - `web/src/components/start_page.rs` (modified)
 - `web/src/components/settings_view.rs` (modified)
 - `docs/project-context.md` (modified)
-- `docs/implementation-artifacts/sprint-status.yaml` (modified)
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` (modified)
 
 ## Dev Agent Record
 

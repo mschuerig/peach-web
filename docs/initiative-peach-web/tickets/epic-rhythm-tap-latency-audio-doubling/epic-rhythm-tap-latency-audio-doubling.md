@@ -15,17 +15,17 @@ risk: low
 
 ## Description
 
-Improve the "Fill the Gap" training experience by reducing tap-to-sound latency and eliminating audio doubling when user taps coincide with scheduled beats. Based on technical research in `docs/planning-artifacts/research/domain-web-audio-tap-latency-research-2026-03-25.md`.
+Improve the "Fill the Gap" training experience by reducing tap-to-sound latency and eliminating audio doubling when user taps coincide with scheduled beats. Based on technical research in `docs/initiative-peach-web/domain-web-audio-tap-latency-research-2026-03-25/domain-web-audio-tap-latency-research-2026-03-25.md`.
 
 **Scope constraint:** Bluetooth keyboards/trackpads are out of scope — their 40-200ms input latency makes rhythm training unviable. Optimizations target mobile touchscreens and wired/built-in input devices.
 
 ## Outcome
 
-Improve the "Fill the Gap" training experience by reducing tap-to-sound latency and eliminating audio doubling when user taps coincide with scheduled beats. Based on technical research in `docs/planning-artifacts/research/domain-web-audio-tap-latency-research-2026-03-25.md`.
+Improve the "Fill the Gap" training experience by reducing tap-to-sound latency and eliminating audio doubling when user taps coincide with scheduled beats. Based on technical research in `docs/initiative-peach-web/domain-web-audio-tap-latency-research-2026-03-25/domain-web-audio-tap-latency-research-2026-03-25.md`.
 
 ## Requirements
 
-- R1 (parent —): Improve the "Fill the Gap" training experience by reducing tap-to-sound latency and eliminating audio doubling when user taps coincide with scheduled beats. Based on technical research in `docs/planning-artifacts/research/domain-web-audio-tap-latency-research-2026-03-25.md`.
+- R1 (parent —): Improve the "Fill the Gap" training experience by reducing tap-to-sound latency and eliminating audio doubling when user taps coincide with scheduled beats. Based on technical research in `docs/initiative-peach-web/domain-web-audio-tap-latency-research-2026-03-25/domain-web-audio-tap-latency-research-2026-03-25.md`.
 
 ## Constraints
 

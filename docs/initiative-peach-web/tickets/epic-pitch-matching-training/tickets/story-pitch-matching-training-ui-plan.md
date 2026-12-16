@@ -242,16 +242,16 @@ No new files needed. No Cargo.toml changes needed (all web-sys features already 
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Epic 4, Story 4.3]
-- [Source: docs/planning-artifacts/architecture.md#Audio Architecture, Leptos Frontend]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Pitch Matching Loop]
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Epic 4, Story 4.3]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Audio Architecture, Leptos Frontend]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Pitch Matching Loop]
 - [Source: docs/project-context.md#Leptos Rules, Observer Contract, Audio Edge Cases]
 - [Source: web/src/components/comparison_view.rs — structural template]
 - [Source: web/src/components/pitch_slider.rs — VerticalPitchSlider API]
 - [Source: web/src/adapters/audio_oscillator.rs — play() and adjust_frequency()]
 - [Source: domain/src/session/pitch_matching_session.rs — PitchMatchingSession API]
-- [Source: docs/implementation-artifacts/4-1-pitch-matching-session-state-machine.md — domain patterns]
-- [Source: docs/implementation-artifacts/4-2-vertical-pitch-slider.md — slider component patterns]
+- [Source: docs/initiative-peach-web/tickets/epic-pitch-matching-training/tickets/story-pitch-matching-session-state-machine-plan.md — domain patterns]
+- [Source: docs/initiative-peach-web/tickets/epic-pitch-matching-training/tickets/story-vertical-pitch-slider-plan.md — slider component patterns]
 
 ## Previous Story Intelligence
 

@@ -163,8 +163,8 @@ All 10 tasks completed. 20 new unit tests in `progress_timeline.rs`. Full test s
 - web/src/app.rs (modified) — added ProgressTimeline context, hydration via rebuild()
 - web/src/components/pitch_comparison_view.rs (modified) — added ProgressTimelineObserver to observers
 - web/src/components/pitch_matching_view.rs (modified) — added ProgressTimelineObserver to observers
-- docs/implementation-artifacts/sprint-status.yaml (modified) — status updated
-- docs/implementation-artifacts/7-2-progress-timeline-ewma-adaptive-bucketing.md (modified) — story file updated
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml (modified) — status updated
+- docs/initiative-peach-web/tickets/epic-ios-parity-profile-ui-refresh/tickets/story-progress-timeline-ewma-adaptive-bucketing-plan.md (modified) — story file updated
 
 ## Change Log
 

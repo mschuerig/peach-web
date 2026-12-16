@@ -145,7 +145,7 @@ No new web-sys features required. Existing features cover `AudioWorkletNode`, `A
 - [Source: web/src/adapters/audio_soundfont.rs] `WorkletBridge` (lines 19-86), `SoundFontNotePlayer` (lines 158-238)
 - [Source: synth-worklet/src/lib.rs] WASM FFI exports (lines 1-133) — no changes needed
 - [Source: Trunk.toml] Pre-build hook for synth_worklet.wasm (lines 8-12)
-- [Source: docs/planning-artifacts/architecture.md] Section 7: Audio Architecture
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md] Section 7: Audio Architecture
 
 ## Dev Agent Record
 
@@ -172,8 +172,8 @@ None — no debugging required. Changes were straightforward per the story's fix
 
 - `web/src/app.rs` — Modified: `WorkletAssets` struct field rename, removed `WebAssembly::compile()`, changed `connect_worklet()` to send WASM via postMessage
 - `web/assets/soundfont/synth-processor.js` — Modified: async WASM init, constructor simplified, null guards on all handlers
-- `docs/implementation-artifacts/sprint-status.yaml` — Modified: story status updated
-- `docs/implementation-artifacts/9-1-mobile-soundfont-playback.md` — Modified: task checkboxes, dev agent record
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — Modified: story status updated
+- `docs/initiative-peach-web/tickets/epic-mobile-compatibility/tickets/story-mobile-soundfont-playback-plan.md` — Modified: task checkboxes, dev agent record
 
 ## Migration notes
 

@@ -21,7 +21,7 @@ so that my timing scores are accurate even when using external speakers or headp
 
 Prerequisite: Story 21.1 (latencyHint). Story 21.2 is independent but the FFI module from 21.2 can be shared.
 
-Research: `docs/planning-artifacts/research/domain-web-audio-tap-latency-research-2026-03-25.md` — Tier 2b.
+Research: `docs/initiative-peach-web/domain-web-audio-tap-latency-research-2026-03-25/domain-web-audio-tap-latency-research-2026-03-25.md` — Tier 2b.
 
 When the scheduler plays a beat at `scheduled_time` on the audio clock, the user hears it `outputLatency` seconds later. On wired output this is 10-25ms (negligible), but on USB audio interfaces or wired headphones with DAC processing it can be 30-50ms — enough to skew offset measurement.
 
@@ -93,8 +93,8 @@ No issues encountered.
 - `domain/src/training/rhythm_offset_detection.rs` — added `output_latency_secs` parameter to `evaluate_tap()`, updated offset calculation, updated all test calls, added 3 new tests
 - `domain/src/session/continuous_rhythm_matching_session.rs` — added `output_latency_secs` parameter to `handle_tap()`, updated 3 test calls
 - `web/src/components/continuous_rhythm_matching_view.rs` — imported `get_output_latency`, reads output latency per tap and passes to `handle_tap()`
-- `docs/implementation-artifacts/21-3-output-latency-compensation-in-tap-evaluation.md` — updated status and tasks
-- `docs/implementation-artifacts/sprint-status.yaml` — updated story status
+- `docs/initiative-peach-web/tickets/epic-rhythm-tap-latency-audio-doubling/tickets/story-output-latency-compensation-in-tap-evaluation-plan.md` — updated status and tasks
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — updated story status
 
 ## Change Log
 

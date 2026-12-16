@@ -389,15 +389,15 @@ The web layer will use `MIDIVelocity::new(PITCH_MATCHING_VELOCITY)` and `Amplitu
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 4.1] — Full acceptance criteria with BDD scenarios
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 4.1] — Full acceptance criteria with BDD scenarios
 - [Source: docs/ios-reference/domain-blueprint.md#§7.2] — PitchMatchingSession state machine, states, methods, formulas
 - [Source: docs/ios-reference/domain-blueprint.md#§4.3-4.4] — PitchMatchingChallenge, CompletedPitchMatching entities
 - [Source: docs/ios-reference/domain-blueprint.md#§9.8] — PitchMatchingObserver interface definition
 - [Source: docs/ios-reference/domain-blueprint.md#§10.2] — PitchMatchingRecord persistence schema
-- [Source: docs/planning-artifacts/architecture.md#Audio Architecture] — NotePlayer trait, PlaybackHandle, hybrid audio approach
-- [Source: docs/planning-artifacts/architecture.md#Project Structure] — session/ directory, ports.rs, records.rs locations
-- [Source: docs/planning-artifacts/architecture.md#Implementation Patterns] — Observer signatures, error handling, naming conventions
-- [Source: docs/planning-artifacts/ux-design-specification.md#Pitch Matching] — Training flow, feedback behavior, slider interaction
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Audio Architecture] — NotePlayer trait, PlaybackHandle, hybrid audio approach
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Project Structure] — session/ directory, ports.rs, records.rs locations
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Implementation Patterns] — Observer signatures, error handling, naming conventions
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Pitch Matching] — Training flow, feedback behavior, slider interaction
 - [Source: docs/project-context.md] — Coding conventions, anti-patterns, type naming rules
 - [Source: domain/src/session/comparison_session.rs] — Reference implementation for session pattern
 
@@ -436,7 +436,7 @@ Recent commits (last 5):
 **Files modified in recent commits:**
 - `domain/src/` — profile.rs, types, session code
 - `web/src/components/` — UI components
-- `docs/implementation-artifacts/` — story files, sprint status
+- `docs/initiative-peach-web/tickets/` — story plans (v6 sprint status: `docs/initiative-peach-web/archive-v6/sprint-status.yaml`)
 
 ## Dev Agent Record
 
@@ -473,8 +473,8 @@ No issues encountered during implementation.
 - `domain/src/records.rs` (modified) — Added PitchMatchingRecord struct with from_completed and tests
 - `domain/src/session/mod.rs` (modified) — Added pitch_matching_session module and re-exports
 - `domain/src/lib.rs` (modified) — Added re-exports for PitchMatchingObserver, PitchMatchingRecord, PitchMatchingSession, PitchMatchingSessionState, PitchMatchingPlaybackData, PITCH_MATCHING_VELOCITY
-- `docs/implementation-artifacts/sprint-status.yaml` (modified) — Updated story status
-- `docs/implementation-artifacts/4-1-pitch-matching-session-state-machine.md` (modified) — Task checkboxes, dev record, status
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` (modified) — Updated story status
+- `docs/initiative-peach-web/tickets/epic-pitch-matching-training/tickets/story-pitch-matching-session-state-machine-plan.md` (modified) — Task checkboxes, dev record, status
 
 ## Original epic criteria (v6 epics.md, Story 4.1)
 

@@ -151,7 +151,7 @@ None — clean implementation, no debugging needed.
 - web/src/components/pitch_comparison_view.rs (modified — simple title, title_left, pill_group, settings+profile icons, circled help icon)
 - web/src/components/pitch_matching_view.rs (modified — simple title, title_left, pill_group, settings+profile icons, circled help icon)
 - web/src/help_sections.rs (modified — SoundFont credit hyperlink)
-- docs/implementation-artifacts/sprint-status.yaml (modified — story status)
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml (modified — story status)
 
 ### Change Log
 - 2026-03-08: Implemented all 8 tasks for story 11.1 — UI consistency and sound level fixes

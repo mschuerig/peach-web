@@ -23,7 +23,7 @@ Epic 22 adds MIDI controller support as progressive enhancement for rhythm train
 
 Prerequisites: Epic 18 (continuous rhythm matching exists), Epic 21 (tap latency pipeline with `bridge_event_to_audio_time`).
 
-Technical research: `docs/planning-artifacts/research/technical-web-midi-input-research-2026-03-26.md` — covers browser support, timestamp compatibility, web-sys feature flags, and MIDI message format.
+Technical research: `docs/initiative-peach-web/technical-web-midi-input-research-2026-03-26/technical-web-midi-input-research-2026-03-26.md` — covers browser support, timestamp compatibility, web-sys feature flags, and MIDI message format.
 
 Key insight: `MIDIMessageEvent.timeStamp` uses the same `performance.now()` coordinate space as `PointerEvent`/`KeyboardEvent`. The existing `bridge_event_to_audio_time()` in `audio_latency.rs` works unchanged for MIDI timestamps.
 
@@ -144,9 +144,9 @@ Note: `Navigator` may already be transitively available but must be explicitly l
 
 ### References
 
-- [Source: docs/planning-artifacts/research/technical-web-midi-input-research-2026-03-26.md] — Web MIDI API research, browser support, latency analysis, Rust binding approach
-- [Source: docs/planning-artifacts/epics.md#Epic 22] — Epic definition and acceptance criteria
-- [Source: docs/planning-artifacts/architecture.md#Audio Architecture] — Adapter pattern, web-sys direct bindings, Closure ownership
+- [Source: docs/initiative-peach-web/technical-web-midi-input-research-2026-03-26/technical-web-midi-input-research-2026-03-26.md] — Web MIDI API research, browser support, latency analysis, Rust binding approach
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Epic 22] — Epic definition and acceptance criteria
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Audio Architecture] — Adapter pattern, web-sys direct bindings, Closure ownership
 - [Source: web/src/adapters/audio_latency.rs] — `bridge_event_to_audio_time()` — timestamp conversion reused in Story 22.2
 - [Source: web/src/adapters/rhythm_scheduler.rs] — Closure storage and cleanup pattern reference
 - [Source: docs/project-context.md] — Naming conventions, error handling, testing standards
@@ -183,8 +183,8 @@ Claude Opus 4.6
 - web/Cargo.toml (modified — added 8 web-sys MIDI feature flags)
 - web/src/adapters/mod.rs (modified — added `pub mod midi_input;`)
 - web/src/adapters/midi_input.rs (new — MIDI adapter: `is_midi_available`, `is_note_on`, `setup_midi_listeners`, `MidiCleanupHandle`)
-- docs/implementation-artifacts/22-1-midi-adapter-module-with-note-on-detection.md (modified — task checkboxes, status, dev agent record)
-- docs/implementation-artifacts/sprint-status.yaml (modified — story status updated)
+- docs/initiative-peach-web/tickets/epic-midi-input-for-rhythm-training/tickets/story-midi-adapter-module-with-note-on-detection-plan.md (modified — task checkboxes, status, dev agent record)
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml (modified — story status updated)
 
 ## Original epic criteria (v6 epics.md, Story 22.1)
 

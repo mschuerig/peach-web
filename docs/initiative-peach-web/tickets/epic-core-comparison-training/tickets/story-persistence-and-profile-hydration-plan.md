@@ -966,21 +966,21 @@ cb35ec4 Add story 1.7 Comparison Training UI and mark as ready-for-dev
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 1.8: Persistence & Profile Hydration]
-- [Source: docs/planning-artifacts/architecture.md#Data Architecture]
-- [Source: docs/planning-artifacts/architecture.md#Storage Boundaries]
-- [Source: docs/planning-artifacts/architecture.md#Error Handling]
-- [Source: docs/planning-artifacts/architecture.md#Loading & Initialization]
-- [Source: docs/planning-artifacts/architecture.md#Format Patterns — Serialization]
-- [Source: docs/planning-artifacts/architecture.md#Naming Patterns — Storage Keys]
-- [Source: docs/planning-artifacts/architecture.md#Implementation Sequence]
-- [Source: docs/planning-artifacts/architecture.md#Project Structure]
-- [Source: docs/planning-artifacts/prd.md#FR36-40 Data Persistence]
-- [Source: docs/planning-artifacts/prd.md#NFR4 Profile Hydration Performance]
-- [Source: docs/planning-artifacts/prd.md#NFR6-8 Data Integrity]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Loading States]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Error States]
-- [Source: docs/planning-artifacts/ux-design-specification.md#Form Behavior (Settings)]
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 1.8: Persistence & Profile Hydration]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Data Architecture]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Storage Boundaries]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Error Handling]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Loading & Initialization]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Format Patterns — Serialization]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Naming Patterns — Storage Keys]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Implementation Sequence]
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Project Structure]
+- [Source: docs/initiative-peach-web/prd-peach-web/prd-peach-web.md#FR36-40 Data Persistence]
+- [Source: docs/initiative-peach-web/prd-peach-web/prd-peach-web.md#NFR4 Profile Hydration Performance]
+- [Source: docs/initiative-peach-web/prd-peach-web/prd-peach-web.md#NFR6-8 Data Integrity]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Loading States]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Error States]
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Form Behavior (Settings)]
 - [Source: docs/ios-reference/domain-blueprint.md#§9.6 TrainingDataStore]
 - [Source: docs/ios-reference/domain-blueprint.md#§10 Persistence Record Schemas]
 - [Source: docs/ios-reference/domain-blueprint.md#§11 Composition Rules]
@@ -989,7 +989,7 @@ cb35ec4 Add story 1.7 Comparison Training UI and mark as ready-for-dev
 - [Source: docs/project-context.md#Serialization]
 - [Source: docs/project-context.md#Error Handling]
 - [Source: docs/project-context.md#Observer Contract]
-- [Source: docs/implementation-artifacts/1-7-comparison-training-ui.md#Dev Notes]
+- [Source: docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-comparison-training-ui-plan.md#Dev Notes]
 
 ## Dev Agent Record
 
@@ -1037,8 +1037,8 @@ Claude Opus 4.6
 - web/src/components/comparison_view.rs (MODIFIED — wired all 4 observers unconditionally, replaced DefaultSettings with LocalStorageSettings, added storage error notification)
 - web/src/components/start_page.rs (MODIFIED — wired is_profile_loaded signal, loading indicator)
 - Cargo.lock (MODIFIED — updated lockfile for new dependencies)
-- docs/implementation-artifacts/sprint-status.yaml (MODIFIED — story status updated)
-- docs/implementation-artifacts/1-8-persistence-and-profile-hydration.md (MODIFIED — task checkboxes, Dev Agent Record, File List, Change Log, Status)
+- docs/initiative-peach-web/archive-v6/sprint-status.yaml (MODIFIED — story status updated)
+- docs/initiative-peach-web/tickets/epic-core-comparison-training/tickets/story-persistence-and-profile-hydration-plan.md (MODIFIED — task checkboxes, Dev Agent Record, File List, Change Log, Status)
 
 ## Original epic criteria (v6 epics.md, Story 1.8)
 

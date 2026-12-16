@@ -25,7 +25,7 @@ Prerequisites: Story 22.1 (MIDI adapter module, done), Epic 18 (continuous rhyth
 
 Key insight: `MIDIMessageEvent.timeStamp` is a `DOMHighResTimeStamp` in the same `performance.now()` coordinate space as `PointerEvent`/`KeyboardEvent`. The existing `on_tap` closure already accepts `f64` event timestamps and calls `bridge_event_to_audio_time()` — MIDI events feed into the same path with zero changes to the tap evaluation pipeline.
 
-Technical research: `docs/planning-artifacts/research/technical-web-midi-input-research-2026-03-26.md`
+Technical research: `docs/initiative-peach-web/technical-web-midi-input-research-2026-03-26/technical-web-midi-input-research-2026-03-26.md`
 
 ## Acceptance Criteria
 
@@ -125,9 +125,9 @@ if let Some(handle) = midi_cleanup_handle.try_get_value().flatten() {
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 22.2] — Acceptance criteria and user story
-- [Source: docs/planning-artifacts/research/technical-web-midi-input-research-2026-03-26.md] — Timestamp compatibility, integration pattern, cleanup lifecycle
-- [Source: docs/implementation-artifacts/22-1-midi-adapter-module-with-note-on-detection.md] — Previous story: adapter API, cleanup handle pattern, debug learnings
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 22.2] — Acceptance criteria and user story
+- [Source: docs/initiative-peach-web/technical-web-midi-input-research-2026-03-26/technical-web-midi-input-research-2026-03-26.md] — Timestamp compatibility, integration pattern, cleanup lifecycle
+- [Source: docs/initiative-peach-web/tickets/epic-midi-input-for-rhythm-training/tickets/story-midi-adapter-module-with-note-on-detection-plan.md] — Previous story: adapter API, cleanup handle pattern, debug learnings
 - [Source: web/src/adapters/midi_input.rs] — `is_midi_available()`, `setup_midi_listeners()`, `MidiCleanupHandle`
 - [Source: web/src/adapters/audio_latency.rs] — `bridge_event_to_audio_time()` — reused unchanged by MIDI timestamps
 - [Source: web/src/components/continuous_rhythm_matching_view.rs] — Target file: `on_tap` closure (line 195-250), `on_cleanup` (line 343-370), async training loop (line 375+)
@@ -174,8 +174,8 @@ Claude Opus 4.6
 
 - `web/src/adapters/midi_input.rs` — removed `#![allow(dead_code)]`
 - `web/src/components/continuous_rhythm_matching_view.rs` — added MIDI import, setup, and cleanup
-- `docs/implementation-artifacts/sprint-status.yaml` — status update
-- `docs/implementation-artifacts/22-2-wire-midi-input-into-continuous-rhythm-matching-view.md` — story file updates
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — status update
+- `docs/initiative-peach-web/tickets/epic-midi-input-for-rhythm-training/tickets/story-wire-midi-input-into-continuous-rhythm-matching-view-plan.md` — story file updates
 
 ## Original epic criteria (v6 epics.md, Story 22.2)
 

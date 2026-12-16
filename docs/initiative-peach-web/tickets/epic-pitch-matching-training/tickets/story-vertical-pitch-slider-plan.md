@@ -205,11 +205,11 @@ The slider is intentionally minimal — "a blank instrument" per the UX spec. Ta
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Story 4.2] — Acceptance criteria with BDD scenarios
-- [Source: docs/planning-artifacts/ux-design-specification.md#Vertical Pitch Slider] — Component specification, states, accessibility
-- [Source: docs/planning-artifacts/ux-design-specification.md#Pitch Matching Loop Mechanics] — Interaction flow and timing
-- [Source: docs/planning-artifacts/architecture.md#Component Architecture] — VerticalPitchSlider listed as custom component in `pitch_slider.rs`
-- [Source: docs/planning-artifacts/architecture.md#Frontend Architecture] — Signal-based reactivity, component props pattern
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Story 4.2] — Acceptance criteria with BDD scenarios
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Vertical Pitch Slider] — Component specification, states, accessibility
+- [Source: docs/initiative-peach-web/ux-design-specification/ux-design-specification.md#Pitch Matching Loop Mechanics] — Interaction flow and timing
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Component Architecture] — VerticalPitchSlider listed as custom component in `pitch_slider.rs`
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Frontend Architecture] — Signal-based reactivity, component props pattern
 - [Source: docs/ios-reference/domain-blueprint.md#§7.2] — adjustPitch(value) takes [-1.0, +1.0], ±20 cents mapping
 - [Source: docs/project-context.md] — Leptos component rules, naming conventions, accessibility requirements
 
@@ -276,8 +276,8 @@ No debug issues encountered.
 - `web/src/components/pitch_slider.rs` (new) — VerticalPitchSlider component
 - `web/src/components/mod.rs` (modified) — Added module declaration and re-export
 - `web/Cargo.toml` (modified) — Added web-sys features: DomRect, Element, MouseEvent, PointerEvent
-- `docs/implementation-artifacts/sprint-status.yaml` (modified) — Story status updated
-- `docs/implementation-artifacts/4-2-vertical-pitch-slider.md` (modified) — Story file updated
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` (modified) — Story status updated
+- `docs/initiative-peach-web/tickets/epic-pitch-matching-training/tickets/story-vertical-pitch-slider-plan.md` (modified) — Story file updated
 
 ## Original epic criteria (v6 epics.md, Story 4.2)
 

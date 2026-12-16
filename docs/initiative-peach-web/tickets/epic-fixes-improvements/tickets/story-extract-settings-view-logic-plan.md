@@ -181,7 +181,7 @@ None -- clean implementation with no debugging needed.
 - `web/src/adapters/mod.rs` -- registered `data_portability_service` module
 - `web/src/components/settings_view.rs` -- removed `interval_short_label()`, `INTERVALS`, `persist_intervals()`, `ResetStatus`, `ImportExportStatus`; updated to use domain/adapter equivalents
 - `docs/project-context.md` -- added "no logic in views" anti-pattern rule
-- `docs/implementation-artifacts/sprint-status.yaml` -- status updated to review
+- `docs/initiative-peach-web/archive-v6/sprint-status.yaml` -- status updated to review
 
 ## Original epic criteria (v6 epics.md, Story 8.7)
 

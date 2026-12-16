@@ -134,7 +134,7 @@ All 11 acceptance criteria satisfied. 425 tests pass across workspace.
 - domain/tests/strategy_convergence.rs (modified)
 - web/src/bridge.rs (modified)
 - web/src/app.rs (modified)
-- docs/implementation-artifacts/16-2-statistics-key-and-profile-redesign.md (modified)
+- docs/initiative-peach-web/tickets/epic-statistics-generalization/tickets/story-statistics-key-and-profile-redesign-plan.md (modified)
 
 ## Change Log
 

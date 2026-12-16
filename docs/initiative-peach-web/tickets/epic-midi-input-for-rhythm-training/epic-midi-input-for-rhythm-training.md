@@ -15,11 +15,11 @@ risk: low
 
 ## Description
 
-Users with a connected MIDI controller can tap rhythm training beats using any MIDI note-on event, automatically and alongside existing pointer/keyboard input. Progressive enhancement — the app works identically when MIDI is unavailable. Based on technical research in `docs/planning-artifacts/research/technical-web-midi-input-research-2026-03-26.md`.
+Users with a connected MIDI controller can tap rhythm training beats using any MIDI note-on event, automatically and alongside existing pointer/keyboard input. Progressive enhancement — the app works identically when MIDI is unavailable. Based on technical research in `docs/initiative-peach-web/technical-web-midi-input-research-2026-03-26/technical-web-midi-input-research-2026-03-26.md`.
 
 ## Outcome
 
-Users with a connected MIDI controller can tap rhythm training beats using any MIDI note-on event, automatically and alongside existing pointer/keyboard input. Progressive enhancement — the app works identically when MIDI is unavailable. Based on technical research in `docs/planning-artifacts/research/technical-web-midi-input-research-2026-03-26.md`.
+Users with a connected MIDI controller can tap rhythm training beats using any MIDI note-on event, automatically and alongside existing pointer/keyboard input. Progressive enhancement — the app works identically when MIDI is unavailable. Based on technical research in `docs/initiative-peach-web/technical-web-midi-input-research-2026-03-26/technical-web-midi-input-research-2026-03-26.md`.
 
 ## Requirements
 

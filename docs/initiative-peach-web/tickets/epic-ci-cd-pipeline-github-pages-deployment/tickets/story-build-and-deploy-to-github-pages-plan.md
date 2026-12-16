@@ -149,9 +149,9 @@ The `build-deploy` job must be added below the `quality-gate` job in this file.
 
 ### References
 
-- [Source: docs/planning-artifacts/epics.md#Epic 10] Story 10.2 acceptance criteria
-- [Source: docs/implementation-artifacts/10-1-ci-quality-gate.md] Previous story learnings, CI workflow design
-- [Source: docs/planning-artifacts/architecture.md#Infrastructure & Deployment] Trunk build process, static deployment
+- [Source: docs/initiative-peach-web/archive-v6/epics.md#Epic 10] Story 10.2 acceptance criteria
+- [Source: docs/initiative-peach-web/tickets/epic-ci-cd-pipeline-github-pages-deployment/tickets/story-ci-quality-gate-plan.md] Previous story learnings, CI workflow design
+- [Source: docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md#Infrastructure & Deployment] Trunk build process, static deployment
 - [Source: docs/project-context.md#Development Workflow Rules] Build commands, project structure
 - [Source: .github/workflows/ci.yml] Existing quality-gate job to extend
 - [Source: Trunk.toml] Build config with pre-build hook for synth-worklet
@@ -207,7 +207,7 @@ None — no issues encountered.
 - Modified: `web/src/components/pitch_comparison_view.rs` — `base_href()` for back link
 - Modified: `web/src/components/pitch_matching_view.rs` — `base_href()` for back link
 - Modified: `docs/project-context.md` — subpath deployment rules, new pitfalls
-- Modified: `docs/implementation-artifacts/sprint-status.yaml` — story status tracking
+- Modified: `docs/initiative-peach-web/archive-v6/sprint-status.yaml` — story status tracking
 
 ## Original epic criteria (v6 epics.md, Story 10.2)
 
