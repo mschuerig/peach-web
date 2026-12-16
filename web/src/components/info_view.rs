@@ -56,7 +56,7 @@ pub fn InfoView() -> impl IntoView {
                 })
             ></NavBar>
             <p class="text-sm text-gray-500 dark:text-gray-400 text-center -mt-2 mb-4">
-                {move_tr!("version-label", {"number" => "0.1.0"})}
+                {move_tr!("version-label", {"number" => env!("CARGO_PKG_VERSION")})}
             </p>
 
             <div class="mt-8 space-y-8">
