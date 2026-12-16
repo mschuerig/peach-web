@@ -1,4 +1,7 @@
 ---
+type: research
+title: "Research Report: Claude Code Plugins & Skills for Platform Knowledge"
+created: "2026-03-13"
 stepsCompleted: [1, 2, 3, 4, 5, 6]
 inputDocuments: []
 workflowType: 'research'

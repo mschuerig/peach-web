@@ -1,4 +1,7 @@
 ---
+type: research
+title: "Research Report: GitHub Pages Caching for Trunk-built Leptos WASM App"
+created: "2026-03-10"
 stepsCompleted: [1, 2, 3, 4, 5, 6]
 inputDocuments: []
 workflowType: 'research'

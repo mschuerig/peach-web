@@ -1,4 +1,7 @@
 ---
+type: ux-design
+title: "UX Design Specification peach-web"
+created: "2026-03-03"
 stepsCompleted: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 lastStep: 14
 status: complete

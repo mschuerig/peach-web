@@ -1,4 +1,7 @@
 ---
+type: research
+title: "Research Report: Claude Code Agent Skills for Rust/Leptos/Trunk/WASM development"
+created: "2026-06-21"
 stepsCompleted: [1, 2, 3, 4, 5, 6]
 inputDocuments: []
 workflowType: 'research'

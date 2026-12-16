@@ -1,4 +1,7 @@
 ---
+type: research
+title: "Research Report: Development Skills and Tools for peach-web"
+created: "2026-03-27"
 stepsCompleted: [1, 2, 3, 4, 5, 6]
 inputDocuments: []
 workflowType: 'research'

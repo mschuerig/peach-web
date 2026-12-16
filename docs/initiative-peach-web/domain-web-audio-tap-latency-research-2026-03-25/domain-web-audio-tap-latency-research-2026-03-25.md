@@ -1,4 +1,7 @@
 ---
+type: research
+title: "Low-Latency Tap Audio in Browser-Based Rhythm Training: Technical Research"
+created: "2026-03-25"
 stepsCompleted: [1, 2, 3, 4, 5, 6]
 inputDocuments: ['docs/future-work.md']
 workflowType: 'research'

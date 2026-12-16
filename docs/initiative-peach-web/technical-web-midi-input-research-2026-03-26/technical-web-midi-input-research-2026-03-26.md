@@ -1,4 +1,7 @@
 ---
+type: research
+title: "Web MIDI Input for Timing-Sensitive Ear Training: Technical Research"
+created: "2026-03-26"
 stepsCompleted: [1, 2, 3, 4, 5, 6]
 inputDocuments: []
 workflowType: 'research'

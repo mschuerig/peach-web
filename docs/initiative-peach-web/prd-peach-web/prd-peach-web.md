@@ -1,4 +1,7 @@
 ---
+type: prd
+title: "Product Requirements Document - peach-web"
+created: "2026-03-02"
 stepsCompleted:
   - step-01-init
   - step-02-discovery
