@@ -1,11 +1,12 @@
 //! Proleptic Gregorian calendar arithmetic counted in days from 1970-01-01.
 //!
-//! Every function accepts any input: out-of-range values yield `None` or are
-//! clamped, as documented, so callers parsing external data cannot panic here.
+//! The `pub(crate)` functions accept any input: out-of-range values yield
+//! `None` or are clamped, as documented, so callers parsing external data
+//! cannot panic here. The private helpers assume valid input.
 
 const EPOCH_YEAR: i64 = 1970;
 
-/// Last year accepted by [`days_before`] (every four-digit year).
+/// Last year accepted by [`days_from_date`] (every four-digit year).
 const MAX_YEAR: i64 = 9999;
 
 /// Day count of the last day of `MAX_YEAR` (9999-12-31).
@@ -47,7 +48,7 @@ fn days_before_month(year: i64, month: i64) -> i64 {
 /// Days from 1970-01-01 to the first day of `month` in `year`.
 ///
 /// `None` unless `1970 <= year <= 9999` and `1 <= month <= 12`.
-pub(crate) fn days_before(year: i64, month: i64) -> Option<i64> {
+fn days_before(year: i64, month: i64) -> Option<i64> {
     if (EPOCH_YEAR..=MAX_YEAR).contains(&year) && (1..=12).contains(&month) {
         Some(days_before_year(year) + days_before_month(year, month))
     } else {
@@ -55,9 +56,20 @@ pub(crate) fn days_before(year: i64, month: i64) -> Option<i64> {
     }
 }
 
+/// Days from 1970-01-01 to `year`-`month`-`day`.
+///
+/// `None` unless the date exists and `1970 <= year <= 9999`.
+pub(crate) fn days_from_date(year: i64, month: i64, day: i64) -> Option<i64> {
+    let start = days_before(year, month)?;
+    (1..=days_in_month(year, month))
+        .contains(&day)
+        .then_some(start + day - 1)
+}
+
 /// (year, month, day of month) of day `days` after 1970-01-01, for
-/// `0 <= days <= MAX_DAYS`. Terminates without panicking for any input.
+/// `0 <= days <= MAX_DAYS`. Loops once per year, so callers must range-check.
 fn civil_from_days(days: i64) -> (i64, i64, i64) {
+    debug_assert!((0..=MAX_DAYS).contains(&days), "day {days} out of range");
     let mut year = EPOCH_YEAR;
     let mut remaining = days;
     loop {
@@ -119,6 +131,15 @@ mod tests {
     }
 
     #[test]
+    fn test_days_from_date_validates_day() {
+        assert_eq!(days_from_date(2000, 2, 29), Some(11_016));
+        assert_eq!(days_from_date(2001, 2, 29), None);
+        assert_eq!(days_from_date(2026, 4, 31), None);
+        assert_eq!(days_from_date(2026, 1, 0), None);
+        assert_eq!(days_from_date(1969, 12, 31), None);
+    }
+
+    #[test]
     fn test_date_of_day_known_dates() {
         assert_eq!(date_of_day(0), Some((1970, 1, 1)));
         assert_eq!(date_of_day(30), Some((1970, 1, 31)));
@@ -126,6 +147,10 @@ mod tests {
         assert_eq!(date_of_day(11_016), Some((2000, 2, 29)));
         assert_eq!(date_of_day(11_017), Some((2000, 3, 1)));
         assert_eq!(date_of_day(MAX_DAYS), Some((MAX_YEAR, 12, 31)));
+        // 400-year rule: 2100 and 2200 are not leap years, 2400 is.
+        assert_eq!(days_from_date(2100, 2, 29), None);
+        assert_eq!(days_from_date(2200, 2, 29), None);
+        assert!(days_from_date(2400, 2, 29).is_some());
         assert_eq!(date_of_day(-1), None);
         assert_eq!(date_of_day(MAX_DAYS + 1), None);
     }
@@ -139,16 +164,15 @@ mod tests {
     }
 
     /// Every day from 1970 through 2100 round-trips through `date_of_day` and
-    /// `days_before`, and `month_start_of_day` finds its month's first day.
+    /// `days_from_date`, and `month_start_of_day` finds its month's first day.
     #[test]
     fn test_every_day_round_trips() {
         let end = days_before(2101, 1).unwrap();
         for days in 0..end {
             let (year, month, day) = date_of_day(days).unwrap();
             assert!((1..=days_in_month(year, month)).contains(&day));
-            let start = days_before(year, month).unwrap();
-            assert_eq!(start + day - 1, days);
-            assert_eq!(month_start_of_day(days), start);
+            assert_eq!(days_from_date(year, month, day), Some(days));
+            assert_eq!(month_start_of_day(days), days - (day - 1));
         }
     }
 }

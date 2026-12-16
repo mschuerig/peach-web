@@ -211,8 +211,12 @@ mod tests {
                 );
 
                 let back = DirectedInterval::between(target, reference).unwrap();
+                assert_eq!(target.transposed(back).unwrap(), reference);
                 assert_eq!(back.interval, up.interval);
-                if up.interval != Interval::Prime {
+                if up.interval == Interval::Prime {
+                    assert_eq!(up.direction, Direction::Up);
+                    assert_eq!(back.direction, Direction::Up);
+                } else {
                     assert_ne!(back.direction, up.direction);
                 }
             }

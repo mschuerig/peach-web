@@ -393,22 +393,6 @@ Single source of truth for all known pre-existing issues. Every finding has a un
 - **Description:** The function returns `0` (success) / `-1` (failure), but the return value only reflects `SoundFont::load`. In the `Ok(sf)` arm it does `let _ = synth.add_font(sf, true);` — discarding `add_font`'s `Result` — and then unconditionally returns `0`. So if parsing succeeds but registering the font fails, the JS caller receives a success code while no font is actually loaded, producing silent no-sound with no error signal. Low probability (a freshly-parsed `SoundFont` rarely fails to add), but the success return is dishonest about the outcome. (The other discarded `Result`s in this file — `send_event`, `select_bank` — are acceptable: an audio-thread worklet has no error channel and they don't feed a success return.)
 - **Recommendation:** Propagate the `add_font` result: on `Err`, return `-1` (and optionally log). Trivial, contained to this function. Note also (not tracked separately): `synth_new` leaks its `Box<Synth>` for the WASM-instance lifetime — acceptable since there is one synth per worklet and teardown discards the whole instance, but the asymmetry with `alloc`/`dealloc` is worth a clarifying comment.
 
-### PEF-058: `parse_iso8601_to_epoch` signals invalid input with `0.0`
-
-- **Status:** OPEN — corrupt timestamps are silently filed under 1970-01-01; no observed bad data.
-- **Surfaced:** `/simplify` review of the Verus experiment (2026-12-16)
-- **Location:** `domain/src/progress_timeline.rs` — `parse_iso8601_to_epoch`; callers `progress_timeline.rs` (`rebuild`, `add_record`), `web/src/bridge.rs:33,100`, `web/src/app.rs:205`.
-- **Description:** Too-short timestamps, months outside 1..=12 and years outside 1970..=9999 return `0.0`, which is also the valid timestamp `1970-01-01T00:00:00Z`. Unparseable fields fall back to defaults (year 1970, month 1, day 1, time 0), and day, hour, minute and second are not range-checked. `calendar::days_before` returns `Option`, but the function flattens it back into the sentinel.
-- **Recommendation:** Return `Option<f64>` (or parse once into a `Timestamp` newtype when records are deserialized) and let callers skip invalid records with a warning, as `app.rs` already does for non-finite values.
-
-### PEF-059: `app.rs` re-parses a record's timestamp once per matching discipline
-
-- **Status:** WONT-FIX — a few microseconds per thousand records; not measurable.
-- **Surfaced:** `/simplify` review of the Verus experiment (2026-12-16)
-- **Location:** `web/src/app.rs:203–205` — `for discipline in TrainingDiscipline::ALL` loop.
-- **Description:** `parse_iso8601_to_epoch(record.timestamp())` runs inside the discipline loop, so a record matching several disciplines is parsed several times.
-- **Recommendation:** Hoist the parse above the loop if this code is touched for other reasons, or as part of PEF-058.
-
 ### PEF-060: CI checks WASM compilation only when deploying
 
 - **Status:** OPEN — low risk with trunk-based commits to `main`; a WASM break fails `build-deploy` before anything deploys.
@@ -416,3 +400,19 @@ Single source of truth for all known pre-existing issues. Every finding has a un
 - **Location:** `.github/workflows/ci.yml` — `quality-gate` job.
 - **Description:** `quality-gate` runs fmt, clippy and tests on the host target only. `trunk build` for `wasm32-unknown-unknown` runs only in `build-deploy` on pushes to `main`. A dependency that fails to compile for WASM, or a large size jump, is caught only at deploy time, and WASM size is not tracked at all.
 - **Recommendation:** Add `cargo check -p web --target wasm32-unknown-unknown` to `quality-gate`; consider recording the `.wasm` size in the job summary.
+
+### PEF-061: Timestamps are validated where records are used, not where they enter
+
+- **Status:** OPEN — invalid records are skipped with a warning wherever they are used; no observed bad data.
+- **Surfaced:** `/simplify` review of the `Option` timestamp parser (2026-12-17)
+- **Location:** `web/src/adapters/csv_export_import.rs` — the five `parse_*_row` functions copy the timestamp field unchecked; consumers `progress_timeline.rs` (`rebuild`, `add_record`), `web/src/bridge.rs` (`update_profile`, `add_metric`), `web/src/app.rs` (profile hydration).
+- **Description:** `parse_iso8601_to_epoch` returns `None` for invalid timestamps, and each consumer skips such records itself. A malformed timestamp from a CSV import is still stored in IndexedDB, and startup parses every record twice (profile hydration and `ProgressTimeline::rebuild`), warning twice for a bad one.
+- **Recommendation:** Validate the timestamp in the CSV `parse_*_row` functions so invalid rows are reported and skipped on import (small). Longer term, parse once when records are constructed or deserialized (e.g. a `Timestamp` newtype with an infallible `timestamp_secs()`), so the ports take `f64` and the consumer checks and re-parsing disappear.
+
+### PEF-062: `ProgressTimeline::add_record` has no production caller
+
+- **Status:** OPEN — dead code outside tests.
+- **Surfaced:** `/simplify` review of the `Option` timestamp parser (2026-12-17)
+- **Location:** `domain/src/progress_timeline.rs` — `ProgressTimeline::add_record`.
+- **Description:** Live updates reach the timeline through `TimelinePort::add_metric` → `add_metric_for_discipline` in `web/src/bridge.rs`; only tests call `add_record`. Two incremental paths exist, one of them unused.
+- **Recommendation:** Remove `add_record` (moving its tests to `add_metric_for_discipline`), or route `TimelinePort` through it so a single incremental path remains.

@@ -30,7 +30,10 @@ impl ProfileUpdating for ProfilePort {
         value: f64,
         is_correct: bool,
     ) {
-        let timestamp_secs = parse_iso8601_to_epoch(timestamp);
+        let Some(timestamp_secs) = parse_iso8601_to_epoch(timestamp) else {
+            log::warn!("Skipping profile update with invalid timestamp: {timestamp:?}");
+            return;
+        };
         let point = MetricPoint::new(timestamp_secs, value);
         self.0.borrow_mut().add_point(key, point, is_correct);
     }
@@ -97,7 +100,10 @@ pub(crate) fn compute_start_of_today() -> f64 {
 
 impl ProgressTimelineUpdating for TimelinePort {
     fn add_metric(&mut self, discipline: TrainingDiscipline, timestamp: &str, value: f64) {
-        let timestamp_secs = parse_iso8601_to_epoch(timestamp);
+        let Some(timestamp_secs) = parse_iso8601_to_epoch(timestamp) else {
+            log::warn!("Skipping timeline metric with invalid timestamp: {timestamp:?}");
+            return;
+        };
         let start_of_today = compute_start_of_today();
         self.0.borrow_mut().add_metric_for_discipline(
             discipline,

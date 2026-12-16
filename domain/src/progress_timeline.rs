@@ -191,7 +191,9 @@ impl ProgressTimeline {
         let mut points: Vec<(f64, f64, TrainingDiscipline)> = Vec::new();
 
         for record in records {
-            let ts = parse_iso8601_to_epoch(record.timestamp());
+            let Some(ts) = record_epoch(record) else {
+                continue;
+            };
             for discipline in TrainingDiscipline::ALL {
                 if let Some((m, _key)) = discipline.extract_metric_and_key(record) {
                     points.push((ts, m, discipline));
@@ -265,7 +267,9 @@ impl ProgressTimeline {
 
     /// Incrementally update from a new training record of any type.
     pub fn add_record(&mut self, record: &TrainingRecord, start_of_today: f64) {
-        let ts = parse_iso8601_to_epoch(record.timestamp());
+        let Some(ts) = record_epoch(record) else {
+            return;
+        };
         for discipline in TrainingDiscipline::ALL {
             if let Some((m, _key)) = discipline.extract_metric_and_key(record)
                 && let Some(state) = self.disciplines.get_mut(&discipline)
@@ -439,29 +443,43 @@ fn epoch_to_month_start(epoch: f64) -> f64 {
     calendar::month_start_of_day(days) as f64 * SECS_PER_DAY
 }
 
-/// Parse a simplified ISO 8601 timestamp to epoch seconds.
-/// Expected format: "YYYY-MM-DDTHH:MM:SSZ" or similar.
-/// Ignores leap seconds. Returns `0.0` for timestamps that are too short or
-/// not ASCII, or have a month outside 1..=12 or a year outside 1970..=9999.
-pub fn parse_iso8601_to_epoch(timestamp: &str) -> f64 {
-    // ASCII-only also makes the byte-range slicing below panic-free.
-    if timestamp.len() < 19 || !timestamp.is_ascii() {
-        return 0.0;
+/// The record's timestamp in epoch seconds; `None` (with a warning) if invalid.
+fn record_epoch(record: &TrainingRecord) -> Option<f64> {
+    let epoch = parse_iso8601_to_epoch(record.timestamp());
+    #[cfg(feature = "training-log")]
+    if epoch.is_none() {
+        log::warn!(
+            "ProgressTimeline: skipping record with invalid timestamp {:?}",
+            record.timestamp()
+        );
     }
+    epoch
+}
 
-    let year: i64 = timestamp[0..4].parse().unwrap_or(1970);
-    let month: i64 = timestamp[5..7].parse().unwrap_or(1);
-    let day: i64 = timestamp[8..10].parse().unwrap_or(1);
-    let hour: i64 = timestamp[11..13].parse().unwrap_or(0);
-    let min: i64 = timestamp[14..16].parse().unwrap_or(0);
-    let sec: i64 = timestamp[17..19].parse().unwrap_or(0);
-
-    let Some(days) = calendar::days_before(year, month) else {
-        return 0.0;
+/// Parse a simplified ISO 8601 timestamp ("YYYY-MM-DDTHH:MM:SS…") to epoch
+/// seconds (UTC; anything after the seconds, such as a fraction or `Z`, is
+/// ignored, and so are leap seconds).
+///
+/// `None` unless the string is ASCII, every field is plain digits, the date
+/// exists in 1970..=9999, and the time is within 00:00:00..=23:59:59.
+pub fn parse_iso8601_to_epoch(timestamp: &str) -> Option<f64> {
+    let bytes = timestamp.as_bytes();
+    if bytes.len() < 19 || !bytes.is_ascii() {
+        return None;
+    }
+    let field = |start: usize, len: usize| -> Option<i64> {
+        let digits = &bytes[start..start + len];
+        digits
+            .iter()
+            .all(u8::is_ascii_digit)
+            .then(|| digits.iter().fold(0, |n, d| n * 10 + i64::from(d - b'0')))
     };
-    let days = days + day - 1;
-
-    days as f64 * SECS_PER_DAY + (hour * 3600 + min * 60 + sec) as f64
+    let (hour, min, sec) = (field(11, 2)?, field(14, 2)?, field(17, 2)?);
+    if hour > 23 || min > 59 || sec > 59 {
+        return None;
+    }
+    let days = calendar::days_from_date(field(0, 4)?, field(5, 2)?, field(8, 2)?)?;
+    Some(days as f64 * SECS_PER_DAY + (hour * 3600 + min * 60 + sec) as f64)
 }
 
 #[cfg(test)]
@@ -495,7 +513,7 @@ mod tests {
 
     // Start of today: 2026-03-06T00:00:00Z
     fn today_epoch() -> f64 {
-        parse_iso8601_to_epoch("2026-03-06T00:00:00Z")
+        parse_iso8601_to_epoch("2026-03-06T00:00:00Z").unwrap()
     }
 
     /// Uses the calendar under test; `calendar.rs` checks it independently
@@ -689,7 +707,7 @@ mod tests {
         assert_eq!(buckets[0].bucket_size, BucketSize::Month);
         assert_eq!(buckets[0].record_count, 2);
 
-        let jan1 = parse_iso8601_to_epoch("2026-01-01T00:00:00Z");
+        let jan1 = parse_iso8601_to_epoch("2026-01-01T00:00:00Z").unwrap();
         assert!((buckets[0].period_start - jan1).abs() < 1.0);
     }
 
@@ -917,42 +935,79 @@ mod tests {
     // --- ISO 8601 parser ---
 
     proptest::proptest! {
-        /// Timestamps come from imported CSV files and storage: no input may panic.
-        #[test]
-        fn test_parse_iso8601_never_panics(timestamp in ".{0,40}") {
-            let epoch = parse_iso8601_to_epoch(&timestamp);
-            proptest::prop_assert!(epoch.is_finite());
-        }
+            /// Timestamps come from imported CSV files and storage: no input may
+            /// panic. The second generator keeps inputs ASCII and timestamp-shaped
+            /// so they get past the length and ASCII checks into field parsing.
+            #[test]
+            fn test_parse_iso8601_never_panics(
+                timestamp in proptest::prop_oneof![".{0,40}", "[0-9+ -]{4}-[0-9+ -]{2}-[0-9+ -]{2}T[0-9+ -]{2}:[0-9+ -]{2}:[0-9+ -]{2}[Z0-9.:+-]{0,8}"],
+            ) {
+                let epoch = parse_iso8601_to_epoch(&timestamp);
+                proptest::prop_assert!(epoch.is_none_or(f64::is_finite));
+            }
 
-        /// Every valid timestamp lands in the month it names.
-        #[test]
-        fn test_parse_iso8601_month_start_matches_named_month(
-            year in 1970..=9999i64,
-            month in 1..=12i64,
-            day in 1..=28i64,
-            hour in 0..24i64,
-            minute in 0..60i64,
-        ) {
-            let timestamp = format!("{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:00Z");
-            let month_start = format!("{year:04}-{month:02}-01T00:00:00Z");
-            proptest::prop_assert_eq!(
-                epoch_to_month_start(parse_iso8601_to_epoch(&timestamp)),
-                parse_iso8601_to_epoch(&month_start)
-            );
+            /// Every valid timestamp lands in the month it names, including the
+            /// last second of the month.
+            #[test]
+            fn test_parse_iso8601_month_start_matches_named_month(
+                year in 1970..=9999i64,
+                month in 1..=12i64,
+                day in 1..=31i64,
+                hour in 0..24i64,
+                minute in 0..60i64,
+                second in 0..60i64,
+            ) {
+    proptest::prop_assume!(calendar::days_from_date(year, month, day).is_some());
+                let timestamp =
+                    format!("{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:{second:02}Z");
+                let month_start = format!("{year:04}-{month:02}-01T00:00:00Z");
+                proptest::prop_assert_eq!(
+                    epoch_to_month_start(parse_iso8601_to_epoch(&timestamp).unwrap()),
+                    parse_iso8601_to_epoch(&month_start).unwrap()
+                );
+            }
         }
-    }
 
     #[test]
     fn test_parse_iso8601_rejects_non_ascii() {
         // test_parse_iso8601_never_panics found byte ranges splitting characters.
-        assert_eq!(parse_iso8601_to_epoch("2026-0\u{e9}-01T00:00:00Z"), 0.0);
-        assert_eq!(parse_iso8601_to_epoch("2026-01-01T00:00:00Z\u{1F600}"), 0.0);
+        assert_eq!(parse_iso8601_to_epoch("2026-0\u{e9}-01T00:00:00Z"), None);
+        assert_eq!(
+            parse_iso8601_to_epoch("2026-01-01T00:00:00Z\u{1F600}"),
+            None
+        );
     }
 
     #[test]
-    fn test_parse_iso8601_year_outside_supported_range_returns_zero() {
-        assert_eq!(parse_iso8601_to_epoch("1969-05-01T00:00:00Z"), 0.0);
-        assert!(parse_iso8601_to_epoch("9999-12-31T23:59:59Z") > 0.0);
+    fn test_parse_iso8601_rejects_malformed_fields() {
+        for timestamp in [
+            "abcd-05-01T00:00:00Z", // non-digit year (used to become 1970)
+            "2026-+5-01T00:00:00Z", // signed month
+            "2026-05--1T00:00:00Z", // signed day
+            "1970-01-00T00:00:00Z", // day 0 (used to give a pre-1970 epoch)
+            "2026-02-31T00:00:00Z", // day not in month
+            "2026-05-01T24:00:00Z",
+            "2026-05-01T23:60:00Z",
+            "2026-05-01T23:59:60Z",
+            "2026-05-01T-1:00:00Z",
+            "2026-05-01",
+        ] {
+            assert_eq!(parse_iso8601_to_epoch(timestamp), None, "{timestamp}");
+        }
+        assert_eq!(
+            parse_iso8601_to_epoch("2026-03-04T14:30:00.123Z"),
+            parse_iso8601_to_epoch("2026-03-04T14:30:00Z")
+        );
+    }
+
+    #[test]
+    fn test_parse_iso8601_year_outside_supported_range_returns_none() {
+        assert_eq!(parse_iso8601_to_epoch("1969-05-01T00:00:00Z"), None);
+        assert_eq!(parse_iso8601_to_epoch("0000-05-01T00:00:00Z"), None);
+        assert_eq!(
+            parse_iso8601_to_epoch("9999-12-31T23:59:59Z"),
+            Some(253_402_300_799.0) // `date -u -r 253402300799`
+        );
     }
 
     #[test]
@@ -960,25 +1015,25 @@ mod tests {
         assert_eq!(epoch_to_month_start(-10.0 * SECS_PER_DAY), 0.0);
         assert_eq!(
             epoch_to_month_start(f64::MAX),
-            parse_iso8601_to_epoch("9999-12-01T00:00:00Z")
+            parse_iso8601_to_epoch("9999-12-01T00:00:00Z").unwrap()
         );
     }
 
     #[test]
-    fn test_parse_iso8601_invalid_month_returns_zero() {
+    fn test_parse_iso8601_invalid_month_returns_none() {
         // Months 14..=99 used to index past the month table and panic.
-        assert_eq!(parse_iso8601_to_epoch("2026-14-01T00:00:00Z"), 0.0);
-        assert_eq!(parse_iso8601_to_epoch("2026-99-01T00:00:00Z"), 0.0);
-        assert_eq!(parse_iso8601_to_epoch("2026-13-01T00:00:00Z"), 0.0);
-        assert_eq!(parse_iso8601_to_epoch("2026-00-01T00:00:00Z"), 0.0);
+        assert_eq!(parse_iso8601_to_epoch("2026-14-01T00:00:00Z"), None);
+        assert_eq!(parse_iso8601_to_epoch("2026-99-01T00:00:00Z"), None);
+        assert_eq!(parse_iso8601_to_epoch("2026-13-01T00:00:00Z"), None);
+        assert_eq!(parse_iso8601_to_epoch("2026-00-01T00:00:00Z"), None);
     }
 
     #[test]
     fn test_parse_iso8601() {
-        let epoch = parse_iso8601_to_epoch("1970-01-01T00:00:00Z");
+        let epoch = parse_iso8601_to_epoch("1970-01-01T00:00:00Z").unwrap();
         assert_eq!(epoch, 0.0);
 
-        let epoch2 = parse_iso8601_to_epoch("1970-01-02T00:00:00Z");
+        let epoch2 = parse_iso8601_to_epoch("1970-01-02T00:00:00Z").unwrap();
         assert_eq!(epoch2, 86400.0);
     }
 
@@ -1068,10 +1123,10 @@ mod tests {
 
     #[test]
     fn test_floor_to_day() {
-        let today = parse_iso8601_to_epoch("2026-03-06T00:00:00Z");
-        let ts = parse_iso8601_to_epoch("2026-03-04T15:30:00Z");
+        let today = parse_iso8601_to_epoch("2026-03-06T00:00:00Z").unwrap();
+        let ts = parse_iso8601_to_epoch("2026-03-04T15:30:00Z").unwrap();
         let floored = floor_to_day(ts, today);
-        let expected = parse_iso8601_to_epoch("2026-03-04T00:00:00Z");
+        let expected = parse_iso8601_to_epoch("2026-03-04T00:00:00Z").unwrap();
         assert!(
             (floored - expected).abs() < 1.0,
             "Expected {}, got {}",
@@ -1083,8 +1138,8 @@ mod tests {
     #[test]
     fn test_epoch_to_month_start() {
         assert_eq!(
-            epoch_to_month_start(parse_iso8601_to_epoch("2026-01-15T12:00:00Z")),
-            parse_iso8601_to_epoch("2026-01-01T00:00:00Z")
+            epoch_to_month_start(parse_iso8601_to_epoch("2026-01-15T12:00:00Z").unwrap()),
+            parse_iso8601_to_epoch("2026-01-01T00:00:00Z").unwrap()
         );
     }
 }
