@@ -485,6 +485,7 @@ fn year_month_to_epoch(year: i64, month: i64) -> f64 {
 
 /// Parse a simplified ISO 8601 timestamp to epoch seconds.
 /// Expected format: "YYYY-MM-DDTHH:MM:SSZ" or similar.
+/// Returns `0.0` for timestamps that are too short or have a month outside 1..=12.
 pub fn parse_iso8601_to_epoch(timestamp: &str) -> f64 {
     // Simple parser for "YYYY-MM-DDTHH:MM:SSZ"
     if timestamp.len() < 19 {
@@ -493,6 +494,9 @@ pub fn parse_iso8601_to_epoch(timestamp: &str) -> f64 {
 
     let year: i64 = timestamp[0..4].parse().unwrap_or(1970);
     let month: i64 = timestamp[5..7].parse().unwrap_or(1);
+    if !(1..=12).contains(&month) {
+        return 0.0;
+    }
     let day: i64 = timestamp[8..10].parse().unwrap_or(1);
     let hour: i64 = timestamp[11..13].parse().unwrap_or(0);
     let min: i64 = timestamp[14..16].parse().unwrap_or(0);
@@ -992,6 +996,15 @@ mod tests {
     }
 
     // --- ISO 8601 parser ---
+
+    #[test]
+    fn test_parse_iso8601_invalid_month_returns_zero() {
+        // Months 14..=99 used to index past the month table and panic.
+        assert_eq!(parse_iso8601_to_epoch("2026-14-01T00:00:00Z"), 0.0);
+        assert_eq!(parse_iso8601_to_epoch("2026-99-01T00:00:00Z"), 0.0);
+        assert_eq!(parse_iso8601_to_epoch("2026-13-01T00:00:00Z"), 0.0);
+        assert_eq!(parse_iso8601_to_epoch("2026-00-01T00:00:00Z"), 0.0);
+    }
 
     #[test]
     fn test_parse_iso8601() {
