@@ -1,9 +1,9 @@
 <!-- bmad:context -->
-<!-- Verified 2026-12-16 against 06d00cf. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
+<!-- Verified 2026-12-16 against aabdfaa. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
 
 ## peach-web
 
-Ear-training web app, the web sibling of the iOS app in `../peach-ios`. Rust workspace built to WASM with Trunk: `domain/` (pure Rust, no browser dependencies), `web/` (Leptos 0.8 CSR + browser APIs), `synth-worklet/` (SoundFont AudioWorklet). Planning uses BMad v7 (`bmad` for help and next steps, `bmad-build` to implement a story); epics and stories are still in the v6 layout under `docs/planning-artifacts/` and `docs/implementation-artifacts/` (`sprint-status.yaml`).
+Ear-training web app, the web sibling of the iOS app in `../peach-ios`. Rust workspace built to WASM with Trunk: `domain/` (pure Rust, no browser dependencies), `web/` (Leptos 0.8 CSR + browser APIs), `synth-worklet/` (SoundFont AudioWorklet). Planning uses BMad v7 (`bmad` for help and next steps, `bmad-build` to implement a story, `bmad-agent-po` for tickets). The active initiative is `docs/initiative-peach-web/`: PRD, architecture and UX spec in their own folders, epics and stories under `tickets/` (entries in `tickets.toml`, status in each story's `*-plan.md`), v6 sources in `archive-v6/`. `uv run _bmad/method/scripts/tickets.py --project-root . status docs/initiative-peach-web` shows the board.
 
 ## Policy
 

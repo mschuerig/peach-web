@@ -27,7 +27,7 @@ Key functional requirements:
 | FR7 | Trend analysis | Detects improving/stable/declining performance over time |
 | FR8 | Profile visualization | Piano keyboard with confidence band overlay |
 
-Full requirements: `docs/planning-artifacts/prd.md`
+Full requirements: `docs/initiative-peach-web/prd-peach-web/prd-peach-web.md`
 
 ### 1.2 Quality Goals
 

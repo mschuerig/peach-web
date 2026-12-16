@@ -12,7 +12,7 @@ Peach is a pitch discrimination ear training web app. It helps musicians improve
 
 Peach is in **active early development**. The core training loop, adaptive algorithm, and profile system are implemented and functional.
 
-Known rough edges include a profile visualization that needs redesign, no onboarding for new users, and several UX improvements still in progress. See [future-work.md](docs/implementation-artifacts/future-work.md) for the full list of planned improvements.
+Known rough edges include a profile visualization that needs redesign, no onboarding for new users, and several UX improvements still in progress. See [future-work.md](docs/future-work.md) for the full list of planned improvements.
 
 ## Philosophy
 

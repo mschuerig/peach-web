@@ -321,7 +321,7 @@ After completing a code review, check whether any HIGH or MEDIUM finding reflect
 Before writing code that uses an API, pattern, or browser feature you have not already used in this codebase, STOP and follow these steps:
 
 1. **Search the codebase first.** Use `Grep` to find existing usage of the type, function, or pattern. If there is a working example, follow it exactly.
-2. **Read project docs.** Check `project-context.md` (this file), `docs/planning-artifacts/architecture.md`, and `docs/ios-reference/domain-blueprint.md` for relevant rules or prior decisions.
+2. **Read project docs.** Check `project-context.md` (this file), `docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md`, and `docs/ios-reference/domain-blueprint.md` for relevant rules or prior decisions.
 3. **Read upstream docs.** For Leptos, `web-sys`, `wasm-bindgen`, or any crate API, read the official documentation (use `WebFetch` on docs.rs or the crate's guide). Do not guess at API signatures, lifetime requirements, or behavioral contracts.
 4. **Search for known issues.** If the pattern involves browser APIs (Web Audio, IndexedDB, AudioWorklet) or WASM-specific constraints, use `WebSearch` to find authoritative examples and known pitfalls.
 5. **Only then write the implementation.** If after research you are still uncertain, state your uncertainty and ask the user before proceeding.
@@ -349,7 +349,7 @@ Never blame caching, console filters, or pre-existing conditions without evidenc
 - Read this file before implementing any code
 - Follow ALL rules exactly as documented
 - When in doubt, prefer the more restrictive option
-- Refer to `docs/planning-artifacts/architecture.md` for full architectural details
+- Refer to `docs/initiative-peach-web/architecture-peach-web/architecture-peach-web.md` for full architectural details
 - Refer to `docs/ios-reference/domain-blueprint.md` for exact domain type definitions and algorithms
 
 **For Humans:**
