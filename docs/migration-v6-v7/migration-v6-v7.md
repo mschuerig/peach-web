@@ -1,7 +1,7 @@
 ---
 type: migration
 title: "BMad Method v6 → v7: peach-web planning and implementation artifacts"
-status: approved
+status: done
 created: 2026-12-16
 ---
 
@@ -214,6 +214,42 @@ Outside the moved files — listed for the user, never edited by the migration:
 - `core.output_folder` stays `{project-root}/docs`.
 - No `_bmad/custom/` override names a moved path; `modules.tea.test_artifacts` (`docs/test-artifacts`) lies outside the planning folder.
 
+## Execution
+
+Commits on `main` (not pushed): b19421a plan; d9a51d7 step 7 (documents); 166096c step 8 (ticket tree, plans); 52ba3b8 step 11 (loose implementation files); 0fcc2f5 step 13 (path rewrites); e6e4a35 step 14 (backlog/, archive/); this record and the PEF-052 cross-reference in the final commit. Steps 6 (workspace), 9 (spec folders with `stories.yaml`), 10 (pre-release spec folders) and 12 (what stays in place, listed above) changed nothing.
+
+Notes from execution:
+
+- Two research reports had the generic title "Research Report: technical"; their new `title:` frontmatter uses their `research_topic` instead.
+- Entry `description` lines carry the v6 "I want" sentence (`Intent (v6): …`); `verify` lines are the first When/Then of the `epics.md` criteria, else the first acceptance criterion of the story file. Both are mechanical; the plans hold the full criteria.
+- Six foundation entries cite no PRD FR and have empty `covers`: 1.1 project scaffold, 1.2 domain value types, 1.4 app shell, 1.10 code quality review, 5.2 SoundFont audio, 6.4 service worker (they serve constraints C1–C16, not an FR). FR8 (adaptive algorithm) is cited by no story's criteria; it is assigned to 1.3 "Perceptual Profile & Adaptive Algorithm" by hand. Epic 22's entries cover R1–R3 (FR50–FR52) by hand, from their titles.
+- Story 7.0a and 7.0b keep their letter ids (`id = "0a"`, `"0b"`).
+- Plan build types: 70 feature, 9 refactor, 3 bugfix, 3 chore, inferred from each story's slug and title.
+- `docs/implementation-artifacts/` holds no files and is no longer tracked; it remains on disk only because Claude Code's untracked `.claude/.cc-writes/` folder sits inside it (as in `docs/` and the initiative). Delete it by hand if you like.
+- `tickets.py status` lists the 6 research reports, the readiness report and `archive-v6/epics.md` under `unadopted_runs`: documents moved in whole, adopted by no ticket. Expected.
+- Decision D: PEF-052 in `docs/pre-existing-findings.md` gained a **Ticket:** line naming story 20.1.
+
+Missing baselines: every plan. No v6 story file recorded a `baseline_revision`, and none was inferred from git.
+
+Paths already dead in v6 (left as they were, not counted as failures): `docs/implementation-artifacts/tech-spec-rename-comparison-to-pitch-comparison.md` and `docs/../tech-spec-settings-sound-source-preview.md` (both name files in the peach-ios repo); `docs/arc42.md`, `docs/domain-blueprint.md`, `docs/peach-web-prd.md`, `docs/peach-web-ux-spec.md` (peach-ios paths); and URL fragments the path search also matched (MDN `docs/Web/API/…`, Anthropic `docs/en/…`, workbox, wasm-bindgen).
+
+References outside the store, for the user to update: `AGENTS.md:6`; `README.md:15` (link already dead in v6; the file is `docs/future-work.md`); `docs/project-context.md:324` and `:352` (`docs/planning-artifacts/architecture.md`); `docs/arc42-architecture.md:30` (`docs/planning-artifacts/prd.md`). `docs/ios-reference/domain-blueprint.md:7` and `docs/ios-reference/peach-web-ux-spec.md:6` name peach-ios paths and stay.
+
 ## Checklist results
 
-Recorded after step 15.
+| # | Item | Result |
+|---|---|---|
+| 1 | Every v6 source file is under the initiative, `backlog/` or `archive/`, or listed as left in place | Pass — 119 source files, each traced through a git rename to an existing path |
+| 2 | Moved document folders keep their names and files, each with a main file; `initiative-peach-web/`, `backlog/`, `archive/` exist | Pass — 10 document folders, each with `<folder>.md`; `backlog/.gitkeep`, `archive/.gitkeep` |
+| 3 | Dated or numbered versions all present | Pass — no versioned duplicates existed |
+| 4 | `tickets.py status` exits 0; counts match the archived tracking | Pass — exit 0, no problems; 87 entries (84 done, 1 dropped, 2 planned) = 87 v6 story keys, 2 backlog |
+| 5 | One entry per story, one plan per build record, no epic story files; `find` returns each plan | Pass — 87 entries, 85 plans each joined by `ticket`, 20.1/20.2 folded with files in `archive-v6/`; no other files in any `tickets/` folder |
+| 6 | Plans have a build type and mapped status; done stays done, review stays in-review unless decided; baselines disclosed; retrospective has `epic`, only an evidenced verdict, no ticket type | Pass — 9.1 `done` and 8.8 `dropped` by decisions B and C; no baselines (disclosed above); retrospective frontmatter `epic`, `date`, no verdict |
+| 7 | Epic `covers` ⊂ initiative Requirements; entry `covers` ⊂ epic Requirements; every coverage-map FR has an entry | Pass — no stray ids; FR1–FR49 each covered (FR8 by hand), FR50–FR52 by epic 22 |
+| 8 | No `spec-<slug>/` folder with `spec-<slug>.md` remains; no stray `CAP-` ids | Pass — none existed |
+| 9 | Every live path resolves from its folder; archived and in-place files unchanged | Pass — 73 files rewritten plus 5 hand fixes; the remaining dead paths were dead in v6 (listed above) |
+| 10 | `config.user.toml` names the active initiative; `core.output_folder` resolves to the store | Pass — `initiative-peach-web`, `{project-root}/docs` |
+| 11 | Module config keys whose folder moved name the new location | Pass — none moved (`modules.tea.test_artifacts` is `docs/test-artifacts`, outside the planning folder) |
+| 12 | Store under git as answered; no file in two repositories | Pass — single repository (`workspace`: no) |
+| 13 | Backup holds every pre-migration file; no commit includes it | Pass — 131 files under `docs/` plus `_bmad/`; `git log --all` names no backup path |
+| 14 | The plan records every question, answer, reason, the backup path and each result | Pass — this document |
