@@ -401,7 +401,7 @@ dependencies = [
 
 [[package]]
 name = "domain"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "cargo-husky",
  "log",
@@ -2022,7 +2022,7 @@ dependencies = [
 
 [[package]]
 name = "synth-worklet"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "oxisynth",
 ]
@@ -2512,7 +2512,7 @@ dependencies = [
 
 [[package]]
 name = "web"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "cargo-husky",
  "console_error_panic_hook",
