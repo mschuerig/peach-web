@@ -21,14 +21,13 @@ _This file contains critical rules and patterns that AI agents must follow when 
 | Rust | stable (latest) | Language — domain + web crates |
 | Leptos | 0.8.x | UI framework (CSR mode, fine-grained signals) |
 | Trunk | latest | WASM bundler, dev server, asset pipeline |
-| Tailwind CSS | 3.x or 4.x | Utility-first styling |
+| Tailwind CSS | 4.x (`Trunk.toml`) | Utility-first styling |
 | `wasm-bindgen` | latest | Rust-WASM-JS interop |
 | `wasm-bindgen-futures` | latest | Async futures on browser microtask queue |
 | `web-sys` | latest | Direct Web API bindings (Web Audio, IndexedDB) |
 | `gloo-timers` | latest | Browser timer abstractions |
 | `serde` + `serde_json` | latest | Serialization (storage, future export) |
 | `thiserror` | latest | Error types (domain crate only) |
-| `anyhow` | latest | Error aggregation (web crate only) |
 | OxiSynth | latest | SoundFont synthesis (Phase 2+) |
 | `leptos_router` | 0.8.x | Client-side routing |
 | Web MIDI API | — | MIDI controller input (progressive enhancement, not required) |
@@ -39,7 +38,7 @@ _This file contains critical rules and patterns that AI agents must follow when 
 - `web-sys` features are opt-in — enable only the specific Web APIs needed (e.g. `AudioContext`, `OscillatorNode`, `GainNode`, `IdbDatabase`)
 - No `tokio` — the only async runtime is `wasm-bindgen-futures`
 - Compile target: `wasm32-unknown-unknown`
-- `thiserror` in domain crate only; `anyhow` in web crate only — never mix
+- `thiserror` in the domain crate only
 
 ## Critical Implementation Rules
 
@@ -87,7 +86,7 @@ _This file contains critical rules and patterns that AI agents must follow when 
 **Reactivity & Signals:**
 
 - `RwSignal` when both read and write needed; `ReadSignal`/`WriteSignal` to restrict access
-- Signal setters (`.set()`) for domain-related signals happen ONLY inside the `UIObserver` bridge — components never call `.set()` on domain signals
+- Signals that mirror session state are written ONLY by re-reading the session (e.g. a view's `sync_session_to_signals`) — never set one to a value the session does not hold
 - Signal naming mirrors domain state: `session_state`, `show_feedback`, `is_last_correct`
 - Loading state signals: `is_profile_loaded: RwSignal<bool>`, `soundfont_status: RwSignal<SoundFontStatus>` (enum: `Loading`, `Ready`, `Failed`)
 - Context shadowing: `use_context` is type-based. Multiple `RwSignal<bool>` contexts shadow each other — only the last `provide_context` call wins. Always wrap in newtypes (e.g. `struct IsProfileLoaded(pub RwSignal<bool>)`)
@@ -100,18 +99,17 @@ _This file contains critical rules and patterns that AI agents must follow when 
 - No prop drilling beyond one level — use Leptos context providers for deeply nested data
 - One view component per route, composing smaller custom components
 
-**Domain-UI Bridge (UIObserver):**
+**Domain-UI Bridge (ports + session sync):**
 
-- `UIObserver` implements domain observer traits, translates domain events into Leptos signal updates
-- This is the ONLY bridge between domain state and UI reactivity
-- Data flow: Leptos event handler → domain method → observer notification → UIObserver writes signal → Leptos re-renders
-- Components are read-only consumers of signals — they trigger domain methods but never mutate domain state
+- Domain sessions own training state; results leave the domain through the port traits in `domain/src/ports.rs` (`ProfileUpdating`, `TrainingRecordPersisting`, `ProgressTimelineUpdating`), implemented in `web/src/bridge.rs`
+- Data flow: Leptos event handler → session method → session updates its state and calls the ports → view syncs its signals from the session → Leptos re-renders
+- Components trigger session methods but never mutate domain state themselves
 
 **Routing:**
 
 - `leptos_router` with URL-based routes, hub-and-spoke model
 - Start page is root `/`, all views one level deep
-- Routes: `/`, `/training/pitch-discrimination`, `/training/pitch-matching`, `/profile`, `/settings`, `/info`
+- Routes: `/`, `/training/pitch-discrimination`, `/training/pitch-matching`, `/training/rhythm-offset-detection`, `/training/continuous-rhythm-matching`, `/profile`, `/settings`, `/info`
 - Interval mode via query parameter: `?intervals=<codes>` (e.g., `?intervals=M3u,M3d,m6u,M6d` where each code encodes interval quality, size, and direction u/d)
 
 **AudioContext Lifecycle:**
@@ -181,7 +179,7 @@ _This file contains critical rules and patterns that AI agents must follow when 
 **Linting:**
 
 - `cargo clippy` enforces idiomatic Rust — run before every commit
-- Code review via `/bmad-bmm-code-review` verifies blueprint adherence
+- Code review via `bmad-code-review` verifies blueprint adherence
 
 ### Development Workflow Rules
 
@@ -227,19 +225,17 @@ _This file contains critical rules and patterns that AI agents must follow when 
 - DO NOT put browser dependencies in the `domain` crate — no `web-sys`, `wasm-bindgen`, or `leptos`
 - DO NOT swallow errors — `let _ = store.save(record);` violates NFR8 (no silent data loss)
 - DO NOT use `f32` for cent, frequency, or statistical values — `f64` everywhere
-- DO NOT call `.set()` on domain signals from components — only `UIObserver` writes domain signals
+- DO NOT set session-mirroring signals to values the session does not hold — sync them from the session state
 - DO NOT add gamification, scores, streaks, or session summaries — "training, not testing" philosophy
 - DO NOT add onboarding, tutorials, or "welcome back" messages — the UX is intentionally sparse
 - DO NOT put business logic in view components — views are pure presentation. Constants, data transformations, persistence calls, encoding/decoding, and orchestration belong in domain types or adapter modules. Views only declare signals, wire event handlers, and render DOM.
 - DO NOT use `gloo_timers::callback::Timeout` with `.forget()` inside Leptos components — the timer outlives the component and causes disposed-signal panics on navigation. Use `leptos::task::spawn_local_scoped_with_cancellation` + `TimeoutFuture::new(ms).await` instead — it registers an `on_cleanup` abort handle so the task is cancelled when the reactive owner disposes. Note: plain `spawn_local` (from `wasm_bindgen_futures`) does NOT cancel on disposal.
 - DO NOT use bare `tr!()` in view construction or component body code outside a `move || {}` closure — `tr!()` calls `i18n.language.get()` which fires a reactive tracking warning and the text won't update on language switch. Use `move_tr!()` for text content, `move || tr!(...)` for attributes, or `Signal::derive(move || tr!(...))` for parameterized translations. For intentional one-time captures (e.g. before `spawn_local`), use `untrack(|| tr!(...))`.
 
-**Observer Contract:**
+**Port Contract (`domain/src/ports.rs`):**
 
-- Signatures follow the blueprint exactly: `fn pitch_discrimination_completed(&mut self, completed: &CompletedPitchDiscriminationTrial)`
-- Observers take data by reference (`&`), not owned — the session owns the data
-- Observers must never panic — internal errors logged via `web_sys::console::warn_1()`
-- Observers must never return errors — fire-and-forget pattern
+- Port implementations must never panic — internal errors are logged (`log::warn!`/`log::error!`)
+- Ports return `()`, not errors — fire-and-forget; a failed persistence write surfaces through the bridge's UI error signal (NFR8)
 
 **Web Audio Edge Cases:**
 
@@ -362,4 +358,4 @@ Never blame caching, console filters, or pre-existing conditions without evidenc
 - Update when technology stack or patterns change
 - Remove rules that become obvious over time
 
-Last Updated: 2026-03-03
+Last Updated: 2026-12-16
