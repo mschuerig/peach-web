@@ -195,6 +195,30 @@ impl DirectedInterval {
 mod tests {
     use super::*;
 
+    /// Every pair of notes within an octave round-trips through
+    /// `DirectedInterval::between` and `MIDINote::transposed`, and the interval
+    /// back has the same size in the opposite direction (Prime is always Up).
+    #[test]
+    fn test_between_then_transposed_round_trips_for_all_notes() {
+        for reference in 0..=127u8 {
+            for target in reference.saturating_sub(12)..=reference.saturating_add(12).min(127) {
+                let (reference, target) = (MIDINote::new(reference), MIDINote::new(target));
+                let up = DirectedInterval::between(reference, target).unwrap();
+                assert_eq!(reference.transposed(up).unwrap(), target);
+                assert_eq!(
+                    up.interval.semitones(),
+                    reference.raw_value().abs_diff(target.raw_value())
+                );
+
+                let back = DirectedInterval::between(target, reference).unwrap();
+                assert_eq!(back.interval, up.interval);
+                if up.interval != Interval::Prime {
+                    assert_ne!(back.direction, up.direction);
+                }
+            }
+        }
+    }
+
     #[test]
     fn test_interval_semitones() {
         assert_eq!(Interval::Prime.semitones(), 0);

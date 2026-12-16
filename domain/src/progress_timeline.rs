@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 
+use crate::calendar;
 use crate::records::TrainingRecord;
 use crate::training_discipline::TrainingDiscipline;
 
@@ -432,95 +433,35 @@ fn floor_to_day(timestamp: f64, start_of_today: f64) -> f64 {
 }
 
 /// Convert epoch seconds to the epoch of the first second of that month (UTC).
+/// Times before 1970 map to January 1970 and times after 9999 to December 9999.
 fn epoch_to_month_start(epoch: f64) -> f64 {
-    let (year, month) = epoch_to_year_month(epoch);
-    year_month_to_epoch(year, month)
-}
-
-/// Extract (year, month) from epoch seconds.
-fn epoch_to_year_month(epoch: f64) -> (i64, i64) {
-    let mut remaining = epoch as i64 / 86400;
-    let mut year = 1970i64;
-    loop {
-        let days_in_year = if is_leap(year) { 366 } else { 365 };
-        if remaining < days_in_year {
-            break;
-        }
-        remaining -= days_in_year;
-        year += 1;
-    }
-
-    let month_days = if is_leap(year) {
-        [0, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-    } else {
-        [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-    };
-
-    let mut month = 1i64;
-    for (m, &days) in month_days.iter().enumerate().skip(1) {
-        if remaining < days {
-            month = m as i64;
-            break;
-        }
-        remaining -= days;
-    }
-    (year, month)
-}
-
-/// Convert (year, month) to epoch seconds of the first second of that month.
-fn year_month_to_epoch(year: i64, month: i64) -> f64 {
-    let mut days: i64 = 0;
-    for y in 1970..year {
-        days += if is_leap(y) { 366 } else { 365 };
-    }
-    let month_days = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    for m in 1..month {
-        days += month_days[m as usize];
-        if m == 2 && is_leap(year) {
-            days += 1;
-        }
-    }
-    (days * 86400) as f64
+    let days = (epoch / SECS_PER_DAY) as i64;
+    calendar::month_start_of_day(days) as f64 * SECS_PER_DAY
 }
 
 /// Parse a simplified ISO 8601 timestamp to epoch seconds.
 /// Expected format: "YYYY-MM-DDTHH:MM:SSZ" or similar.
-/// Returns `0.0` for timestamps that are too short or have a month outside 1..=12.
+/// Ignores leap seconds. Returns `0.0` for timestamps that are too short or
+/// not ASCII, or have a month outside 1..=12 or a year outside 1970..=9999.
 pub fn parse_iso8601_to_epoch(timestamp: &str) -> f64 {
-    // Simple parser for "YYYY-MM-DDTHH:MM:SSZ"
-    if timestamp.len() < 19 {
+    // ASCII-only also makes the byte-range slicing below panic-free.
+    if timestamp.len() < 19 || !timestamp.is_ascii() {
         return 0.0;
     }
 
     let year: i64 = timestamp[0..4].parse().unwrap_or(1970);
     let month: i64 = timestamp[5..7].parse().unwrap_or(1);
-    if !(1..=12).contains(&month) {
-        return 0.0;
-    }
     let day: i64 = timestamp[8..10].parse().unwrap_or(1);
     let hour: i64 = timestamp[11..13].parse().unwrap_or(0);
     let min: i64 = timestamp[14..16].parse().unwrap_or(0);
     let sec: i64 = timestamp[17..19].parse().unwrap_or(0);
 
-    // Days from epoch (1970-01-01) — simplified, no leap second handling
-    let mut days: i64 = 0;
-    for y in 1970..year {
-        days += if is_leap(y) { 366 } else { 365 };
-    }
-    let month_days = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    for m in 1..month {
-        days += month_days[m as usize];
-        if m == 2 && is_leap(year) {
-            days += 1;
-        }
-    }
-    days += day - 1;
+    let Some(days) = calendar::days_before(year, month) else {
+        return 0.0;
+    };
+    let days = days + day - 1;
 
-    (days * 86400 + hour * 3600 + min * 60 + sec) as f64
-}
-
-fn is_leap(year: i64) -> bool {
-    (year % 4 == 0 && year % 100 != 0) || year % 400 == 0
+    days as f64 * SECS_PER_DAY + (hour * 3600 + min * 60 + sec) as f64
 }
 
 #[cfg(test)]
@@ -557,6 +498,8 @@ mod tests {
         parse_iso8601_to_epoch("2026-03-06T00:00:00Z")
     }
 
+    /// Uses the calendar under test; `calendar.rs` checks it independently
+    /// against known dates and an every-day round trip.
     fn epoch_to_iso8601(epoch: f64) -> String {
         let mut remaining = epoch as i64;
         let secs = remaining % 60;
@@ -564,33 +507,9 @@ mod tests {
         let mins = remaining % 60;
         remaining /= 60;
         let hours = remaining % 24;
-        remaining /= 24;
+        let days = remaining / 24;
 
-        let mut year = 1970i64;
-        loop {
-            let days_in_year = if is_leap(year) { 366 } else { 365 };
-            if remaining < days_in_year {
-                break;
-            }
-            remaining -= days_in_year;
-            year += 1;
-        }
-
-        let month_days = if is_leap(year) {
-            [0, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-        } else {
-            [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-        };
-
-        let mut month = 1;
-        for (m, &days) in month_days.iter().enumerate().skip(1) {
-            if remaining < days {
-                month = m;
-                break;
-            }
-            remaining -= days;
-        }
-        let day = remaining + 1;
+        let (year, month, day) = calendar::date_of_day(days).unwrap();
 
         format!(
             "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}Z",
@@ -997,6 +916,54 @@ mod tests {
 
     // --- ISO 8601 parser ---
 
+    proptest::proptest! {
+        /// Timestamps come from imported CSV files and storage: no input may panic.
+        #[test]
+        fn test_parse_iso8601_never_panics(timestamp in ".{0,40}") {
+            let epoch = parse_iso8601_to_epoch(&timestamp);
+            proptest::prop_assert!(epoch.is_finite());
+        }
+
+        /// Every valid timestamp lands in the month it names.
+        #[test]
+        fn test_parse_iso8601_month_start_matches_named_month(
+            year in 1970..=9999i64,
+            month in 1..=12i64,
+            day in 1..=28i64,
+            hour in 0..24i64,
+            minute in 0..60i64,
+        ) {
+            let timestamp = format!("{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:00Z");
+            let month_start = format!("{year:04}-{month:02}-01T00:00:00Z");
+            proptest::prop_assert_eq!(
+                epoch_to_month_start(parse_iso8601_to_epoch(&timestamp)),
+                parse_iso8601_to_epoch(&month_start)
+            );
+        }
+    }
+
+    #[test]
+    fn test_parse_iso8601_rejects_non_ascii() {
+        // test_parse_iso8601_never_panics found byte ranges splitting characters.
+        assert_eq!(parse_iso8601_to_epoch("2026-0\u{e9}-01T00:00:00Z"), 0.0);
+        assert_eq!(parse_iso8601_to_epoch("2026-01-01T00:00:00Z\u{1F600}"), 0.0);
+    }
+
+    #[test]
+    fn test_parse_iso8601_year_outside_supported_range_returns_zero() {
+        assert_eq!(parse_iso8601_to_epoch("1969-05-01T00:00:00Z"), 0.0);
+        assert!(parse_iso8601_to_epoch("9999-12-31T23:59:59Z") > 0.0);
+    }
+
+    #[test]
+    fn test_epoch_to_month_start_clamps_out_of_range_epochs() {
+        assert_eq!(epoch_to_month_start(-10.0 * SECS_PER_DAY), 0.0);
+        assert_eq!(
+            epoch_to_month_start(f64::MAX),
+            parse_iso8601_to_epoch("9999-12-01T00:00:00Z")
+        );
+    }
+
     #[test]
     fn test_parse_iso8601_invalid_month_returns_zero() {
         // Months 14..=99 used to index past the month table and panic.
@@ -1115,14 +1082,9 @@ mod tests {
 
     #[test]
     fn test_epoch_to_month_start() {
-        let ts = parse_iso8601_to_epoch("2026-01-15T12:00:00Z");
-        let ms = epoch_to_month_start(ts);
-        let expected = parse_iso8601_to_epoch("2026-01-01T00:00:00Z");
-        assert!(
-            (ms - expected).abs() < 1.0,
-            "Expected {}, got {}",
-            expected,
-            ms
+        assert_eq!(
+            epoch_to_month_start(parse_iso8601_to_epoch("2026-01-15T12:00:00Z")),
+            parse_iso8601_to_epoch("2026-01-01T00:00:00Z")
         );
     }
 }

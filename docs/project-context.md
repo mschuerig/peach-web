@@ -142,6 +142,8 @@ _This file contains critical rules and patterns that AI agents must follow when 
 - All domain algorithms must produce identical results to the iOS implementation given the same inputs
 - Every domain type with non-trivial logic gets inline unit tests
 - Integration tests verify cross-module behavior (profile hydration, strategy convergence)
+- Small finite input domains (MIDI notes, intervals, months) get an exhaustive test over every value, e.g. `test_between_then_transposed_round_trips_for_all_notes`
+- Code that parses external input (CSV import, stored timestamps) gets a `proptest` property that no input panics, e.g. `test_parse_iso8601_never_panics`. Commit `proptest-regressions/` files so found cases are retried.
 - Web crate: manual browser testing is acceptable initially
 
 ### Code Quality & Style Rules
