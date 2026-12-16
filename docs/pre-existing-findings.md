@@ -391,3 +391,11 @@ Single source of truth for all known pre-existing issues. Every finding has a un
 - **Location:** `synth-worklet/src/lib.rs:59–65` — `synth_load_soundfont`.
 - **Description:** The function returns `0` (success) / `-1` (failure), but the return value only reflects `SoundFont::load`. In the `Ok(sf)` arm it does `let _ = synth.add_font(sf, true);` — discarding `add_font`'s `Result` — and then unconditionally returns `0`. So if parsing succeeds but registering the font fails, the JS caller receives a success code while no font is actually loaded, producing silent no-sound with no error signal. Low probability (a freshly-parsed `SoundFont` rarely fails to add), but the success return is dishonest about the outcome. (The other discarded `Result`s in this file — `send_event`, `select_bank` — are acceptable: an audio-thread worklet has no error channel and they don't feed a success return.)
 - **Recommendation:** Propagate the `add_font` result: on `Err`, return `-1` (and optionally log). Trivial, contained to this function. Note also (not tracked separately): `synth_new` leaks its `Box<Synth>` for the WASM-instance lifetime — acceptable since there is one synth per worklet and teardown discards the whole instance, but the asymmetry with `alloc`/`dealloc` is worth a clarifying comment.
+
+### PEF-057: Cargo reports `fluent-templates` as an unused dependency of `web`
+
+- **Status:** OPEN — build warning only; no behavioral impact.
+- **Surfaced:** Pre-commit clippy run during the BMad v7 upgrade (2026-12-16)
+- **Location:** `web/Cargo.toml:11` — `fluent-templates = "0.9"`.
+- **Description:** `cargo clippy --workspace --all-targets` warns `unused dependency 'fluent-templates'` (`cargo::unused_dependencies`, warn by default). No file under `web/src` names `fluent_templates`. The only i18n entry point is the `leptos_fluent!` macro in `web/src/app.rs`, which may expand to code that needs the crate, so the warning could be a false positive for a macro-only dependency.
+- **Recommendation:** Remove the dependency and build both `web` (Trunk) and the workspace. If the build breaks because `leptos_fluent!` needs the crate, restore it and silence the lint for that one dependency with a comment saying why.
